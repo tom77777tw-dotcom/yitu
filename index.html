@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藝途｜台灣美術設計升學導航（116 學年度參考）</title>
+  <meta name="description" content="藝途（Designed by TOM CHEN）是專為台灣美術設計相關科系高中職畢業生打造的 RWD 互動式升學導航平台，整合全台 70 所美術設計校系、雙軌考科模擬、準備時程與官方查核入口。">
+  <meta name="author" content="TOM CHEN">
+  <meta name="theme-color" content="#EA580C">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="藝途">
+  <meta property="og:title" content="藝途｜台灣美術設計升學導航（116 學年度參考）">
+  <meta property="og:description" content="專為台灣美術設計相關科系高中職畢業生打造的 RWD 互動式升學導航平台，整合全台 70 所美術設計校系、雙軌考科模擬、準備時程與官方查核入口。（Designed by TOM CHEN）">
+  <meta property="og:url" content="https://tom77777tw-dotcom.github.io/yitu/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="藝途｜台灣美術設計升學導航（116 學年度參考）">
+  <meta name="twitter:description" content="台灣美術設計高中職畢業生升學導航：70 所校系、雙軌考科模擬、準備清單與官方查核資源。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23FAFBF7'/%3E%3Cpath d='M8 24V13a8 8 0 0 1 16 0v11' stroke='%2315803D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 24v-6a3.5 3.5 0 0 1 7 0v6' stroke='%23EA580C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5.5 24h21' stroke='%2315803D' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #FAFBF7;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F7F1;
+      --ink: #18261E;
+      --ink-secondary: #425449;
+      --ink-muted: #65776C;
+      --border: #E3EAE0;
+      --border-strong: #C9D6C5;
+      --orange: #EA580C;
+      --orange-hover: #C2410C;
+      --orange-bright: #F97316;
+      --orange-soft: #FFF4EB;
+      --orange-border: #FDBA74;
+      --orange-text: #C2410C;
+      --green: #16A34A;
+      --green-dark: #15803D;
+      --green-soft: #ECFDF3;
+      --green-border: #86EFAC;
+      --green-text: #15803D;
+      --accent: var(--green-dark);
+      --accent-hover: #166534;
+      --accent-soft: var(--green-soft);
+      --accent-border: var(--green-border);
+      --hs-ink: var(--orange-text);
+      --hs-soft: var(--orange-soft);
+      --hs-border: var(--orange-border);
+      --both-ink: #047857;
+      --both-soft: #F0FDF4;
+      --both-border: #6EE7B7;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-ink: #92400E;
+      --shadow-sm: 0 1px 2px rgba(24, 38, 30, 0.04);
+      --shadow-card: 0 1px 2px rgba(24, 38, 30, 0.04), 0 6px 18px rgba(24, 38, 30, 0.03);
+      --shadow-hover: 0 8px 24px rgba(24, 38, 30, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1200px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--green-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; color: var(--orange); }
+    button, input, select { font: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      text-align: left;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink); }
+    .brand-by { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.03em; }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .nav-tab:hover { background: var(--green-soft); color: var(--green-dark); }
+    .nav-tab.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .saved-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--orange-border);
+      background: var(--orange-soft);
+      color: var(--orange-text);
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s var(--ease);
+    }
+    .saved-nav-btn:hover { border-color: var(--orange); background: #FFEDD5; color: var(--orange-hover); }
+    .saved-nav-btn.active {
+      background: var(--orange);
+      color: #FFFFFF;
+      border-color: var(--orange);
+    }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--orange-border);
+      color: var(--orange-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .saved-nav-btn.active .badge-count {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    /* Mobile Sub-Nav Strip */
+    .mobile-tabs-bar {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .mobile-tabs-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x proximity;
+    }
+    .mobile-tabs-scroll::-webkit-scrollbar { display: none; }
+    .mobile-tabs-scroll .nav-tab {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+    .mobile-tabs-scroll .nav-tab.active {
+      border-color: var(--green-border);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 88% 14%, rgba(249, 115, 22, 0.12), transparent 45%),
+                  radial-gradient(circle at 10% 86%, rgba(34, 197, 94, 0.10), transparent 44%),
+                  linear-gradient(180deg, #FFFFFF 0%, #FAFBF7 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 28px;
+    }
+    .hero-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .eyebrow-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .eyebrow-dots .dot-o {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--orange-bright);
+    }
+    .eyebrow-dots .dot-g {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    }
+    .designer-credit {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      max-width: 780px;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    /* Track Identity Switcher */
+    .identity-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .identity-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: #EFF3EC;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .segmented button:hover { color: var(--green-dark); }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--orange-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Container & Disclaimer */
+    .main-wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+    .notice-banner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid #F59E0B;
+      color: var(--warn-ink);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .notice-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #D97706;
+    }
+    .info-callout {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #14532D;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    /* Panels & Typography */
+    section.panel { display: none; animation: fadeIn 0.2s var(--ease); }
+    section.panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .sec-head:first-child { margin-top: 0; }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .sec-desc {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    /* Grid & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-grid .card {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--orange-bright);
+    }
+    .kpi-grid .card:nth-child(even) {
+      border-top-color: var(--green);
+    }
+    .kpi-grid .card:nth-child(odd) .kpi-val {
+      color: var(--orange);
+    }
+    .kpi-grid .card:nth-child(even) .kpi-val {
+      color: var(--green-dark);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .card.interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--green-border);
+    }
+    .card.highlighted {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 1px var(--orange), var(--shadow-hover);
+    }
+    #trackCardTvet.highlighted {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green), var(--shadow-hover);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17.5px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .card p { margin: 6px 0; color: var(--ink-secondary); }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-note { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+
+    /* Tags & Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tag-neutral { background: #F4F7F1; color: var(--ink-secondary); border: 1px solid var(--border); }
+    .tag-hs { background: var(--hs-soft); color: var(--hs-ink); border: 1px solid var(--hs-border); }
+    .tag-tvet { background: var(--green-soft); color: var(--green-text); border: 1px solid var(--green-border); }
+    .tag-both { background: var(--both-soft); color: var(--both-ink); border: 1px solid var(--both-border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: all 0.16s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); text-decoration: none; }
+    .btn.primary {
+      background: var(--orange);
+      color: #FFFFFF;
+      border-color: var(--orange);
+    }
+    .btn.primary:hover { background: var(--orange-hover); border-color: var(--orange-hover); color: #FFFFFF; }
+    .btn.subtle { background: var(--surface-soft); border-color: var(--border); color: var(--ink-secondary); }
+    .btn.sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Lists & Tables inside Overview */
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .schedule-list strong { color: var(--ink); font-weight: 600; }
+    .schedule-list span { color: var(--ink-secondary); text-align: right; }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* Filter Panel (Schools) */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .input, select.select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color 0.16s var(--ease);
+    }
+    .search-box .input { padding-left: 38px; }
+    .input:focus, select.select:focus { border-color: var(--green); outline: none; }
+
+    .mobile-filter-toggle { display: none; }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .domain-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s var(--ease);
+    }
+    .chip-btn:hover { border-color: var(--green-border); color: var(--green-dark); background: var(--green-soft); }
+    .chip-btn.active {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* School Card */
+    .school-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .school-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .school-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .school-dept {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 2px;
+    }
+    .school-loc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .school-feature {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 2px 0;
+    }
+    .school-note {
+      font-size: 12.5px;
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .school-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+    .school-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .school-actions .btn { flex: 1 1 auto; }
+
+    /* Simulator */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row label { cursor: pointer; font-weight: 500; color: var(--ink); flex: 1; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+    .status-ok { background: var(--both-soft); border: 1px solid var(--both-border); color: var(--both-ink); }
+    .status-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+
+    /* Progress Bar & Plan */
+    .progress-track {
+      height: 10px;
+      background: #E3EAE0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16A34A 0%, #F97316 100%);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+    .task-group-title {
+      margin: 22px 0 6px;
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .task-done { text-decoration: line-through; color: var(--ink-muted) !important; }
+
+    /* Saved Table / Responsive Cards */
+    .saved-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    table.saved-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.saved-table th {
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.saved-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.saved-table tr:last-child td { border-bottom: none; }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      border-top: none;
+      background: var(--surface);
+      padding: 35px 20px 44px;
+      margin-top: 24px;
+    }
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #F97316 0%, #22C55E 100%);
+    }
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .footer-brand { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .nav-tabs { display: none; }
+      .mobile-tabs-bar { display: block; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .three-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .saved-table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+      table.saved-table thead { display: none; }
+      table.saved-table, table.saved-table tbody { display: block; width: 100%; }
+      table.saved-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-card);
+      }
+      table.saved-table td {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+      }
+      table.saved-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { height: 56px; padding: 0 16px; }
+      .brand-by { display: none; }
+      .hero { padding: 24px 16px 20px; }
+      .main-wrap { padding: 16px 16px 56px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { padding: 16px; }
+      .kpi-val { font-size: 22px; }
+      .mobile-filter-toggle { display: inline-flex; }
+      .filter-grid { display: none; grid-template-columns: 1fr; }
+      .filter-grid.open { display: grid; }
+      .domain-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .domain-strip::-webkit-scrollbar { display: none; }
+      .segmented { width: 100%; }
+      .segmented button { flex: 1 1 auto; text-align: center; padding: 7px 10px; font-size: 12.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      .topbar, .mobile-tabs-bar, .identity-bar, .toast, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      section.panel { display: none !important; }
+      section.panel.active { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="回到藝途首頁總覽">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19V9a7 7 0 0 1 14 0v10" stroke="#15803D"/>
+            <path d="M9 19v-5a3 3 0 0 1 6 0v5" stroke="#EA580C"/>
+            <path d="M3 19h18" stroke="#15803D"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">藝途</span>
+          <span class="brand-by">Designed by TOM CHEN</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" id="desktopNav" aria-label="主要功能導覽">
+        <button type="button" class="nav-tab active" data-tab="overview">升學總覽</button>
+        <button type="button" class="nav-tab" data-tab="schools">全台校系探索</button>
+        <button type="button" class="nav-tab" data-tab="simulator">考科模擬</button>
+        <button type="button" class="nav-tab" data-tab="career">領域與職涯</button>
+        <button type="button" class="nav-tab" data-tab="plan">準備時程</button>
+        <button type="button" class="nav-tab" data-tab="resources">官方資源</button>
+      </nav>
+
+      <button type="button" class="saved-nav-btn" id="savedNavBtn" data-tab="saved" aria-label="開啟我的志願清單">
+        <span>我的志願</span>
+        <span class="badge-count tabular" id="savedNavCount">0</span>
+      </button>
+    </div>
+
+    <nav class="mobile-tabs-bar" id="mobileNav" aria-label="行動版功能選單">
+      <div class="mobile-tabs-scroll">
+        <button type="button" class="nav-tab active" data-tab="overview">升學總覽</button>
+        <button type="button" class="nav-tab" data-tab="schools">全台校系探索</button>
+        <button type="button" class="nav-tab" data-tab="simulator">考科模擬</button>
+        <button type="button" class="nav-tab" data-tab="career">領域與職涯</button>
+        <button type="button" class="nav-tab" data-tab="plan">準備時程</button>
+        <button type="button" class="nav-tab" data-tab="resources">官方資源</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dots" aria-hidden="true"><span class="dot-o"></span><span class="dot-g"></span></span>116 學年度（2027 入學）｜美術設計相關科系高中職畢業生專用</span>
+        <span class="designer-credit">網站名稱：藝途 ｜ 網站設計者：TOM CHEN</span>
+      </div>
+      <h1>藝途 — 台灣美術設計升學導航</h1>
+      <p class="hero-sub">
+        專為全台<strong>美術設計相關科系高中職畢業生</strong>（包含普通高中美術班／一般高中，以及技術型高中廣告設計、美工、多媒體、室設、圖文、時尚等科系畢業生）打造的互動式升學決策與校系研究指南。
+      </p>
+
+      <div class="identity-bar">
+        <span class="identity-label">升學身分切換：</span>
+        <div class="segmented" id="identitySwitch" role="group" aria-label="選擇您的升學背景路徑">
+          <button type="button" class="active" data-identity="all">全部路徑</button>
+          <button type="button" data-identity="hs">普通高中・學測／術科</button>
+          <button type="button" data-identity="tvet">技術型高中・統測設計群</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- Prominent Timeliness & Reference Disclaimer -->
+    <div class="notice-banner" role="note" aria-label="資料時效性與僅供參考聲明">
+      <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div>
+        <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。
+      </div>
+    </div>
+
+    <!-- 1. Overview Panel -->
+    <section id="overview" class="panel active" aria-labelledby="overviewHeading">
+      <div class="sec-head">
+        <h2 id="overviewHeading">升學總覽與 116 學年度雙軌重點</h2>
+        <span class="tag tag-neutral" id="identityStatusBadge">目前檢視：高中職全部升學路徑</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">收錄最新校系</div>
+          <div class="kpi-val tabular" id="kpiTotalSchools">70 所</div>
+          <p class="kpi-note">含國立／私立與一般／藝大／科大</p>
+        </div>
+        <div class="card">
+          <div class="kpi-label">涵蓋台灣區域</div>
+          <div class="kpi-val tabular">4 區</div>
+          <p class="kpi-note">北部、中部、南部、東部校系直連</p>
+        </div>
+        <div class="card">
+          <div class="kpi-label">美術設計領域</div>
+          <div class="kpi-val tabular">7 大類</div>
+          <p class="kpi-note">純美術至互動數媒、文創跨域</p>
+        </div>
+        <div class="card">
+          <div class="kpi-label">重要變革基準</div>
+          <div class="kpi-val tabular">116 學年</div>
+          <p class="kpi-note">統測全面自主選考・學測術科並行</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- High School Track Card -->
+        <article class="card" id="trackCardHs">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="tag tag-hs">普通高中路徑</span>
+            <span class="kpi-label">學測・大學術科・分科・獨招</span>
+          </div>
+          <h3>普通大學暨藝術大學升學架構</h3>
+          <p>適合普通高中美術班與對美術、設計有興趣之一般高中畢業生。部分設計系不採計術科、改採學測搭配作品集審查；純藝術或部分師範美術系則多採計美術術科考試。</p>
+          <ul class="schedule-list">
+            <li><strong>116 學測考試日期</strong><span class="tabular">2027/01/22 (五) – 01/24 (日)</span></li>
+            <li><strong>116 大學美術術科</strong><span class="tabular">2027/01/29 (五) – 01/30 (六)</span></li>
+            <li><strong>美術術科 5 項選考</strong><span>素描、彩繪技法、創意表現、水墨書畫、美術鑑賞</span></li>
+            <li><strong>116 分科測驗</strong><span class="tabular">2027/07/10 (六) – 07/11 (日)</span></li>
+            <li><strong>跨考科技大學</strong><span>四技申請入學（以學測＋作品集申請科大）</span></li>
+          </ul>
+          <div class="link-pills">
+            <a class="btn sm" href="https://www.ceec.edu.tw/" target="_blank" rel="noopener noreferrer">大考中心 CEEC ↗</a>
+            <a class="btn sm" href="https://www.cape.edu.tw/" target="_blank" rel="noopener noreferrer">術科考試委員會 ↗</a>
+            <a class="btn sm" href="https://www.cac.edu.tw/" target="_blank" rel="noopener noreferrer">甄選入學委員會 ↗</a>
+            <a class="btn sm" href="https://www.uac.edu.tw/" target="_blank" rel="noopener noreferrer">分發入學委員會 ↗</a>
+          </div>
+        </article>
+
+        <!-- Vocational High Track Card -->
+        <article class="card" id="trackCardTvet">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="tag tag-tvet">技術型高中路徑</span>
+            <span class="kpi-label">116 統測自主選考・甄選・登分</span>
+          </div>
+          <h3>科技大學暨設計群統測升學架構</h3>
+          <p>適合技術型高中廣設、美工、多媒體、室設、圖文、時尚等設計及藝術群畢業生。116 學年度起統測全面實施「自主選考」，可依目標校系採計自由選擇應考科目。</p>
+          <ul class="schedule-list">
+            <li><strong>單群類最低選考</strong><span>至少 2 科，且須含至少 1 科專業科目</span></li>
+            <li><strong>跨群類最低選考</strong><span>至少 3 科，且專業科目（二）為必考</span></li>
+            <li><strong>甄選／登分採計</strong><span>甄選一般組一階 1–4 科；登分採計 2–5 科</span></li>
+            <li><strong>統測報名與考試</strong><span class="tabular">報名 2026/12/09–21 · 考試 2027/04/24–25</span></li>
+            <li><strong>跨考普通大學</strong><span>部分普大設計系開放統測甄選或備審申請</span></li>
+          </ul>
+          <div class="link-pills">
+            <a class="btn sm" href="https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject" target="_blank" rel="noopener noreferrer">116 自主選考專區 ↗</a>
+            <a class="btn sm" href="https://www.techadmi.edu.tw/" target="_blank" rel="noopener noreferrer">技專招策會 ↗</a>
+            <a class="btn sm" href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener noreferrer">技專聯合會 ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="info-callout">
+        <strong>雙軌交會提醒：</strong>許多頂尖設計院校同時招收高中生與高職生（如臺藝大視傳／數媒、臺科大、北科大、雲科大、實踐、中原、銘傳、亞大等），但名額與參採科目完全獨立計算。建議利用下方功能先建立分析方向，再赴官方簡章確認資格。
+      </div>
+
+      <div class="sec-head">
+        <h2>快速開始探索</h2>
+      </div>
+      <div class="three-col">
+        <div class="card interactive">
+          <h3>全台美術設計校系庫</h3>
+          <p>依地區、學校體系、升學路徑與 7 大專業領域篩選，一鍵外連各系官網確認最新課程與簡章。</p>
+          <button type="button" class="btn primary" onclick="showTab('schools')" style="margin-top:10px;">探索 70 所校系</button>
+        </div>
+        <div class="card interactive">
+          <h3>雙軌考科選考模擬器</h3>
+          <p>切換「統測自主選考」與「學測＋美術術科」，即時檢核選考規範並掌握未選考潛在風險。</p>
+          <button type="button" class="btn primary" onclick="showTab('simulator')" style="margin-top:10px;">開啟考科模擬</button>
+        </div>
+        <div class="card interactive">
+          <h3>建立與匯出志願分析表</h3>
+          <p>將心儀校系加入志願清單，區分夢想／主攻／穩健層級並記錄備註，支援匯出 CSV 與家長師長討論。</p>
+          <button type="button" class="btn primary" onclick="showTab('saved')" style="margin-top:10px;">查看我的志願</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Schools Explorer Panel -->
+    <section id="schools" class="panel" aria-labelledby="schoolsHeading">
+      <div class="sec-head">
+        <h2 id="schoolsHeading">全台美術與設計校系探索</h2>
+        <span class="tag tag-tvet tabular" id="resultCount">顯示 70 筆</span>
+      </div>
+      <p class="sec-desc">
+        收錄台灣最新美術與設計相關學士班校系（已更新更名整併資訊並移除已退場停招學校）。點擊「系所官網 ↗」可直達該校系官方網站查閱師資、課程與最新招生公告。
+      </p>
+
+      <div class="filter-card">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="q" class="sr-only">搜尋校名、科系、縣市或特色</label>
+            <input id="q" class="input" type="search" placeholder="搜尋校名、科系、縣市或關鍵字（如：動畫、臺藝、AI、視傳）">
+          </div>
+          <button type="button" class="btn mobile-filter-toggle" id="mobileFilterBtn" aria-expanded="false" aria-controls="filterGrid">
+            篩選條件 <span id="activeFilterCount" class="badge-count tabular" style="display:none;">0</span>
+          </button>
+        </div>
+
+        <div class="filter-grid" id="filterGrid">
+          <div class="field">
+            <label for="fRegion">地區</label>
+            <select id="fRegion" class="select">
+              <option value="all">全部地區</option>
+              <option value="北部">北部（北北基桃竹）</option>
+              <option value="中部">中部（中彰雲）</option>
+              <option value="南部">南部（嘉南高屏）</option>
+              <option value="東部">東部（花東）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fPub">公私立</label>
+            <select id="fPub" class="select">
+              <option value="all">全部屬性</option>
+              <option value="國立">國立（含市立）</option>
+              <option value="私立">私立</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSystem">學校體系</label>
+            <select id="fSystem" class="select">
+              <option value="all">全部體系</option>
+              <option value="藝術大學">藝術大學</option>
+              <option value="一般大學">一般大學</option>
+              <option value="科技大學">科技大學</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTrack">適用升學路徑</label>
+            <select id="fTrack" class="select">
+              <option value="all">全部升學路徑</option>
+              <option value="hs">高中・學測／術科／獨招</option>
+              <option value="tvet">高職・統測設計群</option>
+              <option value="both">雙軌皆可報考校系</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="domain-strip" id="domainChips" role="group" aria-label="依美術設計領域篩選">
+          <button type="button" class="chip-btn active" data-domain="all">全部領域</button>
+          <button type="button" class="chip-btn" data-domain="美術創作">美術創作</button>
+          <button type="button" class="chip-btn" data-domain="視覺商業">視覺商業</button>
+          <button type="button" class="chip-btn" data-domain="動畫數媒">動畫數媒</button>
+          <button type="button" class="chip-btn" data-domain="互動新媒">互動新媒</button>
+          <button type="button" class="chip-btn" data-domain="工業工藝">工業工藝</button>
+          <button type="button" class="chip-btn" data-domain="空間時尚">空間時尚</button>
+          <button type="button" class="chip-btn" data-domain="文創跨域">文創跨域</button>
+        </div>
+
+        <div class="filter-toolbar">
+          <label class="check-inline">
+            <input type="checkbox" id="onlySaved">
+            <span>只顯示已收藏校系</span>
+          </label>
+          <button type="button" class="btn sm subtle" id="clearFilters">重設所有篩選</button>
+        </div>
+      </div>
+
+      <div id="schoolResults" class="school-grid"></div>
+    </section>
+
+    <!-- 3. Dual-Track Simulator Panel -->
+    <section id="simulator" class="panel" aria-labelledby="simHeading">
+      <div class="sec-head">
+        <h2 id="simHeading">116 學年度雙軌考科模擬器</h2>
+        <div class="segmented" id="simModeSwitch" role="group" aria-label="切換模擬器體系">
+          <button type="button" class="active" data-sim="tvet">高職・116 統測設計群</button>
+          <button type="button" data-sim="hs">高中・116 學測＋美術術科</button>
+        </div>
+      </div>
+      <p class="sec-desc">
+        此工具協助您預估考科組合與分析缺考風險，<strong>不會推定特定校系免考項目</strong>；各校系實際參採條件仍以 116 學年度官方簡章查詢系統為準。
+      </p>
+
+      <!-- TVET Simulator -->
+      <div id="simTvetPane" class="two-col">
+        <div class="card">
+          <h3>統測自主選考設定</h3>
+          <div style="margin: 10px 0 14px;">
+            <span class="kpi-label" style="display:block;margin-bottom:6px;">報考群類情境</span>
+            <div class="segmented" id="tvetGroupSwitch">
+              <button type="button" class="active" data-group="single">單群類（07 設計群）</button>
+              <button type="button" data-group="cross">跨群類（51–56 群）</button>
+            </div>
+          </div>
+
+          <div id="tvetChecks"></div>
+
+          <h3 style="margin-top:20px;">模擬考原始分數紀錄（選填）</h3>
+          <p class="kpi-note">僅作個人強弱科盤點參考；原始分數不等於統測級分或加權分數。</p>
+          <div class="score-grid" id="tvetScores"></div>
+        </div>
+
+        <div class="card">
+          <h3>選考規則檢核與分析</h3>
+          <div id="tvetSummary"></div>
+          <div class="notice-banner" style="margin:14px 0 10px;">
+            <div>
+              <strong>核實提醒：</strong>未選考科目在准考證與成績單皆會註記未選考；凡目標校系在甄選一階、二階或聯合登記分發有採計該科，將直接失去資格。
+            </div>
+          </div>
+          <div class="link-pills">
+            <a class="btn sm primary" href="https://www.techadmi.edu.tw/search.php" target="_blank" rel="noopener noreferrer">技專招生資訊查詢 ↗</a>
+            <a class="btn sm" href="https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject" target="_blank" rel="noopener noreferrer">116 自主選考規範 ↗</a>
+            <a class="btn sm" href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener noreferrer">技專聯合會 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- High School GSAT + Practical Art Simulator -->
+      <div id="simHsPane" class="two-col" style="display:none;">
+        <div class="card">
+          <h3>學測與大學美術術科選考組合</h3>
+          <p class="kpi-note">勾選您預計應考的學測科目與美術術科項目：</p>
+          <h4 style="margin:14px 0 6px;font-size:14px;color:var(--ink);">一、學科能力測驗（GSAT）</h4>
+          <div id="hsGsatChecks"></div>
+          <h4 style="margin:16px 0 6px;font-size:14px;color:var(--ink);">二、大學美術術科考試（可自由選考）</h4>
+          <div id="hsArtChecks"></div>
+        </div>
+
+        <div class="card">
+          <h3>申請路徑適配分析</h3>
+          <div id="hsSummary"></div>
+          <div class="notice-banner" style="margin:14px 0 10px;">
+            <div>
+              <strong>重要提醒：</strong>部分美術與藝術設計系採「美術術科門檻檢定（如前標或均標）」；若未報考指定術科項目，無法參與該校系申請或分發入學。另可留意「四技申請入學」（高中生以學測成績申請科大設計系，多數不採術科）。
+            </div>
+          </div>
+          <div class="link-pills">
+            <a class="btn sm primary" href="https://www.cac.edu.tw/" target="_blank" rel="noopener noreferrer">大學甄選委員會 ↗</a>
+            <a class="btn sm" href="https://www.cape.edu.tw/" target="_blank" rel="noopener noreferrer">美術術科簡章 ↗</a>
+            <a class="btn sm" href="https://www.jctv.ntut.edu.tw/caac/" target="_blank" rel="noopener noreferrer">四技申請入學 ↗</a>
+            <a class="btn sm" href="https://collego.edu.tw/" target="_blank" rel="noopener noreferrer">ColleGo! 校系查詢 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Career & Domains Panel -->
+    <section id="career" class="panel" aria-labelledby="careerHeading">
+      <div class="sec-head">
+        <h2 id="careerHeading">美術設計 7 大領域與職涯發展方向</h2>
+      </div>
+      <p class="sec-desc">
+        探索不同領域的核心訓練、未來職務與生成式 AI 時代的關鍵競爭力。點擊任一領域卡片按鈕，可直接篩選對應校系。
+      </p>
+      <div class="three-col" id="careerGrid"></div>
+      <div class="notice-banner" style="margin-top:20px;">
+        <div>
+          <strong>職涯分析說明：</strong>所列職務方向僅作升學選系與生涯探索參考，並非就業保證或薪資預測。AI 設計工具正快速改變製圖與執行流程，未來更看重「觀察研究、問題定義、原創敘事、美學品味與跨團隊協作」能力。
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Preparation Plan Panel -->
+    <section id="plan" class="panel" aria-labelledby="planHeading">
+      <div class="sec-head">
+        <h2 id="planHeading">116 學年度升學行動計畫與作品集架構</h2>
+        <div class="segmented" id="planModeSwitch" role="group" aria-label="切換準備進度表軌道">
+          <button type="button" class="active" data-plan="tvet">高職・統測設計群進度</button>
+          <button type="button" class="active-hs" data-plan="hs">高中・學測術科進度</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong style="font-size:16px;" id="planTrackLabel">高職・統測設計群升學檢核表</strong>
+          <span class="tag tag-tvet tabular" id="progressLabel">0 / 0 完成</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressBar" style="width:0%"></div>
+        </div>
+
+        <div id="taskList"></div>
+
+        <div class="filter-toolbar no-print" style="margin-top:18px;">
+          <span class="kpi-note">檢核紀錄自動儲存在此瀏覽器（不會上傳任何伺服器）。</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm subtle" id="resetTasksBtn">重設此軌檢核</button>
+            <button type="button" class="btn sm" onclick="window.print()">列印行動計畫</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>美術設計作品集／學習歷程 4 大核心架構</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>01 基礎造型與媒材掌握</h3>
+          <p>精選素描、色彩、水彩、水墨或立體構成作品，展現手繪觀察力、光影結構與基本美感累積歷程，不需只放完美成品，可適度呈現關鍵練習演進。</p>
+        </div>
+        <div class="card">
+          <h3>02 原創視角與系列創作</h3>
+          <p>放入具有個人觀點的系列插畫、角色世界觀、當代藝術實驗或視覺敘事作品，說明發想脈絡、草圖推演與核心議題，讓審查委員看見你的獨特性。</p>
+        </div>
+        <div class="card">
+          <h3>03 商業應用／跨域實戰專題</h3>
+          <p>呈現品牌識別、海報包裝、2D/3D 動畫短片、UI/UX 原型或工業工藝實作，清楚定義「設計要解決什麼問題」與受眾情境。</p>
+        </div>
+        <div class="card">
+          <h3>04 思考歷程與協作反思</h3>
+          <p>簡潔紀錄發想、測試、失敗修正與 AI／數位工具如何輔助你的創作決策；若為團體專題，務必明確標註個人負責項目與貢獻。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Official Resources Panel -->
+    <section id="resources" class="panel" aria-labelledby="resourcesHeading">
+      <div class="sec-head">
+        <h2 id="resourcesHeading">台灣官方考招中心與校系查核入口</h2>
+      </div>
+      <p class="sec-desc">
+        因簡章規範、採計科目與招生名額具年度時效性，做最終決定前請務必進入以下官方機構網站確認最新公告。
+      </p>
+
+      <div class="three-col">
+        <div class="card">
+          <span class="tag tag-hs" style="margin-bottom:10px;">高中升大學與術科</span>
+          <h3>一般大學／藝術大學官方入口</h3>
+          <ul class="schedule-list">
+            <li><strong>大考中心 CEEC</strong><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>大學美術術科考試 CAPE</strong><a href="https://www.cape.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>大學甄選入學委員會 CAC</strong><a href="https://www.cac.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>大學考試入學分發委員會 UAC</strong><a href="https://www.uac.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>大學招生委員會聯合會</strong><a href="https://www.jbcrc.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>北藝大招生資訊網（獨招）</strong><a href="https://admissionex.tnua.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+          </ul>
+          <p class="kpi-note">查詢學測／術科／分科簡章、檢定標準、倍率篩選與各校獨招時程。</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-tvet" style="margin-bottom:10px;">高職升技專／跨考四技</span>
+          <h3>科技大學與統測官方入口</h3>
+          <ul class="schedule-list">
+            <li><strong>技專入學測驗中心 TCTE</strong><a href="https://www.tcte.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>116 統測自主選考專區</strong><a href="https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject" target="_blank" rel="noopener noreferrer">前往專區 ↗</a></li>
+            <li><strong>技專校院招生策略委員會</strong><a href="https://www.techadmi.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>技專各校系招生資訊查詢</strong><a href="https://www.techadmi.edu.tw/search.php" target="_blank" rel="noopener noreferrer">查詢系統 ↗</a></li>
+            <li><strong>技專招生委員會聯合會</strong><a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></li>
+            <li><strong>四技申請入學（高中生適用）</strong><a href="https://www.jctv.ntut.edu.tw/caac/" target="_blank" rel="noopener noreferrer">前往入口 ↗</a></li>
+          </ul>
+          <p class="kpi-note">查詢 116 設計群自主選考規定、甄選一般組選採科目與聯合登記分發資訊。</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-both" style="margin-bottom:10px;">公開校務與生涯探索</span>
+          <h3>教育部與校系資訊輔助平臺</h3>
+          <ul class="schedule-list">
+            <li><strong>ColleGo! 選才育才平臺</strong><a href="https://collego.edu.tw/" target="_blank" rel="noopener noreferrer">前往平臺 ↗</a></li>
+            <li><strong>大專校院校務資訊公開平臺</strong><a href="https://udb.moe.edu.tw/" target="_blank" rel="noopener noreferrer">前往平臺 ↗</a></li>
+            <li><strong>116 四技二專甄選聯合會</strong><a href="https://www.jctv.ntut.edu.tw/enter42/apply/" target="_blank" rel="noopener noreferrer">前往入口 ↗</a></li>
+          </ul>
+          <p class="kpi-note">可查詢各校註冊率、學雜費、師資結構、學群對應課程與校系差異比較。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-color:var(--orange-border);background:linear-gradient(90deg, var(--orange-soft) 0%, #FFFFFF 55%, var(--green-soft) 100%);">
+        <div>
+          <h3 style="margin-bottom:4px;">站長聯繫與資料勘誤回報</h3>
+          <p style="margin:0;font-size:14px;">如發現校系網址異動、簡章更新或有任何建議，歡迎來信與站長 <strong>TOM CHEN</strong> 聯繫：<a href="mailto:tom77777tw@gmail.com" style="font-weight:700;">tom77777tw@gmail.com</a></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn sm primary" href="mailto:tom77777tw@gmail.com">寄信給站長 ↗</a>
+          <button type="button" class="btn sm" id="copyEmailBtn">複製信箱</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Saved Wishlist Panel -->
+    <section id="saved" class="panel" aria-labelledby="savedHeading">
+      <div class="sec-head">
+        <h2 id="savedHeading">我的志願分析清單</h2>
+        <span class="tag tag-neutral tabular" id="savedSummaryBadge">0 所收藏</span>
+      </div>
+      <p class="sec-desc">
+        收藏清單與個人備註僅儲存在目前裝置的瀏覽器中，不會上傳伺服器。匯出 CSV 可於試算表中與師長、家長共同討論。
+      </p>
+
+      <div class="filter-toolbar no-print" style="margin:0 0 16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="exportCsvBtn">匯出 CSV 分析表</button>
+          <button type="button" class="btn" id="copySavedBtn">複製純文字清單</button>
+          <button type="button" class="btn subtle" onclick="showTab('schools')">繼續探索校系</button>
+        </div>
+        <button type="button" class="btn sm subtle" id="clearSavedBtn">清空清單</button>
+      </div>
+
+      <div id="savedList"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">藝途 — 台灣美術設計升學導航</div>
+        <p style="margin:4px 0 8px;">
+          <strong>網站設計者：TOM CHEN</strong> ｜ 適用對象：台灣美術設計相關科系高中職畢業生 ｜ 站長聯繫：<a href="mailto:tom77777tw@gmail.com">tom77777tw@gmail.com</a>
+        </p>
+        <p style="margin:0;color:var(--ink-muted);font-size:12.5px;">
+          免責與時效聲明：本網站所有校系特色、考試日程、選考分析及職涯資訊<strong>僅供參考與升學分析方向使用</strong>。因台灣各大學校系異動、名額與簡章規定皆具時效性，正式報考前務必自行進入各校系官網、大考中心、技專測驗中心及各聯合招生委員會更新確認。本頁為無後端之純前端單檔應用。
+        </p>
+      </div>
+      <div>
+        <strong style="color:var(--ink);">主要官方查核連結</strong>
+        <div class="footer-links">
+          <a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener noreferrer">大考中心</a>
+          <a href="https://www.cape.edu.tw/" target="_blank" rel="noopener noreferrer">術科考試委員會</a>
+          <a href="https://www.cac.edu.tw/" target="_blank" rel="noopener noreferrer">大學甄選會</a>
+          <a href="https://www.uac.edu.tw/" target="_blank" rel="noopener noreferrer">大學分發會</a>
+          <a href="https://www.tcte.edu.tw/" target="_blank" rel="noopener noreferrer">技專測驗中心</a>
+          <a href="https://www.techadmi.edu.tw/" target="_blank" rel="noopener noreferrer">技專招策會</a>
+          <a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener noreferrer">技專聯合會</a>
+          <a href="https://collego.edu.tw/" target="_blank" rel="noopener noreferrer">ColleGo!</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const schools = [
+      // 北部 (33)
+      { id: 1, school: '國立臺北藝術大學', dept: '美術學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測術科', trackGroup: 'hs', domain: '美術創作', feature: '當代藝術創作、繪畫、雕塑、版畫與跨領域媒材實踐', career: '當代藝術家、策展人、藝術教育與創作研究', note: '採學士班單獨招生，完成報到者不得再參加申請入學分發', url: 'https://finearts.tnua.edu.tw/', urlLabel: '學院官網 ↗' },
+      { id: 2, school: '國立臺北藝術大學', dept: '動畫學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '動畫數媒', feature: '角色表演、2D/3D 動畫美學、編導敘事與獨立製片', career: '動畫導演、角色動畫師、分鏡師、影視特效', note: '主辦關渡國際動畫藝術節，採單獨招生與申請入學', url: 'https://www.tnua-ani.com/', urlLabel: '系所官網 ↗' },
+      { id: 3, school: '國立臺北藝術大學', dept: '新媒體藝術學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '互動新媒', feature: '科技藝術、聲音影像、體感裝置與互動媒體創作', career: '新媒體藝術家、互動展演設計、科技策展', note: '重視實驗性與跨科技媒材創作作品集', url: 'https://nma.tnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 4, school: '國立臺北藝術大學', dept: '劇場設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '空間時尚', feature: '舞台、服裝、燈光、技術設計與空間視覺構成', career: '劇場視覺設計、演唱會舞台美術、展場空間設計', note: '結合美術造型、空間與服裝技術實作', url: 'https://design.tnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 5, school: '國立臺灣藝術大學', dept: '美術學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '中西繪畫、當代視覺文化、立體複合媒材與藝術史論', career: '專業藝術創作者、美術教育、藝廊與博物館專業', note: '重視術科基礎與當代視覺文化思辨', url: 'https://arts.ntua.edu.tw/home.jsp?lang=tw', urlLabel: '系所官網 ↗' },
+      { id: 6, school: '國立臺灣藝術大學', dept: '視覺傳達設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面視覺、品牌識別、插畫文化轉譯與整合編輯設計', career: '品牌設計師、平面設計、視覺藝術指導、插畫師', note: '同時招收高中申請與高職設計群四技二專甄選', url: 'https://vcd.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 7, school: '國立臺灣藝術大學', dept: '多媒體動畫藝術學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '手繪與數位動畫、動態影像、跨媒體敘事與數位特效', career: '2D/3D 動畫師、動態圖像設計師、影視前期概念設計', note: '兼顧傳統美術敘事與數位動畫技術', url: 'https://maa.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 8, school: '國立臺灣藝術大學', dept: '工藝設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '陶瓷、金工、木藝、玻璃與數位製造工作室雙軌並重', career: '工藝設計師、生活器物品牌創辦人、珠寶金工設計', note: '採分工作室深度實作教學', url: 'https://crafts.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 9, school: '國立臺灣師範大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '中西畫作、藝術史論、藝術行政與中等美術師資培育', career: '藝術創作者、國高中美術教師、美術館典藏與策展', note: '分設繪畫組、國畫組與美術史論相關領域', url: 'https://www.art.ntnu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 10, school: '國立臺灣師範大學', dept: '設計學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '視覺設計與產品設計組並行，融合設計研究與國際視野', career: '品牌識別、產品設計、UI/UX 設計與設計研究', note: '具設計教育與跨學院資源優勢', url: 'https://www.design.ntnu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 11, school: '國立臺灣科技大學', dept: '設計系（商業設計／工業設計）', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '台灣頂尖設計學府，涵蓋商業視覺、品牌整合與工業產品設計', career: '品牌藝術指導、產品設計師、使用者體驗設計', note: '高職設計群首選志願之一，亦開放高中四技申請入學', url: 'https://www.dt.ntust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 12, school: '國立臺北科技大學', dept: '互動設計系', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '互動新媒', feature: '視覺互動、媒體運算、UX 研究與數位體驗設計並重', career: 'UI/UX 設計師、互動前端設計、XR／體驗設計師', note: '分為媒體設計組與視覺傳達組等多元方向，請依當年度簡章核對', url: 'https://ixd.ntut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 13, school: '國立臺北科技大學', dept: '工業設計系', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '產品造型、CMF 材質、家具設計與產學實務導向', career: '工業設計師、消費電子產品設計、交通工具與機構設計', note: '實作工坊資源齊備，產學合作緊密', url: 'https://wwwid.ntut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 14, school: '國立臺北教育大學', dept: '藝術與造形設計學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '藝術創作與造形設計分組，結合當代藝術與國小視覺藝術師培', career: '藝術創作、產品與工藝設計、兒童美術教育與策展', note: '分設藝術組與設計組，各有不同術科與學測採計重點', url: 'https://s12.ntue.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 15, school: '臺北市立大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市中正區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '個人創作、社會實踐、公共藝術與視覺藝術師資培育', career: '藝術教育、插畫與繪畫創作、藝術行政與療癒相關', note: '位處博愛特區，緊鄰北市重要藝文場館', url: 'https://art.utaipei.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 16, school: '國立清華大學', dept: '藝術與設計學系（創作組／設計組）', system: '一般大學', pub: '國立', region: '北部', city: '新竹市東區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '結合清大科技藝術資源，培育當代創作、立體工藝與跨科技設計人才', career: '當代藝術家、工藝與產品設計、科技藝術策展', note: '分為創作組與設計組，並可跨修清大科技藝術與資訊學程', url: 'https://artdesign.nthu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 17, school: '國立臺北商業大學', dept: '商業設計管理系', system: '科技大學', pub: '國立', region: '北部', city: '桃園市平鎮區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '商業設計結合品牌行銷、企劃管理與商品包裝應用', career: '品牌視覺企劃、商業設計師、整合行銷與電商視覺', note: '設計與商業管理雙核心，位於桃園平鎮校區', url: 'https://cdm.ntub.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 18, school: '國立臺北商業大學', dept: '數位多媒體設計系', system: '科技大學', pub: '國立', region: '北部', city: '桃園市平鎮區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '遊戲美術、數位動畫、影音剪輯與 AI 多媒體互動應用', career: '遊戲美術設計、多媒體設計師、動態影音製作', note: '位於桃園校區，收錄高職設計群與高中四技申請名額', url: 'https://dmd.ntub.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 19, school: '實踐大學', dept: '媒體傳達設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '創意媒體與數位 3D 動畫組並行，強調實驗影像、概念發想與美學張力', career: '創意總監、實驗動畫師、互動媒體與遊戲美術設計', note: '分創意媒體設計組與數位3D動畫設計組；同時招收高中申請與統測管道', url: 'https://sccd.usc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 20, school: '實踐大學', dept: '工業產品設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '以生活美學與國際工作坊著稱，強化產品設計與實體打樣能力', career: '工業設計師、生活風格產品設計、設計策略顧問', note: '臺北校區大直設計學院核心系所之一', url: 'https://scid.usc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 21, school: '實踐大學', dept: '服裝設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '空間時尚', feature: '國際知名服裝教育重鎮，涵蓋服裝設計、織品構成與時尚展演', career: '服裝設計師、造型師、時尚品牌經營與織品開發', note: '重視服裝創作作品集與展演實務', url: 'https://scfd.usc.edu.tw/zh', urlLabel: '系所官網 ↗' },
+      { id: 22, school: '輔仁大學', dept: '應用美術學系', system: '一般大學', pub: '私立', region: '北部', city: '新北市新莊區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '涵蓋視覺傳達、電腦動畫、室內設計與金工產品四大領域課程', career: '平面品牌設計、插畫與動畫設計、金工飾品與空間設計', note: '大一二打底後可深入多元應用設計模組', url: 'https://www.aart.fju.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 23, school: '大同大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '學測／術科', trackGroup: 'hs', domain: '互動新媒', feature: '聚焦數位遊戲設計、互動媒體、3D 動畫與生成式 AI 數位內容創作', career: '遊戲美術與企劃、互動設計師、UI/UX 與數位媒體製作', note: '已由原媒體設計學系更名為數位媒體設計學系，位處北市中心', url: 'https://md.ttu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 24, school: '世新大學', dept: '數位多媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '學測／術科', trackGroup: 'hs', domain: '動畫數媒', feature: '分設動畫設計組與遊戲設計組，整合傳播敘事與即時運算影視', career: '2D/3D 動畫師、遊戲美術與關卡設計、虛擬棚製作', note: '依托世新傳播與智能攝製基地資源', url: 'https://dma.wp.shu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 25, school: '世新大學', dept: '圖文傳播學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '以商業攝影、平面視覺設計與跨媒材影像製作為核心', career: '商業攝影師、視覺設計師、雜誌編輯與數位社群視覺', note: '結合攝影棚實拍與 3D／生成式視覺後製', url: 'https://gc.shu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 26, school: '中原大學', dept: '商業設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市中壢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '設有商業設計組與產品設計組，強調跨界合作、品牌實戰與人文美學', career: '品牌設計師、包裝設計、廣告創意與產品企劃', note: '兼招高中學測與高職設計群管道學生', url: 'https://cycd.cycu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 27, school: '元智大學', dept: '藝術與設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市中壢區', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '結合當代藝術創作、空間裝置、數位製造與 AI 跨域創作', career: '策展企劃、裝置與跨媒體創作、空間及品牌美學設計', note: '不侷限傳統畫種，重視實驗性思考與多媒材整合', url: 'https://www.ad.yzu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 28, school: '銘傳大學', dept: '商業設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市龜山區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '廣告視覺、品牌包裝、插畫繪本與文化商品創意設計', career: '廣告設計、品牌識別、插畫師與包裝設計師', note: '高職設計群四技甄選與高中申請入學熱門私立校系', url: 'https://mcucd.mcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 29, school: '銘傳大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市龜山區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '遊戲互動、動畫文創、影視特效與 AI 生成式美術應用', career: '遊戲美術設計、影視特效師、動畫與互動設計師', note: '雙軌招生，重視數位作品與分鏡敘事能力', url: 'https://dmd.mcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 30, school: '明志科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '新北市泰山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '資訊視覺化、包裝識別、品牌企劃搭配全校必修一年期校外實習', career: '企業識別設計、品牌設計師、包裝設計與商業平面', note: '特色為大三起完整業界實習機制，就業銜接度高', url: 'https://vcd.mcut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 31, school: '中國科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、包裝、編輯、影像與國際競賽實戰指導', career: '平面視覺設計、包裝設計、數位行銷與廣告製作', note: '位於臺北文山校區，競賽指導與產學實作豐富', url: 'https://www.cute.edu.tw/dvcd/master.html', urlLabel: '系所頁面 ↗' },
+      { id: 32, school: '中國科技大學', dept: '數位多媒體設計系', system: '科技大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '3D 動畫、動作捕捉技術、遊戲美術與 VR 虛擬實境敘事', career: '3D 動畫師、動作捕捉技術人員、遊戲美術設計', note: '具備動作捕捉與 XR 專業實驗室設備', url: 'https://dmd.cute.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 33, school: '景文科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '新北市新店區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計立體化、環境視覺設計、3D 列印實驗與品牌實務', career: '商業視覺設計、海報與印刷設計、空間視覺指標設計', note: '已查證系所現況，招生組別以官方簡章為準', url: 'https://vcd.just.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 中部 (16)
+      { id: 34, school: '國立雲林科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '品牌視覺、設計研究、數位影音整合與國際設計競賽實力強', career: '品牌設計總監、包裝與資訊設計、商業攝影與動態視覺', note: '中部頂尖國立科大設計重鎮，統測與高中四技申請皆具代表性', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-61', urlLabel: '系所專區 ↗' },
+      { id: 35, school: '國立雲林科技大學', dept: '數位媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '2D/3D 動畫、遊戲開發、互動媒體與多媒體專案製作', career: '動畫師、遊戲開發美術、互動新媒體工程與設計', note: '在放視大賞與國際競賽表現活躍', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-62', urlLabel: '系所專區 ↗' },
+      { id: 36, school: '國立雲林科技大學', dept: '創意生活設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '文創跨域', feature: '文化生活設計、在地創生、服務體驗與品牌策展規劃', career: '文創品牌企劃、展覽與空間體驗設計、服務設計師', note: '結合生活美學、文化研究與商業設計企劃', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-63', urlLabel: '系所專區 ↗' },
+      { id: 37, school: '國立臺中科技大學', dept: '商業設計系', system: '科技大學', pub: '國立', region: '中部', city: '臺中市北區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '廣告與包裝設計為核心，結合插畫繪本、品牌傳播與創業孵化基地', career: '廣告設計、品牌包裝設計師、插畫與自媒體創業', note: '位於臺中市區，產學實習與設計創業風氣興盛', url: 'https://cd.nutc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 38, school: '國立臺中科技大學', dept: '多媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '臺中市北區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '多媒體系統、影音動畫、數位繪圖與前端互動設計應用', career: '多媒體設計師、動態影音製作、網頁與遊戲美術', note: '兼顧視覺美感與多媒體互動系統實作', url: 'https://md.nutc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 39, school: '國立臺中教育大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '中部', city: '臺中市西區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '繪畫、版畫、膠彩、書畫與視覺藝術師資培育、插畫繪本選修', career: '美術教師、藝術創作者、插畫繪本與平面設計', note: '師資培育與創作應用兼備，位於臺中草悟道生活圈', url: 'https://finearts.ntcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 40, school: '國立彰化師範大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '中部', city: '彰化縣彰化市', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '西畫、水墨、立體雕塑、藝術教育與當代藝術策展', career: '國高中美術教師、當代藝術家、藝術行政與文創設計', note: '中部重要美術師資培育基地', url: 'https://artwww.ncue.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 41, school: '國立虎尾科技大學', dept: '多媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣虎尾鎮', track: '統測為主', trackGroup: 'tvet', domain: '動畫數媒', feature: '數位影音、動畫製作、多媒體互動科技與遊戲美術實務', career: '影視後製剪輯、2D/3D 動畫與遊戲美術、互動媒體設計', note: '國立技職數媒代表科系之一，重實作與校外實習', url: 'https://mmd.nfu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 42, school: '東海大學', dept: '美術學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市西屯區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '古典西畫、膠彩、水墨雕塑與當代複合媒材、藝術行政實習並行', career: '藝術創作、畫廊與藝術行政、數位影像與插畫工作', note: '兼具深厚創作工作室訓練與當代藝術視野', url: 'https://fineart.thu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 43, school: '東海大學', dept: '工業設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市西屯區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '產品創新、人因互動、永續設計與生成式 AI 設計整合', career: '工業產品設計師、設計研究員、使用者體驗設計', note: '歷史悠久的設計名校，創藝學院資源完整', url: 'https://id.thu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 44, school: '朝陽科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '包裝、品牌識別、數位繪畫、動態圖像與實戰競賽訓練', career: '品牌平面設計、包裝與商業視覺、中等設計群教師', note: '設計競賽獲獎率高，亦有多位校友任教於高職廣設科', url: 'https://visual.cyut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 45, school: '嶺東科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市南屯區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '企業識別、包裝實務、書籍裝幀與品牌策略設計', career: '平面品牌設計、包裝結構設計、藝術指導', note: '與校內設計學院及藝術中心展演資源連結緊密', url: 'https://www.techadmi.edu.tw/schools_detail.php?psrid=218', urlLabel: '招策會校系資訊 ↗' },
+      { id: 46, school: '嶺東科技大學', dept: '數位媒體設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市南屯區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '角色設計、2D/3D 動畫、遊戲美術與數位影像後製', career: '角色美術師、遊戲與動畫製作、動態影像設計', note: '同時招收設計群、商管群與藝術群影視類，以當年簡章為準', url: 'https://techadmi.edu.tw/schools_detail_search.php?psrid=218&seq=5816', urlLabel: '招策會校系資訊 ↗' },
+      { id: 47, school: '亞洲大學', dept: '數位媒體設計學系（視覺傳達組）', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '整併視覺傳達與數位媒體資源，強化品牌、海報與互動視覺設計', career: '視覺傳達設計、品牌識別、資訊與介面設計', note: '最新整併分組名稱為數位媒體設計學系（視覺傳達組）', url: 'https://vcd.asia.edu.tw/', urlLabel: '系組官網 ↗' },
+      { id: 48, school: '亞洲大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '2D/3D 動畫、遊戲設計結合 AI 生成與國際競賽培育', career: '動畫設計、遊戲開發美術、數位內容創意總監', note: '校內安藤忠雄現代美術館提供豐富藝文展演環境', url: 'https://dmd.asia.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 49, school: '亞洲大學', dept: '創意商品設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '生活用品、文化創意商品開發、3D 打樣與國際設計工作營', career: '文創商品設計、產品設計師、品牌商品企劃', note: '注重國際設計比賽與跨領域商品實作', url: 'https://cpd.asia.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 南部 (18)
+      { id: 50, school: '國立成功大學', dept: '工業設計學系', system: '一般大學', pub: '國立', region: '南部', city: '臺南市東區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '頂尖綜合大學設計系，結合人因工程、產品創新與系統設計思考', career: '產品設計師、UI/UX 研究與設計、科技業硬體設計策略', note: '適合數理與設計邏輯兼備、重視產學研發之高中生', url: 'https://ide.ncku.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 51, school: '國立臺南藝術大學', dept: '材質創作與設計系', system: '藝術大學', pub: '國立', region: '南部', city: '臺南市官田區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '採木質、金工、陶瓷、纖維與玻璃工作室制，融合藝術工藝與產品設計', career: '工藝藝術家、家具與生活設計、首飾金工與品牌創業', note: '強調親手掌握材質語言與駐村級創作環境', url: 'https://materialarts.tnnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 52, school: '國立臺南大學', dept: '視覺藝術與設計學系', system: '一般大學', pub: '國立', region: '南部', city: '臺南市中西區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '五大體系並行：中西繪畫、版畫雕塑、設計應用、藝術史論與師培', career: '美術教師、藝術創作者、視覺設計與文化行政', note: '融合傳統美術根基與視覺設計實務', url: 'https://fineart.nutn.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 53, school: '國立嘉義大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '南部', city: '嘉義縣民雄鄉', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '涵蓋中西繪畫、應用工藝媒材（陶藝／版畫）與電腦藝術設計學程', career: '藝術創作者、美術教師、繪本與數位媒體設計', note: '設有新藝樓與藝術館專業創作與展演空間', url: 'https://www.ncyu.edu.tw/art/', urlLabel: '系所官網 ↗' },
+      { id: 54, school: '國立高雄師範大學', dept: '視覺設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '重視文化內涵、商業設計、視覺文創與產學實務交流', career: '視覺設計師、品牌企劃、藝術與設計教育', note: '位處高師大燕巢校區藝術學院', url: 'https://vd.nknu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 55, school: '國立高雄師範大學', dept: '工業設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '產品開發、創意設計與製造應用並重，連結高雄製造與設計產業', career: '工業設計師、產品機構規劃、設計專案管理', note: '南部國立大學重要工業設計系所', url: 'https://id.nknu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 56, school: '國立高雄大學', dept: '工藝與創意設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市楠梓區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '結合傳統工藝技法（金工／木竹／陶瓷）與當代數位創意設計', career: '生活工藝設計、文創商品開發、品牌設計師', note: '著重手造溫度與商業商品化轉譯', url: 'https://ccd.nuk.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 57, school: '國立高雄科技大學', dept: '文化創意產業系', system: '科技大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '文創跨域', feature: '跨文學、設計與行銷傳播整合，培育文創品牌與展演企劃人才', career: '文創專案企劃、品牌策展、地方創生與整合行銷', note: '部分課程於燕巢／建工校區授課，報考前可確認校區', url: 'https://cci.nkust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 58, school: '國立屏東大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '南部', city: '屏東縣屏東市', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '西畫、水墨、立體造形、數位創作與兒童藝術教育均衡發展', career: '視覺藝術創作、國小藝術教師、文化展演與策展', note: '融合多元媒材創作與在地文化觀察', url: 'https://vart.nptu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 59, school: '國立屏東科技大學', dept: '木材科學與設計系', system: '科技大學', pub: '國立', region: '南部', city: '屏東縣內埔鄉', track: '統測為主', trackGroup: 'tvet', domain: '工業工藝', feature: '從木材材料科學延伸至木作家具、室內木構與工藝產品設計', career: '木藝家具設計師、實木空間與文創產品開發', note: '具創新研發大樓與大型木工設計實作工坊', url: 'https://wsd.npust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 60, school: '台南應用科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、品牌包裝、繪本插畫與國際設計獎實戰經驗豐富', career: '平面與包裝設計師、品牌規劃、插畫創作者', note: '南台灣設計群指標校系之一，校友網與競賽表現突出', url: 'https://vcd.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 61, school: '台南應用科技大學', dept: '多媒體動畫系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '手繪動畫、2D/3D 電腦動畫、停格動畫、動態圖像與角色造型', career: '動畫師、動態設計師、影視製作與展示科技應用', note: '從基礎逐格到 3D 動畫製作體系完整', url: 'https://dma.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 62, school: '台南應用科技大學', dept: '漫畫系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '全台少見以漫畫、條漫、角色插畫與原創 IP 敘事為專業之獨立學系', career: '漫畫家、條漫與分鏡助手、角色插畫師、IP 授權設計', note: '極適合熱愛原創角色、漫畫分鏡與日韓條漫創作的高中職生', url: 'https://comic.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 63, school: '南臺科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '品牌企劃、視覺創意與商業數位應用整合', career: '視覺設計師、品牌整合行銷、多媒體視覺製作', note: '數位設計學院資源完整，注重產學專題', url: 'https://vc.stust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 64, school: '崑山科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、版面編輯、3D 繪圖與動態媒體設計並行', career: '廣告設計、平面品牌、包裝與動畫視覺', note: '創意媒體學院歷史悠久，專題創作風氣佳', url: 'https://www.vcd.ksu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 65, school: '崑山科技大學', dept: '視訊傳播設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '影視攝製、導演編劇、攝影燈光與影視美術後製', career: '影視美術、攝影燈光師、剪輯與影音導演', note: '南台灣影視與影像敘事技職教育重鎮', url: 'https://mpv.ksu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 66, school: '樹德科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '插畫表現、品牌包裝、視覺創意並在青春設計節表現優異', career: '插畫設計、品牌平面設計、商業廣告設計', note: '重視學生專題策展與商業創意競賽', url: 'https://www.vcd.stu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 67, school: '樹德科技大學', dept: '動畫與遊戲設計系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '全台首創遊戲設計系之一，聚焦動畫、遊戲美術與互動媒體實戰', career: '遊戲美術師、3D 動畫師、互動媒體開發與特效', note: '具備海外實習合作與遊戲專案開發訓練', url: 'https://www.dgd.stu.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 東部 (3)
+      { id: 68, school: '國立東華大學', dept: '藝術與設計學系', system: '一般大學', pub: '國立', region: '東部', city: '花蓮縣壽豐鄉', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '融合當代平面與立體造型藝術創作、視覺傳達設計與數位科技藝術', career: '藝術創作者、視覺設計、文化藝術策展與教育', note: '環境開闊，兼修純藝創作與應用設計', url: 'https://artech.ndhu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 69, school: '國立東華大學', dept: '藝術創意產業學系', system: '一般大學', pub: '國立', region: '東部', city: '花蓮縣壽豐鄉', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '結合原民／地方文化、工藝文創設計、數位行銷與藝術管理', career: '文創產業企劃、藝術行政與策展、文化商品開發', note: '適合對文化故事、工藝應用與文創經營有興趣者', url: 'https://artci.ndhu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 70, school: '國立臺東大學', dept: '美術產業學系', system: '一般大學', pub: '國立', region: '東部', city: '臺東縣臺東市', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '分藝術創作與產業設計雙向課程，結合在地工藝、公共藝術與文創應用', career: '藝術創作、文創商品與視覺設計、文化場館企劃', note: '兼顧繪畫創作根基與文化產業實作應用', url: 'https://art.nttu.edu.tw/', urlLabel: '系所官網 ↗' }
+    ];
+
+    const tvetSubjects = [
+      { id: 'ch', name: '國文', desc: '共同科目' },
+      { id: 'en', name: '英文', desc: '共同科目' },
+      { id: 'math', name: '數學 B', desc: '共同科目' },
+      { id: 'p1', name: '專業科目（一）', desc: '色彩原理、造形原理、設計概論' },
+      { id: 'p2', name: '專業科目（二）', desc: '基本設計實作、繪畫基礎、圖學（跨群必考）' }
+    ];
+
+    const hsGsatList = [
+      { id: 'ch', name: '國文' },
+      { id: 'en', name: '英文' },
+      { id: 'ma', name: '數學 A' },
+      { id: 'mb', name: '數學 B' },
+      { id: 'so', name: '社會' },
+      { id: 'sc', name: '自然' }
+    ];
+
+    const hsArtList = [
+      { id: 'sketch', name: '素描' },
+      { id: 'paint', name: '彩繪技法' },
+      { id: 'creative', name: '創意表現' },
+      { id: 'ink', name: '水墨書畫' },
+      { id: 'apprec', name: '美術鑑賞' }
+    ];
+
+    const careerData = [
+      {
+        domain: '美術創作',
+        summary: '深化素描、西畫、水墨、版畫、雕塑與當代觀念藝術，建構個人視覺語言與展覽敘事能力。',
+        jobs: '當代藝術家、專職畫家／插畫家、國中小美術教師、美術館策展與典藏研究',
+        skills: '媒材掌握、藝術史論素養、創作論述撰寫、展覽空間規劃'
+      },
+      {
+        domain: '視覺商業',
+        summary: '整合字體編排、品牌識別、包裝結構、海報與廣告傳播，解決品牌與商業溝通問題。',
+        jobs: '平面設計師、品牌設計師、包裝設計師、藝術指導、商業攝影與視覺行銷',
+        skills: 'Illustrator / Photoshop / InDesign、Figma、品牌策略、印刷與材質實務'
+      },
+      {
+        domain: '動畫數媒',
+        summary: '涵蓋角色設定、故事分鏡、2D/3D 動畫、條漫創作與影視特效後製，將故事具象化為動態影像。',
+        jobs: '2D/3D 動畫師、漫畫與插畫作者、遊戲角色美術、動態設計師（Motion）、影視特效',
+        skills: '分鏡敘事、Blender / Maya / AE / Clip Studio Paint、AI 輔助概念發想'
+      },
+      {
+        domain: '互動新媒',
+        summary: '結合視覺設計、使用者體驗研究、網頁與 APP 介面、互動裝置及運算藝術，打造人機體驗。',
+        jobs: 'UI/UX 設計師、數位產品設計師、互動展演設計、新媒體藝術與創意前端開發',
+        skills: 'Figma 原型設計、使用者訪談測試、基本程式／互動引擎（TouchDesigner / Unity）'
+      },
+      {
+        domain: '工業工藝',
+        summary: '從消費電子與生活產品出發，到金工、陶瓷、木質、玻璃工藝，兼顧機構人因與材料美感。',
+        jobs: '工業產品設計師、CMF 材質研究、生活器物工藝師、珠寶與家具設計師',
+        skills: 'Rhino / SolidWorks 3D 建模、手繪草圖與打樣、材質加工、永續設計思維'
+      },
+      {
+        domain: '空間時尚',
+        summary: '橫跨舞台劇場美術、燈光空間視覺，以及服裝打版構成、織品媒材與時尚造型展演。',
+        jobs: '劇場與舞台美術設計、展場設計、服裝設計師、造型與時尚品牌企劃',
+        skills: '空間尺度感、立體剪裁與結構、燈光與材質氛圍營造、專案執行協調'
+      },
+      {
+        domain: '文創跨域',
+        summary: '融合地方創生、文化資產轉譯、策展企劃與商業營運模式，將美感帶入生活與產業專案。',
+        jobs: '文創品牌企劃、展覽策展人、藝術行政、文化行銷與永續體驗設計師',
+        skills: '田野調查、故事企劃提案、跨領域溝通整合、資源管理與市場敏感度'
+      }
+    ];
+
+    const planTasks = {
+      tvet: [
+        {
+          title: '2026/11–12｜簡章核對與統測報名定案',
+          items: [
+            '完成高一至高三模擬考成績分析，評估國文、英文與數學 B 表現',
+            '盤點目標設計群校系於 116 甄選一階與聯合登記分發之選採科目',
+            '於 2026/12/03 招生簡章公告後，確認最終選考組合（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考）',
+            '配合學校或個別報名時程完成 116 統測報名（2026/12/09–21）與報名資料確認'
+          ]
+        },
+        {
+          title: '2027/01–02｜寒假專一專二強化與作品集精選',
+          items: [
+            '系統化整理專業科目（一）設計概論、色彩學、造形原理錯題與重點筆記',
+            '計時練習專業科目（二）麥克筆、表現技法、圖學與創意構圖速度',
+            '從歷年作品中精選 4–6 件代表作，補足 1 件有完整設計脈絡的原創專案',
+            '確認是否具技優甄審、繁星推薦或特殊選才資格與繳件時程'
+          ]
+        },
+        {
+          title: '2027/03–04｜統測最後衝刺與應試',
+          items: [
+            '依個人選考科目與目標校系加權倍率，調整最後 6 週讀書時間配比',
+            '每週固定完成一次全真模擬計時測驗，穩定專二實作時間分配',
+            '完成個人學習歷程自述與作品集 PDF 初稿編排（注意各校檔案大小限制）',
+            '參加 116 學年度四技二專統一入學測驗（2027/04/24–25）'
+          ]
+        },
+        {
+          title: '2027/05–08｜甄選二階與聯合登記分發決策',
+          items: [
+            '依統測成績在「我的志願」重新區分夢想、主攻與穩健校系落點',
+            '針對通過一階篩選的校系客製化調整備審資料與作品敘事重點',
+            '完成 1–3 分鐘作品口頭簡報與面試模擬問答練習',
+            '核對甄選正備取報到與放棄期限，必要時完成聯合登記分發志願選填'
+          ]
+        }
+      ],
+      hs: [
+        {
+          title: '2026/11–12｜學測與術科定調與獨招關注',
+          items: [
+            '整理高三模擬考級分落點，盤點國、英、社、數 B 等學測優勢科目',
+            '確認目標美術與設計系是否採計「大學美術術科」及其門檻（如素描、彩繪、創意表現）',
+            '確認 116 學測（11/10 報名截止）與美術術科考試報名確認資料無誤',
+            '若有意報考北藝大等單獨招生管道，於 11–12 月完成簡章下載、報名與初試準備'
+          ]
+        },
+        {
+          title: '2027/01–02｜學測與美術術科應試・寒假作品統整',
+          items: [
+            '參加 116 學年度學科能力測驗（2027/01/22–24）',
+            '參加 116 學年度大學美術術科考試（2027/01/29–30）',
+            '整理素描、水彩、創意設計或複合媒材作品，完成高品質作品攝影與掃描',
+            '同步評估「四技申請入學」（以學測申請臺科大、雲科大、實踐等設計系）志願'
+          ]
+        },
+        {
+          title: '2027/03–05｜繁星・申請入學一階與二階面試審查',
+          items: [
+            '依據學測與術科成績五標，在「我的志願」挑選 6 個申請入學志願與四技申請志願',
+            '客製化撰寫各校系學習歷程自述、就讀動機與作品集重點排版',
+            '若報考北藝大獨招或大學術科現場創作複試，完成模擬實作與作品著作權切結確認',
+            '練習 3 分鐘個人創作理念口述與面試問答，並於規定時間完成就讀志願序登記'
+          ]
+        },
+        {
+          title: '2027/06–08｜分科測驗衝刺與最終分發報到',
+          items: [
+            '若預備參與分科測驗，於 6 月初確認報名並鎖定採計數乙／歷史／地理／公民／術科之校系組合',
+            '參加 116 學年度分科測驗（2027/07/10–11）',
+            '依據考試分發入學簡章與採計組合填滿安全志願序，完成最終錄取報到'
+          ]
+        }
+      ]
+    };
+
+    // State
+    let state = {
+      tab: 'overview',
+      identity: 'all',
+      simMode: 'tvet',
+      tvetGroup: 'single',
+      tvetSelected: new Set(['ch', 'en', 'p1', 'p2']),
+      tvetScores: {},
+      hsGsatSelected: new Set(['ch', 'en', 'mb', 'so']),
+      hsArtSelected: new Set(['sketch', 'paint', 'creative']),
+      domainFilter: 'all',
+      planTrack: 'tvet',
+      saved: JSON.parse(localStorage.getItem('yitu_saved_v1') || '{}'),
+      tasksDone: JSON.parse(localStorage.getItem('yitu_tasks_v1') || '{}')
+    };
+
+    // Toast notification
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Tab Navigation
+    function showTab(tabId) {
+      state.tab = tabId;
+      document.querySelectorAll('.nav-tab, .saved-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('section.panel').forEach(sec => {
+        sec.classList.toggle('active', sec.id === tabId);
+      });
+      if (tabId === 'saved') renderSaved();
+      const topPos = document.querySelector('.main-wrap').offsetTop - 74;
+      if (window.scrollY > topPos) {
+        window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => showTab(btn.dataset.tab));
+    });
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      showTab('overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Identity Switcher
+    function setIdentity(id) {
+      state.identity = id;
+      document.querySelectorAll('#identitySwitch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.identity === id);
+      });
+      const badge = document.getElementById('identityStatusBadge');
+      const cardHs = document.getElementById('trackCardHs');
+      const cardTvet = document.getElementById('trackCardTvet');
+      cardHs.classList.remove('highlighted');
+      cardTvet.classList.remove('highlighted');
+
+      if (id === 'hs') {
+        badge.textContent = '目前聚焦：普通高中（學測／術科／獨招／四技申請）';
+        badge.className = 'tag tag-hs';
+        cardHs.classList.add('highlighted');
+        setSimMode('hs');
+        setPlanTrack('hs');
+      } else if (id === 'tvet') {
+        badge.textContent = '目前聚焦：技術型高中（116 統測設計群自主選考）';
+        badge.className = 'tag tag-tvet';
+        cardTvet.classList.add('highlighted');
+        setSimMode('tvet');
+        setPlanTrack('tvet');
+      } else {
+        badge.textContent = '目前檢視：高中職全部升學路徑';
+        badge.className = 'tag tag-neutral';
+      }
+    }
+
+    document.querySelectorAll('#identitySwitch button').forEach(btn => {
+      btn.addEventListener('click', () => setIdentity(btn.dataset.identity));
+    });
+
+    // Save / Wishlist Helpers
+    function persistSaved() {
+      localStorage.setItem('yitu_saved_v1', JSON.stringify(state.saved));
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const count = Object.keys(state.saved).length;
+      document.getElementById('savedNavCount').textContent = count;
+      const summaryBadge = document.getElementById('savedSummaryBadge');
+      if (summaryBadge) summaryBadge.textContent = `${count} 所收藏`;
+    }
+
+    function toggleSave(id) {
+      const target = schools.find(s => s.id === id);
+      if (!target) return;
+      if (state.saved[id]) {
+        delete state.saved[id];
+        showToast(`已從志願移除「${target.school} ${target.dept}」`);
+      } else {
+        state.saved[id] = { tier: '研究中', memo: '' };
+        showToast(`已收藏「${target.school} ${target.dept}」`);
+      }
+      persistSaved();
+      renderSchools();
+      if (state.tab === 'saved') renderSaved();
+    }
+
+    // Track tag helper
+    function getTrackTag(s) {
+      if (s.trackGroup === 'hs') return `<span class="tag tag-hs">${s.track}</span>`;
+      if (s.trackGroup === 'tvet') return `<span class="tag tag-tvet">${s.track}</span>`;
+      return `<span class="tag tag-both">${s.track}</span>`;
+    }
+
+    // Mobile Filter Toggle
+    const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+    const filterGrid = document.getElementById('filterGrid');
+    mobileFilterBtn.addEventListener('click', () => {
+      const open = filterGrid.classList.toggle('open');
+      mobileFilterBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    function updateActiveFilterCount() {
+      const ids = ['fRegion', 'fPub', 'fSystem', 'fTrack'];
+      const activeCount = ids.filter(id => document.getElementById(id).value !== 'all').length;
+      const badge = document.getElementById('activeFilterCount');
+      if (activeCount > 0) {
+        badge.style.display = 'inline-flex';
+        badge.textContent = activeCount;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    // Render Schools
+    function renderSchools() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const region = document.getElementById('fRegion').value;
+      const pub = document.getElementById('fPub').value;
+      const system = document.getElementById('fSystem').value;
+      const track = document.getElementById('fTrack').value;
+      const domain = state.domainFilter;
+      const onlySaved = document.getElementById('onlySaved').checked;
+
+      updateActiveFilterCount();
+
+      const filtered = schools.filter(s => {
+        if (q) {
+          const hay = [s.school, s.dept, s.city, s.feature, s.career, s.domain, s.system, s.note].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (region !== 'all' && s.region !== region) return false;
+        if (pub !== 'all' && s.pub !== pub) return false;
+        if (system !== 'all' && s.system !== system) return false;
+        if (track === 'hs' && !(s.trackGroup === 'hs' || s.trackGroup === 'both')) return false;
+        if (track === 'tvet' && !(s.trackGroup === 'tvet' || s.trackGroup === 'both')) return false;
+        if (track === 'both' && s.trackGroup !== 'both') return false;
+        if (domain !== 'all' && s.domain !== domain) return false;
+        if (onlySaved && !state.saved[s.id]) return false;
+        return true;
+      });
+
+      document.getElementById('resultCount').textContent = `顯示 ${filtered.length} / ${schools.length} 筆`;
+      const container = document.getElementById('schoolResults');
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="card" style="grid-column:1/-1;text-align:center;padding:36px 20px;">
+            <h3 style="margin-bottom:6px;">沒有符合條件的校系</h3>
+            <p class="kpi-note" style="margin-bottom:14px;">建議放寬地區、升學路徑或關鍵字條件再試一次。</p>
+            <button type="button" class="btn primary sm" onclick="resetSchoolFilters()">重設所有篩選</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const isSaved = Boolean(state.saved[s.id]);
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.school + ' ' + s.city)}`;
+        return `
+          <article class="card interactive school-card">
+            <div class="school-top">
+              <span class="tag tag-neutral">${s.region} · ${s.pub} · ${s.system}</span>
+              ${getTrackTag(s)}
+            </div>
+            <div>
+              <h3 class="school-name">${s.school}</h3>
+              <div class="school-dept">${s.dept}</div>
+            </div>
+            <div class="school-loc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>${s.city}</span>
+            </div>
+            <p class="school-feature">${s.feature}</p>
+            <div class="school-meta">
+              <span class="meta-pill">領域：${s.domain}</span>
+              <span class="meta-pill">發展：${s.career}</span>
+            </div>
+            ${s.note ? `<div class="school-note">💡 ${s.note}</div>` : ''}
+            <div class="school-actions">
+              <button type="button" class="btn sm ${isSaved ? 'primary' : ''}" onclick="toggleSave(${s.id})">
+                ${isSaved ? '✓ 已收藏' : '＋ 加入志願'}
+              </button>
+              <a class="btn sm" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.urlLabel}</a>
+              <a class="btn sm subtle" href="${mapUrl}" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看 ${s.school}">地圖 ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetSchoolFilters() {
+      document.getElementById('q').value = '';
+      ['fRegion', 'fPub', 'fSystem', 'fTrack'].forEach(id => {
+        document.getElementById(id).value = 'all';
+      });
+      document.getElementById('onlySaved').checked = false;
+      state.domainFilter = 'all';
+      document.querySelectorAll('#domainChips .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.domain === 'all');
+      });
+      renderSchools();
+    }
+
+    ['q', 'fRegion', 'fPub', 'fSystem', 'fTrack', 'onlySaved'].forEach(id => {
+      const ev = id === 'q' ? 'input' : 'change';
+      document.getElementById(id).addEventListener(ev, renderSchools);
+    });
+    document.getElementById('clearFilters').addEventListener('click', resetSchoolFilters);
+
+    document.querySelectorAll('#domainChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.domainFilter = btn.dataset.domain;
+        document.querySelectorAll('#domainChips .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSchools();
+      });
+    });
+
+    // Simulator Mode Controls
+    function setSimMode(mode) {
+      state.simMode = mode;
+      document.querySelectorAll('#simModeSwitch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.sim === mode);
+      });
+      document.getElementById('simTvetPane').style.display = mode === 'tvet' ? '' : 'none';
+      document.getElementById('simHsPane').style.display = mode === 'hs' ? '' : 'none';
+    }
+
+    document.querySelectorAll('#simModeSwitch button').forEach(btn => {
+      btn.addEventListener('click', () => setSimMode(btn.dataset.sim));
+    });
+
+    document.querySelectorAll('#tvetGroupSwitch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tvetGroup = btn.dataset.group;
+        document.querySelectorAll('#tvetGroupSwitch button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTvetSummary();
+      });
+    });
+
+    function renderTvetSimulator() {
+      document.getElementById('tvetChecks').innerHTML = tvetSubjects.map(sub => `
+        <div class="check-row">
+          <input type="checkbox" id="tvet_sub_${sub.id}" ${state.tvetSelected.has(sub.id) ? 'checked' : ''} onchange="toggleTvetSub('${sub.id}', this.checked)">
+          <label for="tvet_sub_${sub.id}">
+            <strong>${sub.name}</strong>
+            <span class="kpi-note" style="display:block;">${sub.desc}</span>
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('tvetScores').innerHTML = tvetSubjects.map(sub => `
+        <div>
+          <label for="tvet_score_${sub.id}" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">${sub.name}</label>
+          <input id="tvet_score_${sub.id}" class="input tabular" type="number" min="0" max="100" placeholder="選填" value="${state.tvetScores[sub.id] ?? ''}" oninput="state.tvetScores['${sub.id}']=this.value;renderTvetSummary()">
+        </div>
+      `).join('');
+
+      renderTvetSummary();
+    }
+
+    function toggleTvetSub(id, checked) {
+      if (checked) state.tvetSelected.add(id);
+      else state.tvetSelected.delete(id);
+      renderTvetSummary();
+    }
+
+    function renderTvetSummary() {
+      const sel = state.tvetSelected;
+      const n = sel.size;
+      const hasP1 = sel.has('p1');
+      const hasP2 = sel.has('p2');
+      const isCross = state.tvetGroup === 'cross';
+      const valid = isCross ? (n >= 3 && hasP2) : (n >= 2 && (hasP1 || hasP2));
+
+      const names = tvetSubjects.filter(s => sel.has(s.id)).map(s => s.name);
+      let strategy = '尚未構成有效選考組合';
+      if (valid) {
+        if (n === 5) strategy = '五科完整型：保留全部甄選與聯登校系機會，不受科目採計限制。';
+        else if (n === 4 && !sel.has('math')) strategy = '四科避數型（國英＋專一專二）：適合數學較弱且英文尚可的考生，須預先核對目標校系是否免採計數學 B。';
+        else if (n === 3 && hasP1 && hasP2) strategy = '三科聚焦型：集中資源衝刺專業一、二與單一共同科，可選校系範圍將明顯縮小，須逐校確認。';
+        else if (n === 2) strategy = '專業核心型：符合單群最低 2 科規定，但可報考之甄選與聯登管道極為有限，務必提前比對簡章。';
+        else strategy = '客製組合型：建議逐一前往招策會選採系統交叉比對第一、二階段與登分採計科目。';
+      }
+
+      const enteredScores = tvetSubjects
+        .filter(s => sel.has(s.id) && state.tvetScores[s.id] !== undefined && state.tvetScores[s.id] !== '')
+        .map(s => Number(state.tvetScores[s.id]))
+        .filter(v => !Number.isNaN(v) && v >= 0 && v <= 100);
+      const avgHtml = enteredScores.length
+        ? `<p style="margin-top:8px;"><strong>已填選考科原始平均：</strong><span class="tabular">${(enteredScores.reduce((a, b) => a + b, 0) / enteredScores.length).toFixed(1)} 分</span>（僅供個人練習對照）</p>`
+        : '';
+
+      const ruleMsg = isCross
+        ? (valid ? '✓ 符合 116 統測跨群類最低規則（至少 3 科且專二必考）' : '⚠ 不符合跨群類最低規則：須至少選考 3 科，且「專業科目（二）」為必考')
+        : (valid ? '✓ 符合 116 統測單群類最低規則（至少 2 科且含至少 1 科專業）' : '⚠ 不符合單群類最低規則：須至少選考 2 科，且至少包含 1 科專業科目');
+
+      document.getElementById('tvetSummary').innerHTML = `
+        <div class="kpi-val tabular">${n} 科</div>
+        <p><strong>已選科目：</strong>${names.length ? names.join('、') : '尚未選擇'}</p>
+        <div class="status-box ${valid ? 'status-ok' : 'status-warn'}">${ruleMsg}</div>
+        <p><strong>組合策略評估：</strong>${strategy}</p>
+        <p class="kpi-note">${sel.has('math') ? '目前包含數學 B，可應對所有採計數學 B 之設計或跨域科系。' : '目前未選考數學 B：凡簡章採計數學 B 的校系或聯登管道皆無法使用。'}</p>
+        ${avgHtml}
+      `;
+    }
+
+    function renderHsSimulator() {
+      document.getElementById('hsGsatChecks').innerHTML = hsGsatList.map(sub => `
+        <div class="check-row">
+          <input type="checkbox" id="hs_gsat_${sub.id}" ${state.hsGsatSelected.has(sub.id) ? 'checked' : ''} onchange="toggleHsSet('hsGsatSelected','${sub.id}',this.checked)">
+          <label for="hs_gsat_${sub.id}">${sub.name}</label>
+        </div>
+      `).join('');
+
+      document.getElementById('hsArtChecks').innerHTML = hsArtList.map(sub => `
+        <div class="check-row">
+          <input type="checkbox" id="hs_art_${sub.id}" ${state.hsArtSelected.has(sub.id) ? 'checked' : ''} onchange="toggleHsSet('hsArtSelected','${sub.id}',this.checked)">
+          <label for="hs_art_${sub.id}">${sub.name}</label>
+        </div>
+      `).join('');
+
+      renderHsSummary();
+    }
+
+    function toggleHsSet(key, id, checked) {
+      if (checked) state[key].add(id);
+      else state[key].delete(id);
+      renderHsSummary();
+    }
+
+    function renderHsSummary() {
+      const g = state.hsGsatSelected;
+      const a = state.hsArtSelected;
+      const gNames = hsGsatList.filter(x => g.has(x.id)).map(x => x.name);
+      const aNames = hsArtList.filter(x => a.has(x.id)).map(x => x.name);
+
+      const hasCoreLang = g.has('ch') && g.has('en');
+      const hasMath = g.has('ma') || g.has('mb');
+      const hasFineArtCore = a.has('sketch') && (a.has('paint') || a.has('creative'));
+
+      let statusOk = g.size >= 2;
+      let statusText = statusOk
+        ? `✓ 已選 ${g.size} 科學測 ＋ ${a.size} 項美術術科，可展開對應管道配置`
+        : '⚠ 請至少勾選 2 科學測科目以評估繁星、申請與四技申請資格';
+
+      document.getElementById('hsSummary').innerHTML = `
+        <div class="kpi-val tabular">${g.size} 學測 ＋ ${a.size} 術科</div>
+        <p><strong>學測科目：</strong>${gNames.length ? gNames.join('、') : '未選擇'}</p>
+        <p><strong>美術術科：</strong>${aNames.length ? aNames.join('、') : '未選考術科'}</p>
+        <div class="status-box ${statusOk ? 'status-ok' : 'status-warn'}">${statusText}</div>
+        <ul class="schedule-list">
+          <li><strong>純美術／藝術師培系所</strong><span>${hasCoreLang && hasFineArtCore ? '具備國英與素描／彩繪／創表基礎；部分系所另採水墨或美術鑑賞' : '建議補強國文、英文並留意是否需選考素描、彩繪技法、水墨或鑑賞'}</span></li>
+          <li><strong>大學設計／數媒系</strong><span>${hasCoreLang ? '多採國、英（部分採社或數 B）搭配作品集；部分校系亦參採素描或創表' : '國文、英文為多數設計系檢定核心，建議優先保留'}</span></li>
+          <li><strong>科技大學（四技申請）</strong><span>${g.size >= 3 ? '可用學測國、英、社／數等申請臺科大、北科大、雲科大、實踐等校（多不採大學術科）' : '多數四技申請一階採計 3–4 科學測，可補充選考科目擴大選項'}</span></li>
+          <li><strong>偏工業／科技設計系</strong><span>${hasMath ? '已含數學科，保留工業設計、成大工設與部分跨科技設計系資格' : '未選考數學 A/B，工業設計或理工跨設計系選填範圍可能受限'}</span></li>
+        </ul>
+      `;
+    }
+
+    // Career Section
+    function renderCareers() {
+      document.getElementById('careerGrid').innerHTML = careerData.map(c => `
+        <article class="card interactive" style="display:flex;flex-direction:column;gap:8px;">
+          <div><span class="tag tag-tvet">${c.domain}</span></div>
+          <h3 style="margin-top:4px;">${c.domain}領域</h3>
+          <p>${c.summary}</p>
+          <p style="font-size:13.5px;"><strong>常見發展：</strong>${c.jobs}</p>
+          <p class="kpi-note" style="margin-bottom:8px;"><strong>建議工具與能力：</strong>${c.skills}</p>
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border);">
+            <button type="button" class="btn sm primary" onclick="exploreDomain('${c.domain}')">篩選此領域校系 →</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function exploreDomain(domainName) {
+      state.domainFilter = domainName;
+      document.querySelectorAll('#domainChips .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.domain === domainName);
+      });
+      renderSchools();
+      showTab('schools');
+    }
+
+    // Preparation Plan
+    function setPlanTrack(track) {
+      state.planTrack = track;
+      document.querySelectorAll('#planModeSwitch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.plan === track);
+      });
+      document.getElementById('planTrackLabel').textContent =
+        track === 'tvet' ? '高職・統測設計群升學檢核表' : '高中・學測／術科／獨招升學檢核表';
+      renderTasks();
+    }
+
+    document.querySelectorAll('#planModeSwitch button').forEach(btn => {
+      btn.addEventListener('click', () => setPlanTrack(btn.dataset.plan));
+    });
+
+    function renderTasks() {
+      const track = state.planTrack;
+      const groups = planTasks[track];
+      let total = 0;
+      let complete = 0;
+
+      const html = groups.map((grp, gi) => {
+        const itemsHtml = grp.items.map((item, ii) => {
+          const key = `${track}-${gi}-${ii}`;
+          const checked = Boolean(state.tasksDone[key]);
+          total++;
+          if (checked) complete++;
+          return `
+            <div class="check-row">
+              <input type="checkbox" id="task_${key}" ${checked ? 'checked' : ''} onchange="toggleTask('${key}', this.checked)">
+              <label for="task_${key}" class="${checked ? 'task-done' : ''}">${item}</label>
+            </div>
+          `;
+        }).join('');
+        return `<div class="task-group-title">${grp.title}</div>${itemsHtml}`;
+      }).join('');
+
+      document.getElementById('taskList').innerHTML = html;
+      document.getElementById('progressLabel').textContent = `${complete} / ${total} 完成`;
+      const pct = total ? Math.round((complete / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function toggleTask(key, checked) {
+      if (checked) state.tasksDone[key] = true;
+      else delete state.tasksDone[key];
+      localStorage.setItem('yitu_tasks_v1', JSON.stringify(state.tasksDone));
+      renderTasks();
+    }
+
+    document.getElementById('resetTasksBtn').addEventListener('click', () => {
+      const prefix = `${state.planTrack}-`;
+      Object.keys(state.tasksDone).forEach(k => {
+        if (k.startsWith(prefix)) delete state.tasksDone[k];
+      });
+      localStorage.setItem('yitu_tasks_v1', JSON.stringify(state.tasksDone));
+      renderTasks();
+      showToast('已重設目前軌道的任務檢核');
+    });
+
+    // Saved Wishlist
+    function renderSaved() {
+      updateSavedBadge();
+      const ids = Object.keys(state.saved).map(Number).filter(id => schools.some(s => s.id === id));
+      const container = document.getElementById('savedList');
+
+      if (!ids.length) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;padding:40px 20px;">
+            <h3 style="margin-bottom:8px;">尚未收藏任何校系</h3>
+            <p class="kpi-note" style="margin-bottom:16px;">先到「全台校系探索」挑選感興趣的美術或設計科系加入志願分析吧。</p>
+            <button type="button" class="btn primary" onclick="showTab('schools')">前往探索校系</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rowsHtml = ids.map(id => {
+        const s = schools.find(x => x.id === id);
+        const entry = typeof state.saved[id] === 'object' ? state.saved[id] : { tier: '研究中', memo: '' };
+        return `
+          <tr>
+            <td data-label="學校與科系">
+              <strong style="font-size:15.5px;color:var(--ink);">${s.school}</strong>
+              <div style="color:var(--accent);font-weight:650;font-size:14px;">${s.dept}</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="tag tag-neutral">${s.region} · ${s.city}</span>
+                ${getTrackTag(s)}
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:600;">${s.urlLabel}</a>
+              </div>
+            </td>
+            <td data-label="志願層級" style="min-width:120px;">
+              <select class="select" aria-label="${s.school} ${s.dept} 志願層級" onchange="updateSavedField(${id},'tier',this.value)">
+                <option value="研究中" ${entry.tier === '研究中' ? 'selected' : ''}>研究中</option>
+                <option value="夢想" ${entry.tier === '夢想' ? 'selected' : ''}>夢想</option>
+                <option value="主攻" ${entry.tier === '主攻' ? 'selected' : ''}>主攻</option>
+                <option value="穩健" ${entry.tier === '穩健' ? 'selected' : ''}>穩健</option>
+              </select>
+            </td>
+            <td data-label="簡章核對備註" style="min-width:220px;">
+              <input class="input" type="text" placeholder="例如：確認是否採計數學／術科" value="${escapeAttr(entry.memo || '')}" oninput="updateSavedField(${id},'memo',this.value)">
+            </td>
+            <td data-label="操作" style="text-align:right;">
+              <button type="button" class="btn sm subtle" onclick="toggleSave(${id})">移除</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="saved-table-wrap">
+          <table class="saved-table">
+            <thead>
+              <tr>
+                <th>學校 / 科系 / 官網核對</th>
+                <th>志願層級</th>
+                <th>個人簡章核對備註</th>
+                <th style="text-align:right;">操作</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function updateSavedField(id, field, val) {
+      if (!state.saved[id] || typeof state.saved[id] !== 'object') {
+        state.saved[id] = { tier: '研究中', memo: '' };
+      }
+      state.saved[id][field] = val;
+      persistSaved();
+    }
+
+    function getSavedExportRows() {
+      return Object.keys(state.saved)
+        .map(Number)
+        .map(id => {
+          const s = schools.find(x => x.id === id);
+          if (!s) return null;
+          const entry = state.saved[id] || {};
+          return [
+            entry.tier || '研究中',
+            s.school,
+            s.dept,
+            s.system,
+            s.pub,
+            s.region,
+            s.city,
+            s.track,
+            s.domain,
+            entry.memo || '',
+            s.url
+          ];
+        })
+        .filter(Boolean);
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = getSavedExportRows();
+      if (!rows.length) {
+        showToast('請先收藏至少一所校系再匯出');
+        return;
+      }
+      const header = ['志願層級', '學校', '科系', '學校體系', '公私立', '地區', '縣市校區', '升學路徑', '領域', '個人簡章核對備註', '系所參考連結'];
+      const csv = '\ufeff' + [header, ...rows]
+        .map(r => r.map(x => `"${String(x).replaceAll('"', '""')}"`).join(','))
+        .join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '藝途_美術設計升學志願清單.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 CSV 志願分析表');
+    });
+
+    document.getElementById('copySavedBtn').addEventListener('click', () => {
+      const rows = getSavedExportRows();
+      if (!rows.length) {
+        showToast('目前清單空白，請先加入校系');
+        return;
+      }
+      const txt = '【藝途｜美術設計升學志願分析清單（僅供參考，請依官方簡章更新確認）】\n' +
+        rows.map((r, idx) => `${idx + 1}. [${r[0]}] ${r[1]} ${r[2]}（${r[7]}｜${r[6]}）${r[9] ? '｜備註：' + r[9] : ''}`).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          () => showToast('已複製純文字志願清單至剪貼簿'),
+          () => showToast('瀏覽器限制剪貼簿存取，請改用 CSV 匯出')
+        );
+      } else {
+        showToast('請使用 CSV 匯出功能保存清單');
+      }
+    });
+
+    document.getElementById('clearSavedBtn').addEventListener('click', () => {
+      if (!Object.keys(state.saved).length) return;
+      state.saved = {};
+      persistSaved();
+      renderSchools();
+      renderSaved();
+      showToast('已清空我的志願清單');
+    });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const email = 'tom77777tw@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast('已複製站長信箱：' + email),
+          () => showToast('請直接點擊寄信或選取複製：' + email)
+        );
+      } else {
+        showToast('請直接點擊寄信：' + email);
+      }
+    });
+
+    // Init
+    document.getElementById('kpiTotalSchools').textContent = `${schools.length} 所`;
+    updateSavedBadge();
+    renderSchools();
+    renderTvetSimulator();
+    renderHsSimulator();
+    renderCareers();
+    renderTasks();
+    renderSaved();
+  </script>
+</body>
+</html>
