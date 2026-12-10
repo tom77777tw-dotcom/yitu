@@ -331,6 +331,21 @@
       white-space: nowrap;
       font-size: 0.75rem;
     }
+    .contact-mail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--tvet-ink);
+      vertical-align: middle;
+    }
+    .rail-footer a.contact-mail-link {
+      display: inline-flex;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--tvet-ink);
+    }
 
     /* Workspace Column */
     .workspace {
@@ -2380,8 +2395,7 @@
 
       <div class="rail-footer">
         <div><strong>116 學年度參考版</strong></div>
-        <div>站長聯繫信箱：</div>
-        <div><a href="mailto:tom77777tw@gmail.com">tom77777tw@gmail.com</a></div>
+        <div><a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a></div>
         <button type="button" class="notice-reopen-btn no-print" data-reopen-notice style="margin-top:4px;">重新顯示資料時效聲明</button>
       </div>
     </aside>
@@ -2491,7 +2505,7 @@
                 </div>
                 <div class="designer-line" style="margin-top:14px;">
                   <span>網站名稱：<strong>藝途大展</strong> ｜ 網站設計者：<strong>TOM CHEN</strong></span>
-                  <span>站長信箱：<a href="mailto:tom77777tw@gmail.com">tom77777tw@gmail.com</a></span>
+                  <span><a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a></span>
                 </div>
               </div>
             </div>
@@ -2915,12 +2929,12 @@
 
           <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-color:var(--tvet-border);background:var(--surface-rail);">
             <div>
-              <h3 style="margin-bottom:4px;">站長聯繫與資料勘誤／新增回報</h3>
-              <p style="margin:0;font-size:0.9rem;">如發現校系網址異動、簡章更新或欲推薦收錄優質校系，歡迎來信與站長 <strong>TOM CHEN</strong> 聯繫：<a href="mailto:tom77777tw@gmail.com" style="font-weight:700;">tom77777tw@gmail.com</a></p>
+              <h3 style="margin-bottom:4px;">聯絡我們與資料勘誤／新增回報</h3>
+              <p style="margin:0;font-size:0.9rem;">如發現校系網址異動、簡章更新或欲推薦收錄優質校系，歡迎點擊右側「聯絡我們」來信與站長 <strong>TOM CHEN</strong> 聯繫。</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn sm primary" href="mailto:tom77777tw@gmail.com">寄信給站長 ↗</a>
-              <button type="button" class="btn sm" id="copyEmailBtn">複製信箱</button>
+              <a class="btn sm primary" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
+              <button type="button" class="btn sm" id="copyEmailBtn">複製聯絡信箱</button>
             </div>
           </div>
         </section>
@@ -2962,7 +2976,7 @@
           <div>
             <div class="footer-brand">藝途大展 — 台灣美術設計升學導航</div>
             <p style="margin:4px 0 8px;font-size:0.86rem;color:var(--ink-2);">
-              <strong>網站設計者：TOM CHEN</strong> ｜ 適用對象：對美術設計領域方向有興趣之高中與技職學生、師長與家長 ｜ 站長聯繫：<a href="mailto:tom77777tw@gmail.com">tom77777tw@gmail.com</a>
+              <strong>網站設計者：TOM CHEN</strong> ｜ 適用對象：對美術設計領域方向有興趣之高中與技職學生、師長與家長 ｜ <a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
             </p>
             <p style="margin:0 0 6px;color:var(--ink-2);font-size:0.81rem;">
               <strong>資料更新日期：</strong><span class="tabular">2026-12-10</span>（116 學年度雙軌參考版，收錄全台 75 所大專校院・185 個美術與設計相關校系，計數以科系／招生組別為單位）
@@ -3035,7 +3049,7 @@
       <button type="button" class="btn" data-tab="career">領域與職涯 (7)</button>
       <button type="button" class="btn" data-tab="resources">官方資源入口</button>
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
-      <a class="btn" href="mailto:tom77777tw@gmail.com">聯繫站長 ↗</a>
+      <a class="btn" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
     </div>
     <div style="text-align:center;margin-bottom:8px;">
       <button type="button" class="notice-reopen-btn no-print" data-reopen-notice>重新顯示資料時效聲明</button>
@@ -8150,9 +8164,9 @@
           },
           {
             q: '若發現某校系簡章改制、網址異動或有新設設計科系建議收錄怎麼辦？',
-            a: '歡迎老師隨時點擊左側欄或頁尾的站長聯繫信箱（tom77777tw@gmail.com）來信提供校名與科系官網，我們會儘速核實並安排更新收錄。',
+            a: '歡迎老師隨時點擊左側欄、頁尾或下方的「聯絡我們」來信提供校名與科系官網，我們會儘速核實並安排更新收錄。',
             extUrl: 'mailto:tom77777tw@gmail.com',
-            extLabel: '寄信回報站長 TOM CHEN ↗'
+            extLabel: '聯絡我們'
           }
         ]
       },
@@ -8463,7 +8477,7 @@
               <p style="margin:0 0 10px;">${item.a}</p>
               <div style="display:flex;gap:7px;flex-wrap:wrap;">
                 ${item.action ? `<button type="button" class="btn sm forest" onclick="guideQuickAction('${item.action.action}')">${item.action.label}</button>` : ''}
-                ${item.extUrl ? `<a class="btn sm" href="${item.extUrl}" target="_blank" rel="noopener noreferrer">${item.extLabel}</a>` : ''}
+                ${item.extUrl ? `<a class="btn sm" href="${item.extUrl}" ${item.extUrl.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer"'}>${item.extUrl.startsWith('mailto:') ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' : ''}<span>${item.extLabel}</span></a>` : ''}
               </div>
             </div>
           </details>

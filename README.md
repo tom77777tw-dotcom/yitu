@@ -1,6 +1,6 @@
 # 藝途大展｜台灣美術設計升學導航（116 學年度參考）
 
-網站設計者：**TOM CHEN**｜站長聯繫：[tom77777tw@gmail.com](mailto:tom77777tw@gmail.com)
+網站設計者：**TOM CHEN**｜[聯絡我們](mailto:tom77777tw@gmail.com)
 
 線上網址：<https://tom77777tw-dotcom.github.io/yitu/>
 
