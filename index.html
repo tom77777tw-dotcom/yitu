@@ -538,7 +538,9 @@
       color: var(--hs-ink);
     }
     .notice-reopen-btn {
-      display: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       border: none;
       background: none;
       padding: 0;
@@ -550,10 +552,14 @@
       text-decoration: underline;
       text-underline-offset: 2px;
     }
-    .notice-reopen-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .footer-notice-wrap {
+      max-width: 1220px;
+      margin: 0 auto 14px;
+    }
+    .more-sheet-notice-toggle {
+      width: 100%;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* Panels */
@@ -1735,6 +1741,8 @@
       border-radius: 18px 18px 0 0;
       padding: 16px 18px 24px;
       box-shadow: var(--shadow-lg);
+      max-height: 85vh;
+      overflow-y: auto;
       transform: translateY(105%);
       visibility: hidden;
       transition: transform 0.2s ease, visibility 0.2s ease;
@@ -2418,7 +2426,7 @@
       <div class="rail-footer">
         <div><strong>116 學年度參考版</strong></div>
         <div><a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a></div>
-        <button type="button" class="notice-reopen-btn no-print" data-reopen-notice style="margin-top:4px;">重新顯示資料時效聲明</button>
+        <button type="button" class="notice-reopen-btn no-print" data-reopen-notice aria-expanded="false" aria-controls="noticeBanner" style="margin-top:4px;">顯示資料時效聲明</button>
       </div>
     </aside>
 
@@ -2476,24 +2484,6 @@
       </header>
 
       <main class="main-wrap">
-        <!-- Verbatim Timeliness & Reference Disclaimer -->
-        <div class="notice-banner" id="noticeBanner" role="note" aria-label="資料時效與分析用途聲明">
-          <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <div class="notice-body">
-            <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。另外尚有許多優質學校，會不定時更新，或是因為相關性，未能及時列入，升學方向寬廣，如同學有自己喜歡的科系與學校，也可透過官方資源，前往參考，也歡迎來函提供資訊，我們將再安排更新收錄。
-          </div>
-          <button type="button" class="notice-close-btn no-print" id="noticeCloseBtn" aria-label="關閉資料時效與分析用途聲明" title="關閉聲明（可於側欄或頁尾重新查看）">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-
         <!-- 1. Overview Panel -->
         <section id="overview" class="panel active" aria-labelledby="overviewHeading">
           <div class="overview-hero">
@@ -2990,6 +2980,24 @@
 
       <!-- Footer -->
       <footer class="site-footer">
+        <div class="footer-notice-wrap">
+          <div class="notice-banner is-dismissed no-print" id="noticeBanner" role="note" aria-label="資料時效與分析用途聲明" style="margin-bottom:0;">
+            <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div class="notice-body">
+              <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。另外尚有許多優質學校，會不定時更新，或是因為相關性，未能及時列入，升學方向寬廣，如同學有自己喜歡的科系與學校，也可透過官方資源，前往參考，也歡迎來函提供資訊，我們將再安排更新收錄。
+            </div>
+            <button type="button" class="notice-close-btn no-print" id="noticeCloseBtn" aria-label="關閉資料時效與分析用途聲明" title="關閉聲明">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
         <div class="footer-inner">
           <div>
             <div class="footer-brand">藝途大展 — 台灣美術設計升學導航</div>
@@ -3009,7 +3017,7 @@
               <strong>免責聲明：</strong>本網站整理之校系資訊、考試日程、選考分析與職涯方向<strong>僅供參考與升學分析方向使用</strong>。正式報考與選填志願前，請務必自行前往各校系官網及官方招考中心查核最新簡章公告。
             </p>
             <div style="margin-top:8px;">
-              <button type="button" class="notice-reopen-btn no-print" data-reopen-notice>重新顯示上方資料時效聲明</button>
+              <button type="button" class="notice-reopen-btn no-print" data-reopen-notice aria-expanded="false" aria-controls="noticeBanner">顯示資料時效聲明</button>
             </div>
           </div>
           <div>
@@ -3069,8 +3077,27 @@
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
       <a class="btn" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
     </div>
-    <div style="text-align:center;margin-bottom:8px;">
-      <button type="button" class="notice-reopen-btn no-print" data-reopen-notice>重新顯示資料時效聲明</button>
+    <div style="margin-bottom:8px;">
+      <button type="button" class="btn sm subtle more-sheet-notice-toggle no-print" id="moreSheetNoticeToggle" aria-expanded="false" aria-controls="moreSheetNotice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="moreSheetNoticeLabel">顯示資料時效聲明</span>
+      </button>
+      <div class="notice-banner is-dismissed no-print" id="moreSheetNotice" role="note" aria-label="資料時效與分析用途聲明" style="margin:8px 0 4px;text-align:left;">
+        <svg class="notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div class="notice-body">
+          <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。另外尚有許多優質學校，會不定時更新，或是因為相關性，未能及時列入，升學方向寬廣，如同學有自己喜歡的科系與學校，也可透過官方資源，前往參考，也歡迎來函提供資訊，我們將再安排更新收錄。
+        </div>
+        <button type="button" class="notice-close-btn no-print" id="moreSheetNoticeCloseBtn" aria-label="關閉資料時效與分析用途聲明" title="關閉聲明">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
     <p class="kpi-note" style="text-align:center;">藝途大展｜Designed by TOM CHEN</p>
   </div>
@@ -6761,49 +6788,71 @@
       });
     });
 
-    // Notice Banner Dismiss & Restore
+    // Notice Banner On-Demand Toggle (default closed on load)
     const noticeBanner = document.getElementById('noticeBanner');
     const noticeCloseBtn = document.getElementById('noticeCloseBtn');
     const noticeReopenBtns = document.querySelectorAll('[data-reopen-notice]');
+    const moreSheetNotice = document.getElementById('moreSheetNotice');
+    const moreSheetNoticeToggle = document.getElementById('moreSheetNoticeToggle');
+    const moreSheetNoticeLabel = document.getElementById('moreSheetNoticeLabel');
+    const moreSheetNoticeCloseBtn = document.getElementById('moreSheetNoticeCloseBtn');
 
-    function applyNoticeDismissed(dismissed) {
+    function setFooterNoticeOpen(open) {
       if (noticeBanner) {
-        noticeBanner.classList.toggle('is-dismissed', dismissed);
+        noticeBanner.classList.toggle('is-dismissed', !open);
       }
       noticeReopenBtns.forEach(btn => {
-        btn.classList.toggle('visible', dismissed);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? '隱藏資料時效聲明' : '顯示資料時效聲明';
       });
     }
 
+    function setMoreSheetNoticeOpen(open) {
+      if (moreSheetNotice) {
+        moreSheetNotice.classList.toggle('is-dismissed', !open);
+      }
+      if (moreSheetNoticeToggle) {
+        moreSheetNoticeToggle.setAttribute('aria-expanded', String(open));
+      }
+      if (moreSheetNoticeLabel) {
+        moreSheetNoticeLabel.textContent = open ? '收合資料時效聲明' : '顯示資料時效聲明';
+      }
+    }
+
     function initNoticeBanner() {
-      let dismissed = false;
-      try {
-        dismissed = sessionStorage.getItem('yitu_notice_dismissed_v1') === '1';
-      } catch (e) {}
-      applyNoticeDismissed(dismissed);
+      setFooterNoticeOpen(false);
+      setMoreSheetNoticeOpen(false);
     }
 
     if (noticeCloseBtn) {
       noticeCloseBtn.addEventListener('click', () => {
-        try {
-          sessionStorage.setItem('yitu_notice_dismissed_v1', '1');
-        } catch (e) {}
-        applyNoticeDismissed(true);
-        showToast('已關閉資料時效聲明，可由左側欄或頁尾重新查看');
+        setFooterNoticeOpen(false);
       });
     }
 
     noticeReopenBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        try {
-          sessionStorage.removeItem('yitu_notice_dismissed_v1');
-        } catch (e) {}
-        applyNoticeDismissed(false);
-        if (typeof closeMoreSheet === 'function') closeMoreSheet();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('已重新顯示資料時效與分析用途聲明');
+        const isClosed = noticeBanner && noticeBanner.classList.contains('is-dismissed');
+        const nextOpen = Boolean(isClosed);
+        setFooterNoticeOpen(nextOpen);
+        if (nextOpen && noticeBanner) {
+          noticeBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       });
     });
+
+    if (moreSheetNoticeToggle) {
+      moreSheetNoticeToggle.addEventListener('click', () => {
+        const isClosed = moreSheetNotice && moreSheetNotice.classList.contains('is-dismissed');
+        setMoreSheetNoticeOpen(Boolean(isClosed));
+      });
+    }
+
+    if (moreSheetNoticeCloseBtn) {
+      moreSheetNoticeCloseBtn.addEventListener('click', () => {
+        setMoreSheetNoticeOpen(false);
+      });
+    }
 
     // Tab Navigation
     function showTab(tabId, opts = {}) {
@@ -6850,6 +6899,7 @@
     function closeMoreSheet() {
       moreSheet.classList.remove('open');
       moreSheet.setAttribute('aria-hidden', 'true');
+      if (typeof setMoreSheetNoticeOpen === 'function') setMoreSheetNoticeOpen(false);
       mobileMoreBtn.setAttribute('aria-expanded', 'false');
       if (!state.drawerSchoolId && !document.getElementById('compareModal').classList.contains('open')) {
         overlayBackdrop.classList.remove('open');
