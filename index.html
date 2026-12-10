@@ -1762,6 +1762,299 @@
       transform: translateY(0);
     }
 
+    /* Beginner Guide Panel (新手教學) */
+    .guide-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FBF7 56%, #FFF5EF 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .guide-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .guide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--tvet-ink);
+      background: var(--tvet-soft);
+      border: 1px solid var(--tvet-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .guide-intro {
+      font-size: 0.94rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin: 6px 0 0;
+      max-width: 72ch;
+    }
+    .guide-role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .guide-role-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      overflow: hidden;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .guide-role-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+    .guide-role-card.active.is-student {
+      border-color: var(--tvet);
+      background: var(--tvet-soft);
+      box-shadow: var(--shadow-xs);
+    }
+    .guide-role-card.active.is-teacher {
+      border-color: var(--both);
+      background: var(--both-soft);
+      box-shadow: var(--shadow-xs);
+    }
+    .guide-role-card.active.is-parent {
+      border-color: var(--hs);
+      background: var(--hs-soft);
+      box-shadow: var(--shadow-xs);
+    }
+    .guide-role-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .guide-role-card .tag {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guide-role-desc {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .guide-progress-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .guide-progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .guide-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tvet), var(--hs));
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+    .guide-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .guide-step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .guide-step-card.is-done {
+      border-color: var(--tvet-border);
+      background: linear-gradient(180deg, #F5FCF8 0%, #FFFFFF 100%);
+    }
+    .guide-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .guide-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .guide-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tvet);
+      color: #FFFFFF;
+      font-size: 0.73rem;
+      letter-spacing: 0.03em;
+    }
+    .guide-step-num.is-teacher {
+      background: var(--both);
+    }
+    .guide-step-num.is-parent {
+      background: var(--hs);
+    }
+    .guide-check-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-rail);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      min-height: 34px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.14s ease;
+    }
+    .guide-check-btn:hover {
+      border-color: var(--tvet);
+      color: var(--tvet-ink);
+    }
+    .guide-check-btn.is-done {
+      background: var(--tvet);
+      border-color: var(--tvet);
+      color: #FFFFFF;
+    }
+    .guide-step-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .guide-step-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .guide-step-tip {
+      font-size: 0.81rem;
+      color: var(--ink-2);
+      background: var(--surface-rail);
+      border-left: 3px solid var(--tvet);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 8px 11px;
+      line-height: 1.5;
+    }
+    .guide-links-row {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .guide-quick-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .guide-faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .guide-faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      touch-action: manipulation;
+    }
+    .guide-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .guide-faq-item summary::after {
+      content: "＋";
+      font-size: 1rem;
+      color: var(--tvet-ink);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .guide-faq-item[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-rail);
+    }
+    .guide-faq-item[open] summary::after {
+      content: "－";
+    }
+    .guide-faq-ans {
+      padding: 12px 16px 14px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1180px) {
       .timeline-strip {
@@ -1939,6 +2232,40 @@
         color: var(--ink-muted);
         margin-bottom: 4px;
       }
+      .guide-hero {
+        padding: 15px 14px;
+      }
+      .guide-role-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .guide-role-card {
+        padding: 10px 6px;
+        align-items: center;
+        text-align: center;
+      }
+      .guide-role-title {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.86rem;
+        white-space: nowrap;
+      }
+      .guide-role-card .tag {
+        font-size: 0.65rem !important;
+        padding: 1px 6px;
+      }
+      .guide-role-desc {
+        display: none;
+      }
+      .guide-step-grid,
+      .guide-faq-list {
+        grid-template-columns: 1fr;
+      }
+      .guide-step-card {
+        padding: 15px 14px;
+      }
     }
 
     /* Clean Print Layout for Teacher-Student / Parent-Child Review */
@@ -2002,6 +2329,13 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span>升學總覽</span>
           </span>
+        </button>
+        <button type="button" class="rail-item" data-tab="guide">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>新手教學</span>
+          </span>
+          <span class="rail-count is-accent">3分鐘</span>
         </button>
         <button type="button" class="rail-item" data-tab="schools">
           <span class="rail-item-left">
@@ -2072,6 +2406,7 @@
             <button type="button" class="track-btn" data-identity="hs">高中・學測／術科</button>
             <button type="button" class="track-btn" data-identity="tvet">高職・統測設計群</button>
           </div>
+          <button type="button" class="btn sm" id="topGuideBtn" data-tab="guide" title="依學生／老師／家長身分快速上手">新手教學</button>
           <button type="button" class="btn sm" id="fontToggleBtn" aria-pressed="false" title="切換標準字與舒適大字">A+ 舒適大字</button>
           <button type="button" class="btn sm primary" id="savedTopBtn" data-tab="saved">我的志願 <span class="tabular" id="topSavedCount">0</span></button>
         </div>
@@ -2092,9 +2427,10 @@
               <span class="brand-name" style="font-size:1rem;">藝途大展</span>
             </span>
           </button>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="btn sm" id="mobileFontToggleBtn" aria-pressed="false">A+</button>
-            <button type="button" class="btn sm primary" data-tab="saved">志願 <span class="tabular" id="mobileSavedCount">0</span></button>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="btn sm" id="mobileGuideBtn" data-tab="guide" style="padding:0 9px;">教學</button>
+            <button type="button" class="btn sm" id="mobileFontToggleBtn" aria-pressed="false" style="padding:0 9px;">A+</button>
+            <button type="button" class="btn sm primary" data-tab="saved" style="padding:0 9px;">志願 <span class="tabular" id="mobileSavedCount">0</span></button>
           </div>
         </div>
         <div class="mobile-header-sub">
@@ -2151,6 +2487,7 @@
                   <button type="button" class="btn primary" id="heroExploreBtn" onclick="showTab('schools')">探索 185 個校系 →</button>
                   <button type="button" class="btn forest" onclick="showTab('simulator')">雙軌考科模擬</button>
                   <button type="button" class="btn" onclick="showTab('saved')">開啟志願討論表</button>
+                  <button type="button" class="btn subtle" onclick="showTab('guide')">3 分鐘新手教學</button>
                 </div>
                 <div class="designer-line" style="margin-top:14px;">
                   <span>網站名稱：<strong>藝途大展</strong> ｜ 網站設計者：<strong>TOM CHEN</strong></span>
@@ -2250,6 +2587,35 @@
           <div class="info-callout">
             <strong>雙軌交會提醒：</strong>許多頂尖設計院校同時招收高中生與高職生（如臺藝大視傳／數媒、臺科大、北科大、雲科大、實踐、中原、銘傳、亞大等），但名額與參採科目完全獨立計算。建議與老師或家長先在「全台校系探索」並排比較，再赴官方簡章確認資格。
           </div>
+        </section>
+
+        <!-- 1.5. Interactive Beginner Guide Panel (新手教學) -->
+        <section id="guide" class="panel" aria-labelledby="guideHeading">
+          <div class="sec-head">
+            <h2 id="guideHeading">新手教學｜3 分鐘輕鬆上手藝途大展</h2>
+            <span class="tag tag-tvet" id="guideActiveRoleBadge">目前身分：高中職學生</span>
+          </div>
+
+          <div class="guide-hero">
+            <div class="guide-hero-top">
+              <div>
+                <div class="guide-kicker">使用指南・依角色量身設計</div>
+                <h3 style="margin:0;font-size:1.2rem;">先選你的身分，跟著專屬 4 步驟開始探索</h3>
+                <p class="guide-intro" id="guideIntroText"></p>
+              </div>
+            </div>
+            <div class="guide-role-grid" id="guideRoleCards" role="group" aria-label="依使用角色切換新手教學內容"></div>
+          </div>
+
+          <div class="guide-progress-bar" id="guideProgressWrap"></div>
+          <div class="guide-step-grid" id="guideStepsGrid"></div>
+          <div class="guide-quick-strip" id="guideQuickLinks"></div>
+
+          <div class="sec-head" style="margin-top:8px;">
+            <h3 style="margin:0;font-size:1.05rem;">常見問題 FAQ（依目前選擇身分整理）</h3>
+            <span class="kpi-note">點擊問題即可展開詳細解答與快速入口</span>
+          </div>
+          <div class="guide-faq-list" id="guideFaqList"></div>
         </section>
 
         <!-- 2. Schools Explorer Panel -->
@@ -2665,6 +3031,7 @@
       <button type="button" class="btn sm subtle" id="closeMoreSheetBtn">關閉 ✕</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <button type="button" class="btn forest" data-tab="guide" style="grid-column:1 / -1;">新手教學（學生／老師／家長）</button>
       <button type="button" class="btn" data-tab="career">領域與職涯 (7)</button>
       <button type="button" class="btn" data-tab="resources">官方資源入口</button>
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
@@ -6044,7 +6411,14 @@
       drawerSchoolId: null,
       noticeCollapsed: false,
       saved: JSON.parse(localStorage.getItem('yitu_saved_v1') || '{}'),
-      tasksDone: JSON.parse(localStorage.getItem('yitu_tasks_v1') || '{}')
+      tasksDone: JSON.parse(localStorage.getItem('yitu_tasks_v1') || '{}'),
+      guideDone: (() => {
+        try {
+          return JSON.parse(localStorage.getItem('yitu_guide_done_v1') || '{}') || {};
+        } catch (e) {
+          return {};
+        }
+      })()
     };
 
     // Migrate retired duplicate Asia Univ Visual Comm entry (id 47 -> unified id 48)
@@ -6227,6 +6601,7 @@
       state.fontLarge = !state.fontLarge;
       applyFontMode();
       persistUiPrefs();
+      if (typeof renderGuide === 'function') renderGuide();
       showToast(state.fontLarge ? '已切換為「舒適大字」模式，方便師長與家長閱讀' : '已恢復標準字級');
     }
 
@@ -6290,9 +6665,7 @@
         b.classList.toggle('active', b.dataset.role === role);
       });
       renderRoleContext();
-      if (role === 'teacher' && state.tab === 'schools' && state.viewMode !== 'table') {
-        // Keep user choice if explicitly set, or gently notify
-      }
+      if (typeof renderGuide === 'function') renderGuide();
     }
 
     function getSchoolPubSummary() {
@@ -6329,6 +6702,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
           <button type="button" class="btn sm forest" onclick="handleRoleGuideCta()">${cfg.ctaLabel}</button>
+          <button type="button" class="btn sm" onclick="showTab('guide')">完整新手教學</button>
           <button type="button" class="btn sm" onclick="showTab('resources')">官方簡章查核</button>
         </div>
       `;
@@ -6406,6 +6780,10 @@
       closeMoreSheet();
       document.querySelectorAll('.rail-item[data-tab], .mb-item[data-tab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      ['topGuideBtn', 'mobileGuideBtn'].forEach(gid => {
+        const gBtn = document.getElementById(gid);
+        if (gBtn) gBtn.classList.toggle('is-active-toggle', tabId === 'guide');
       });
       document.querySelectorAll('section.panel').forEach(sec => {
         sec.classList.toggle('active', sec.id === tabId);
@@ -7583,11 +7961,522 @@
       } catch (e) {}
     }
 
+
+    // Role-Differentiated Beginner Guide (新手教學)
+    const guideRoleMeta = [
+      { id: 'student', label: '我是學生', shortLabel: '高中／高職', desc: '先選跑道與領域，再用模擬器檢查考科、排出自己的志願表。', themeClass: 'is-student' },
+      { id: 'teacher', label: '我是老師', shortLabel: '輔導／教師', desc: '表格總覽、3 校並排講解與諮商匯出，提升輔導與備審對談效率。', themeClass: 'is-teacher' },
+      { id: 'parent', label: '我是家長', shortLabel: '親子陪跑', desc: '大字好讀、看懂時程與公私立地區分佈，陪孩子平衡夢想到保底志願。', themeClass: 'is-parent' }
+    ];
+
+    const guideContent = {
+      student: {
+        badge: '目前身分：高中與技職學生',
+        tagClass: 'tag-tvet',
+        numClass: '',
+        intro: '第一次來到「藝途大展」嗎？放輕鬆，挑美術或設計科系不需要一次背完所有簡章。只要跟著下面 4 個步驟走一遍，大約 3 分鐘就能從全台 75 所大專校院、185 個校系中，整理出專屬於你的方向與備份清單。',
+        steps: [
+          {
+            id: 's1',
+            time: '約 30 秒',
+            title: '先切好你的升學跑道（高中／高職）',
+            body: '網頁最上方可以選擇「高中・學測／術科」或「高職・統測設計群」。切好之後，首頁的 116 學年度重點時程、模擬器與高三任務清單，都會自動對齊你正在走的考試制度。',
+            tip: '小提示：很多設計科系其實「雙軌皆收」，切完跑道後仍可交叉比較喔。',
+            actions: [
+              { type: 'internal', label: '切換成「高中路徑」看總覽 →', action: 'hs_overview', variant: 'primary' },
+              { type: 'internal', label: '切換成「高職路徑」看總覽 →', action: 'tvet_overview', variant: 'forest' },
+              { type: 'external', label: '大學多元入學升學網 ↗', url: 'https://nsdua.moe.edu.tw/' }
+            ]
+          },
+          {
+            id: 's2',
+            time: '約 1 分鐘',
+            title: '從 7 大設計領域下手，不怕 185 個校系看到眼花',
+            body: '不確定自己適合什麼科系沒關係！到「全台校系探索」先點選「純美術、視覺商業、動畫數媒、互動新媒、工業工藝、空間時尚、文創跨域」篩選，點任何一張卡片的「詳細資訊」，就能一次看懂核心特色與未來出路。',
+            tip: '電腦版隨時按一下鍵盤「/」，就能立刻游標跳進搜尋框找校名。',
+            actions: [
+              { type: 'internal', label: '探索全台 185 個校系 →', action: 'schools_all', variant: 'primary' },
+              { type: 'internal', label: '先看 7 大領域做什麼 →', action: 'career', variant: 'default' },
+              { type: 'external', label: 'ColleGo! 選才育才平臺 ↗', url: 'https://collego.edu.tw/' }
+            ]
+          },
+          {
+            id: 's3',
+            time: '約 1 分鐘',
+            title: '用 116 考科模擬器先試勾，避開少考漏科風險',
+            body: '116 學年起統測設計群改為自主選考（單群至少 2 科含 1 專業、跨群至少 3 科且專二必考）；高中也區分學測與美術術科 5 項選考。先在模擬器勾選你打算應考的科目，確認組合是否健康，別等志願選填才發現缺科。',
+            tip: '重要提醒：未選考的科目只要簡章有採計，就無法報名或分發該校系。',
+            actions: [
+              { type: 'internal', label: '高職・統測自主選考模擬 →', action: 'sim_tvet', variant: 'forest' },
+              { type: 'internal', label: '高中・學測＋術科模擬 →', action: 'sim_hs', variant: 'default' },
+              { type: 'external', label: '116 統測自主選考專區 ↗', url: 'https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject' },
+              { type: 'external', label: '大學美術術科 CAPE ↗', url: 'https://www.cape.edu.tw/' }
+            ]
+          },
+          {
+            id: 's4',
+            time: '約 1 分鐘',
+            title: '收藏分級＋並排比較，匯出帶去跟師長討論',
+            body: '猶豫哪兩間比較適合自己時，按下「＋ 比較」（最多 3 個）開啟並排對照。心儀的校系點「＋ 加入志願」，再到「我的志願」分出夢想／主攻／穩健並記下備註。換手機或去學校電腦前，別忘了按下「匯出 CSV」或「列印」備份！',
+            tip: '因為志願只存在目前這台瀏覽器，養成匯出備份習慣最保險。',
+            actions: [
+              { type: 'internal', label: '前往「我的志願」整理清單 →', action: 'saved', variant: 'primary' },
+              { type: 'internal', label: '查看高三升學準備清單 →', action: 'plan', variant: 'default' },
+              { type: 'external', label: '技專招生資訊查詢 ↗', url: 'https://www.techadmi.edu.tw/search.php' },
+              { type: 'external', label: '大學甄選會 CAC ↗', url: 'https://www.cac.edu.tw/' }
+            ]
+          }
+        ],
+        quickSummary: '給學生的常用快速傳送門：想直接看校系、練考科、還是對照官方最新簡章，點下方按鈕就能一步直達。',
+        quickLinks: [
+          { type: 'internal', label: '瀏覽 185 個校系', action: 'schools_all', variant: 'primary' },
+          { type: 'internal', label: '116 統測自主選考模擬', action: 'sim_tvet', variant: 'forest' },
+          { type: 'internal', label: '學測＋術科組合檢查', action: 'sim_hs', variant: 'default' },
+          { type: 'internal', label: '高三準備進度勾選表', action: 'plan', variant: 'default' },
+          { type: 'external', label: '116 四技二專甄選聯合會 ↗', url: 'https://www.jctv.ntut.edu.tw/enter42/apply/' },
+          { type: 'external', label: '大考中心 CEEC ↗', url: 'https://www.ceec.edu.tw/' }
+        ],
+        faqs: [
+          {
+            q: '統測設計群實施自主選考後，一定要考數學 B 嗎？',
+            a: '依 116 規定，單群類最低只要考 2 科且含至少 1 科專業科目即可；但若目標校系在甄選一階、二階或聯合登記分發有採計數學 B，未選考就無法該管道報名。建議先到模擬器試算，再去「技專招生資訊查詢」核對目標校系採計科目。',
+            action: { type: 'internal', label: '打開統測模擬器檢查', action: 'sim_tvet' },
+            extUrl: 'https://www.techadmi.edu.tw/search.php',
+            extLabel: '查詢各校採計科目 ↗'
+          },
+          {
+            q: '普通高中生沒有美術術科成績，也能唸設計相關科系嗎？',
+            a: '可以！台灣有許多普通大學設計系與科技大學（「四技申請入學」）只採計學測成績加上作品集與備審資料，不一定要考大學美術術科。在「全台校系探索」看卡片上的升學路徑與提醒欄位即可快速辨識。',
+            action: { type: 'internal', label: '篩選雙軌或高中校系', action: 'schools_all' },
+            extUrl: 'https://www.jctv.ntut.edu.tw/caac/',
+            extLabel: '四技申請入學入口 ↗'
+          },
+          {
+            q: '手機版要怎麼同時比較兩三個科系？',
+            a: '在「全台校系探索」點選想比較的科系「＋ 比較」後，畫面下方會浮出比較列，點擊「開啟比較表」。在手機螢幕上系統會自動改為清楚的「垂直逐項比較卡片」，不用左右硬滑也能輕鬆對照地區、出路與報考提醒。',
+            action: { type: 'internal', label: '去校系頁點兩間試試看', action: 'schools_all' }
+          },
+          {
+            q: '為什麼我在家裡收藏的志願，到學校電腦打開變成 0？',
+            a: '為了保護個人隱私，本網站不設後端帳號系統，所有志願與備註都只儲存在你當下使用的這台裝置瀏覽器（localStorage）內。換電腦或手機前，請先到「我的志願」按「匯出 CSV」或「複製純文字清單」傳給自己或老師留存。',
+            action: { type: 'internal', label: '前往「我的志願」匯出備份', action: 'saved' }
+          }
+        ]
+      },
+
+      teacher: {
+        badge: '目前身分：輔導／美術設計科老師',
+        tagClass: 'tag-both',
+        numClass: 'is-teacher',
+        intro: '老師您好！本平台針對班級升學輔導說明、科內指導與一對一志願諮商情境規劃，方便您在同一畫面彙整雙軌規範、對比相近系所，並產出可列印或匯出的學生輔導清單。',
+        steps: [
+          {
+            id: 't1',
+            time: '約 30 秒',
+            title: '班級導覽優先切「表格總覽」，搭配「/」快捷搜尋',
+            body: '教室投影講解或快速查找時，建議於「全台校系探索」切換為「表格總覽」，即可一次掃描校系名稱、地區校區、公私立（國立／市立／私立）與雙軌資格；按鍵盤「/」可直接跳進全域搜尋欄。',
+            tip: '若須說明學校辦學體質與註冊率，可搭配教育部大專校院校務資訊公開平臺查核。',
+            actions: [
+              { type: 'internal', label: '以「表格總覽」開啟校系庫 →', action: 'schools_table', variant: 'primary' },
+              { type: 'internal', label: '只看高中／高職雙軌皆收校系 →', action: 'schools_both', variant: 'default' },
+              { type: 'external', label: '大專校院校務資訊公開平臺 ↗', url: 'https://udb.moe.edu.tw/' }
+            ]
+          },
+          {
+            id: 't2',
+            time: '約 1 分鐘',
+            title: '勾選最多 3 個校系「＋ 比較」，快速解說系組差異',
+            body: '學生常混淆同名或相近領域科系（例如不同學校的視傳、數媒、互動設計，或實踐台北與高雄校區差異）。勾選 2–3 個校系「＋ 比較」即刻並排呈現特色、畢業出路與報考提醒，省去反覆開分頁。',
+            tip: '並排比較表內的每一欄都能直接連往該系官方網站與加入志願。',
+            actions: [
+              { type: 'internal', label: '前往校系庫挑選並排比較 →', action: 'schools_all', variant: 'primary' },
+              { type: 'internal', label: '對照 7 大領域職涯能力 →', action: 'career', variant: 'default' },
+              { type: 'external', label: 'ColleGo! 選才育才平臺 ↗', url: 'https://collego.edu.tw/' }
+            ]
+          },
+          {
+            id: 't3',
+            time: '約 1 分鐘',
+            title: '用雙軌模擬器＋動態時程提醒學生報名與選考門檻',
+            body: '可透過「雙軌考科模擬」現場示範 116 統測自主選考（單群／跨群必考條件）與學測美術術科門檻風險；總覽頁的 6 大關鍵時程也會依台北時間自動標示「進行中」與「已截止」，協助課堂進度提醒。',
+            tip: '統測自主選考與甄選簡章細則，建議指導學生搭配招策會與測驗中心原文公告交叉核對。',
+            actions: [
+              { type: 'internal', label: '開啟 116 考科模擬器示範 →', action: 'sim_tvet', variant: 'forest' },
+              { type: 'internal', label: '檢視動態 116 關鍵時程 →', action: 'overview_timeline', variant: 'default' },
+              { type: 'external', label: '技專招策會官網 ↗', url: 'https://www.techadmi.edu.tw/' },
+              { type: 'external', label: '大考中心 CEEC ↗', url: 'https://www.ceec.edu.tw/' }
+            ]
+          },
+          {
+            id: 't4',
+            time: '約 1 分鐘',
+            title: '紀錄諮商建議備註，列印或匯出 CSV 交給學生帶回',
+            body: '一對一會談時可將討論校系加入「我的志願」，設定層級並於備註欄寫下作品集或加考建議（如：確認是否採計數學 B／術科前標）。完成後按「列印親子／師生討論表」或「匯出 CSV」交付學生，確保家長能同步了解。',
+            tip: '若於學校公用電腦進行輔導，結束並匯出給學生後，請點「清空清單」避免下一位學生誤用。',
+            actions: [
+              { type: 'internal', label: '開啟師生志願討論表 →', action: 'saved', variant: 'primary' },
+              { type: 'internal', label: '前往完整官方資源清單 →', action: 'resources', variant: 'default' },
+              { type: 'external', label: '116 四技二專甄選聯合會 ↗', url: 'https://www.jctv.ntut.edu.tw/enter42/apply/' },
+              { type: 'external', label: '大學考試分發會 UAC ↗', url: 'https://www.uac.edu.tw/' }
+            ]
+          }
+        ],
+        quickSummary: '老師常用輔導捷徑：快速切到高密度表格、確認雙軌官方公告與列印討論表。',
+        quickLinks: [
+          { type: 'internal', label: '校系庫（表格總覽）', action: 'schools_table', variant: 'primary' },
+          { type: 'internal', label: '雙軌皆可報考校系', action: 'schools_both', variant: 'default' },
+          { type: 'internal', label: '116 統測自主選考示範', action: 'sim_tvet', variant: 'forest' },
+          { type: 'internal', label: '全部官方查核入口', action: 'resources', variant: 'default' },
+          { type: 'external', label: '技專各校系招生資訊查詢 ↗', url: 'https://www.techadmi.edu.tw/search.php' },
+          { type: 'external', label: '大學甄選入學委員會 CAC ↗', url: 'https://www.cac.edu.tw/' }
+        ],
+        faqs: [
+          {
+            q: '頁面寫「75 所大專校院、185 個校系」的統計口徑該怎麼向學生說明？',
+            a: '計數單位為「科系／招生組別」，同一所大學若設有多個美術或設計相關系組（例如臺藝大、北藝大、實踐等）會分別列計；其中亞洲大學數位媒體設計學系自 115 學年度起視傳組與動遊組整併不分組招生，因此統一合併計為 1 個校系。',
+            action: { type: 'internal', label: '開啟表格總覽核對全部校系', action: 'schools_table' }
+          },
+          {
+            q: '在輔導室公用電腦幫學生整理的志願表，關閉後其他人看得到嗎？',
+            a: '會暫存於同一台電腦與瀏覽器的 localStorage 中。因此強烈建議會談結束時先點「匯出 CSV 分析表」或「列印」交付學生／寄給學生，再點擊右側的「清空清單」鈕，確保學生隱私與下一位同學操作清淨。',
+            action: { type: 'internal', label: '前往「我的志願」管理匯出', action: 'saved' }
+          },
+          {
+            q: '輔導雙軌班級或跨考學生時，最需要提醒核對哪些官方網站？',
+            a: '普通高中管道建議鎖定大考中心 CEEC、大學美術術科考試 CAPE、大學甄選會 CAC 與分發會 UAC；技高設計群則以技專測驗中心 TCTE（自主選考專區）、招策會選採查詢與技專聯合會為主。本站在「官方資源」已依升學對象完整分類。',
+            action: { type: 'internal', label: '打開完整官方資源頁', action: 'resources' },
+            extUrl: 'https://nsdua.moe.edu.tw/',
+            extLabel: '大學多元入學升學網 ↗'
+          },
+          {
+            q: '若發現某校系簡章改制、網址異動或有新設設計科系建議收錄怎麼辦？',
+            a: '歡迎老師隨時點擊左側欄或頁尾的站長聯繫信箱（tom77777tw@gmail.com）來信提供校名與科系官網，我們會儘速核實並安排更新收錄。',
+            extUrl: 'mailto:tom77777tw@gmail.com',
+            extLabel: '寄信回報站長 TOM CHEN ↗'
+          }
+        ]
+      },
+
+      parent: {
+        badge: '目前身分：關心孩子升學的家長',
+        tagClass: 'tag-hs',
+        numClass: 'is-parent',
+        intro: '家長您好！美術與設計科系的升學名詞與管道確實比一般科系更繁雜，不一定要一次全都記下來。跟著以下 4 個步驟，只需約 3 分鐘就能看懂關鍵時間與學校差異，輕鬆陪孩子討論未來方向。',
+        steps: [
+          {
+            id: 'p1',
+            time: '約 30 秒',
+            title: '先開啟「A+ 舒適大字」，一眼看懂今年重要考試時間',
+            body: '如果覺得電腦或手機畫面字偏小，先點一下右上方（或下方按鈕）的「A+ 舒適大字」讓閱讀更輕鬆。總覽頁的 6 個關鍵時間點會自動標示「進行中」與「已截止」，協助您掌握報名、考試與放榜日期。',
+            tip: '目前頁面上可同時追蹤學測／術科（1–3 月）與統測（4–5 月）、分發放榜（8 月）時程。',
+            actions: [
+              { type: 'internal', label: '開啟「A+ 舒適大字」切換', action: 'toggle_font', variant: 'primary' },
+              { type: 'internal', label: '看 116 關鍵考試時程 →', action: 'overview_timeline', variant: 'default' },
+              { type: 'external', label: '大學多元入學升學網 ↗', url: 'https://nsdua.moe.edu.tw/' }
+            ]
+          },
+          {
+            id: 'p2',
+            time: '約 1 分鐘',
+            title: '篩選「地區」與「國立／市立／私立」，評估生活與學費規劃',
+            body: '關心孩子未來在北、中、南、東或離島哪裡就學，或優先了解公立大學有哪些選擇時，可以在「全台校系探索」直接篩選「公立（國立／市立）」或切換「國立／市立優先」排序，還能連往教育部校務平臺看各校學雜費與註冊率。',
+            tip: '目前全台共收錄 75 所大專校院、185 個校系，包含國立 63、市立 1 與私立 121。',
+            actions: [
+              { type: 'internal', label: '篩選公立（國立／市立）校系 →', action: 'schools_public', variant: 'forest' },
+              { type: 'internal', label: '國立優先瀏覽全部校系 →', action: 'schools_sort_public', variant: 'default' },
+              { type: 'external', label: '大專校院校務資訊公開平臺 ↗', url: 'https://udb.moe.edu.tw/' }
+            ]
+          },
+          {
+            id: 'p3',
+            time: '約 1 分鐘',
+            title: '從「7 大領域與職涯」切入，和孩子聊出共同話題',
+            body: '設計領域其實非常廣，包含純美術、品牌廣告視覺、動畫遊戲、UI/互動軟體設計、工業產品家具、室內建築時尚以及文創策展等。先看懂 7 大分類與未來發展，陪孩子聊志願時會更貼近他們的興趣。',
+            tip: '如果不清楚孩子在學校要考什麼科目，也可以一起打開考科模擬器體驗看看。',
+            actions: [
+              { type: 'internal', label: '看懂 7 大領域與未來出路 →', action: 'career', variant: 'primary' },
+              { type: 'internal', label: '了解高中學測／術科考什麼 →', action: 'sim_hs', variant: 'default' },
+              { type: 'external', label: 'ColleGo! 家長探索專區 ↗', url: 'https://collego.edu.tw/' }
+            ]
+          },
+          {
+            id: 'p4',
+            time: '約 1 分鐘',
+            title: '看「志願平衡分析」確認安全保底，並先匯出或列印保存',
+            body: '打開「我的志願」頁面時，上方統計卡片會自動統計「夢想衝刺 / 主攻目標 / 穩健保底」與「公立 / 私立」比例；我們建議至少保留 1–2 個「穩健」校系最安心。準備帶給學校老師討論前，請先點「列印」或「匯出 CSV」帶出門！',
+            tip: '提醒：家長在家裡電腦收藏的清單，無法自動出現在孩子的手機上，記得匯出或拍照保存喔。',
+            actions: [
+              { type: 'internal', label: '查看親子志願平衡表 →', action: 'saved', variant: 'primary' },
+              { type: 'internal', label: '前往官方招考機構總覽 →', action: 'resources', variant: 'default' },
+              { type: 'external', label: '大學甄選入學委員會 CAC ↗', url: 'https://www.cac.edu.tw/' },
+              { type: 'external', label: '技專招生委員會聯合會 ↗', url: 'https://www.jctv.ntut.edu.tw/' }
+            ]
+          }
+        ],
+        quickSummary: '家長安心陪跑快捷入口：放大學字體、查詢公立校系與學費公開資訊、檢查志願平衡。',
+        quickLinks: [
+          { type: 'internal', label: '切換 A+ 舒適大字', action: 'toggle_font', variant: 'primary' },
+          { type: 'internal', label: '查看公立（國立／市立）校系', action: 'schools_public', variant: 'forest' },
+          { type: 'internal', label: '7 大美術設計出路總覽', action: 'career', variant: 'default' },
+          { type: 'internal', label: '親子志願平衡討論表', action: 'saved', variant: 'default' },
+          { type: 'external', label: '大專校院校務資訊公開平臺 ↗', url: 'https://udb.moe.edu.tw/' },
+          { type: 'external', label: '大學多元入學升學網 ↗', url: 'https://nsdua.moe.edu.tw/' }
+        ],
+        faqs: [
+          {
+            q: '念美術或設計科系，未來出路會不會只能當畫家或辛苦接案？',
+            a: '不會的。現代設計產業高度融入科技與品牌商業，例如 UI/UX 介面設計師、3D 動畫與影視特效、工業與商品設計、空間展場規劃、品牌行銷視覺以及文化策展等，都需要跨領域整合與專案協作能力。可參考「領域與職涯」查看各類具體職業方向。',
+            action: { type: 'internal', label: '瀏覽 7 大領域具體職業出路', action: 'career' }
+          },
+          {
+            q: '孩子念的是普通高中（或技術型高中），這兩個升學路線差在哪？',
+            a: '普通高中主要是 1 月考學測與大學美術術科（另有 7 月分科測驗與部分學校獨招）；技術型高中則是 4 月參加四技二專統測（116 學年起設計群全面改為自主選考）。此外也有不少設計名校開放雙軌申請。只要點選頁面最上方的跑道切換，就能分別看清時程。',
+            action: { type: 'internal', label: '回到總覽看雙軌架構對照', action: 'overview_timeline' }
+          },
+          {
+            q: '為什麼我在家裡電腦收藏好的學校，拿孩子的手機打開卻是空的？',
+            a: '因為本站不需註冊登入，為保障家庭隱私，所有收藏與筆記都僅存在「當下操作那台設備的瀏覽器本機」中。建議挑選完校系後，直接在「我的志願」按下「列印親子／師生討論表」存成 PDF，或「複製純文字清單」傳到家庭 LINE 群組一起討論。',
+            action: { type: 'internal', label: '打開「我的志願」測試匯出與列印', action: 'saved' }
+          },
+          {
+            q: '網站上的考試日期和科系資料可以直接當作報考最終依據嗎？',
+            a: '本網站整理的資訊主要是方便親子與師生進行初步分析與選系對照。由於每年簡章名額、倍率與採計科目可能變動，正式報名與選填志願前，請務必點擊「官方資源」中的大考中心、招策會及各大學官網再次確認最新簡章。',
+            action: { type: 'internal', label: '查看完整官方查核連結', action: 'resources' },
+            extUrl: 'https://www.cac.edu.tw/',
+            extLabel: '大學甄選委員會官網 ↗'
+          }
+        ]
+      }
+    };
+
+    function persistGuideDone() {
+      try {
+        localStorage.setItem('yitu_guide_done_v1', JSON.stringify(state.guideDone));
+      } catch (e) {}
+    }
+
+    function toggleGuideStep(role, stepId) {
+      if (!state.guideDone[role]) state.guideDone[role] = {};
+      const next = !Boolean(state.guideDone[role][stepId]);
+      state.guideDone[role][stepId] = next;
+      persistGuideDone();
+      renderGuide();
+      trackEvent('guide_step_toggle', { user_role: role, step_id: stepId, done: next });
+    }
+
+    function resetGuideProgress(role) {
+      state.guideDone[role] = {};
+      persistGuideDone();
+      renderGuide();
+      showToast('已重設本身分的新手教學完成紀錄');
+    }
+
+    function renderGuideButtons(actions) {
+      return actions.map(act => {
+        if (act.type === 'external') {
+          return `<a class="btn sm" href="${act.url}" target="_blank" rel="noopener noreferrer">${act.label}</a>`;
+        }
+        let label = act.label;
+        if (act.action === 'toggle_font') {
+          label = state.fontLarge ? '目前為「舒適大字」✓（點擊恢復標準）' : act.label;
+        }
+        const cls = act.variant === 'primary' ? 'primary' : (act.variant === 'forest' ? 'forest' : '');
+        return `<button type="button" class="btn sm ${cls}" onclick="guideQuickAction('${act.action}')">${label}</button>`;
+      }).join('');
+    }
+
+    function guideQuickAction(actionKey) {
+      trackEvent('guide_quick_jump', { action_key: actionKey, user_role: state.role });
+      switch (actionKey) {
+        case 'hs_overview':
+          setIdentity('hs');
+          showTab('overview');
+          showToast('已切換為「高中・學測／術科」升學路徑');
+          break;
+        case 'tvet_overview':
+          setIdentity('tvet');
+          showTab('overview');
+          showToast('已切換為「高職・統測設計群」升學路徑');
+          break;
+        case 'overview_timeline':
+          showTab('overview');
+          setTimeout(() => {
+            const el = document.getElementById('timelineStrip');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 90);
+          break;
+        case 'schools_all':
+          resetSchoolFilters();
+          document.getElementById('sortSelect').value = 'default';
+          state.sortBy = 'default';
+          setViewMode('card');
+          showTab('schools');
+          renderSchools();
+          break;
+        case 'schools_table':
+          resetSchoolFilters();
+          setViewMode('table');
+          showTab('schools');
+          break;
+        case 'schools_both':
+          resetSchoolFilters();
+          document.getElementById('fTrack').value = 'both';
+          showTab('schools');
+          renderSchools();
+          showToast('已篩選「雙軌皆可報考」校系');
+          break;
+        case 'schools_public':
+          resetSchoolFilters();
+          document.getElementById('fPub').value = 'public';
+          showTab('schools');
+          renderSchools();
+          showToast('已篩選「公立（國立／市立）」校系');
+          break;
+        case 'schools_sort_public':
+          resetSchoolFilters();
+          document.getElementById('sortSelect').value = 'public';
+          state.sortBy = 'public';
+          showTab('schools');
+          renderSchools();
+          showToast('已依「國立／市立優先」排序校系');
+          break;
+        case 'career':
+          showTab('career');
+          break;
+        case 'sim_tvet':
+          setSimMode('tvet');
+          showTab('simulator');
+          break;
+        case 'sim_hs':
+          setSimMode('hs');
+          showTab('simulator');
+          break;
+        case 'plan':
+          showTab('plan');
+          break;
+        case 'resources':
+          showTab('resources');
+          break;
+        case 'saved':
+          showTab('saved');
+          break;
+        case 'toggle_font':
+          toggleFontMode();
+          break;
+        default:
+          showTab('overview');
+      }
+    }
+
+    function selectGuideRole(role) {
+      setRole(role);
+      trackEvent('guide_role_switch', { user_role: role });
+    }
+
+    function renderGuide() {
+      const role = guideContent[state.role] ? state.role : 'student';
+      const data = guideContent[role];
+      const badgeEl = document.getElementById('guideActiveRoleBadge');
+      if (badgeEl) {
+        badgeEl.className = `tag ${data.tagClass}`;
+        badgeEl.textContent = data.badge;
+      }
+
+      const introEl = document.getElementById('guideIntroText');
+      if (introEl) introEl.textContent = data.intro;
+
+      const roleCardsEl = document.getElementById('guideRoleCards');
+      if (roleCardsEl) {
+        roleCardsEl.innerHTML = guideRoleMeta.map(rm => {
+          const isActive = rm.id === role;
+          return `
+            <button type="button" class="guide-role-card ${rm.themeClass} ${isActive ? 'active' : ''}" onclick="selectGuideRole('${rm.id}')" aria-pressed="${isActive}">
+              <div class="guide-role-title">
+                <span>${rm.label}</span>
+                <span class="tag ${isActive ? data.tagClass : 'tag-neutral'}" style="font-size:0.7rem;">${isActive ? '目前閱讀' : rm.shortLabel}</span>
+              </div>
+              <span class="guide-role-desc">${rm.desc}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const doneMap = state.guideDone[role] || {};
+      const doneCount = data.steps.filter(st => Boolean(doneMap[st.id])).length;
+      const pct = Math.round((doneCount / data.steps.length) * 100);
+
+      const progWrap = document.getElementById('guideProgressWrap');
+      if (progWrap) {
+        progWrap.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:0.9rem;">本身分上手進度：</strong>
+            <span class="tag ${doneCount === data.steps.length ? 'tag-tvet' : 'tag-neutral'} tabular">${doneCount} / ${data.steps.length} 步驟完成</span>
+          </div>
+          <div class="guide-progress-track" aria-hidden="true">
+            <div class="guide-progress-fill" style="width:${pct}%"></div>
+          </div>
+          <button type="button" class="btn sm subtle" onclick="resetGuideProgress('${role}')">重設練習進度</button>
+        `;
+      }
+
+      const stepsGrid = document.getElementById('guideStepsGrid');
+      if (stepsGrid) {
+        stepsGrid.innerHTML = data.steps.map((st, idx) => {
+          const isDone = Boolean(doneMap[st.id]);
+          return `
+            <article class="guide-step-card ${isDone ? 'is-done' : ''}">
+              <div class="guide-step-head">
+                <span class="guide-step-badge">
+                  <span class="guide-step-num ${data.numClass}">STEP 0${idx + 1}</span>
+                  <span class="kpi-note">${st.time}</span>
+                </span>
+                <button type="button" class="guide-check-btn ${isDone ? 'is-done' : ''}" onclick="toggleGuideStep('${role}','${st.id}')" aria-pressed="${isDone}">
+                  ${isDone ? '✓ 已熟悉' : '標記已了解'}
+                </button>
+              </div>
+              <h3 class="guide-step-title">${st.title}</h3>
+              <p class="guide-step-body">${st.body}</p>
+              <div class="guide-step-tip">${st.tip}</div>
+              <div class="guide-links-row">${renderGuideButtons(st.actions)}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const quickWrap = document.getElementById('guideQuickLinks');
+      if (quickWrap) {
+        quickWrap.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.98rem;">常用功能與官方快速連結</strong>
+            <span class="kpi-note">${data.quickSummary}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">${renderGuideButtons(data.quickLinks)}</div>
+        `;
+      }
+
+      const faqEl = document.getElementById('guideFaqList');
+      if (faqEl) {
+        faqEl.innerHTML = data.faqs.map(item => `
+          <details class="guide-faq-item">
+            <summary>${item.q}</summary>
+            <div class="guide-faq-ans">
+              <p style="margin:0 0 10px;">${item.a}</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                ${item.action ? `<button type="button" class="btn sm forest" onclick="guideQuickAction('${item.action.action}')">${item.action.label}</button>` : ''}
+                ${item.extUrl ? `<a class="btn sm" href="${item.extUrl}" target="_blank" rel="noopener noreferrer">${item.extLabel}</a>` : ''}
+              </div>
+            </div>
+          </details>
+        `).join('');
+      }
+    }
+
     syncDynamicSchoolCounts();
     renderTimeline();
     applyFontMode();
     initNoticeBanner();
     setRole(state.role);
+    renderGuide();
     setViewMode(state.viewMode);
     updateSavedBadge();
     renderDomainChips();
