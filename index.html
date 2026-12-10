@@ -30,7 +30,11 @@
   <meta name="twitter:title" content="藝途大展｜台灣美術設計升學導航（116 學年度參考）">
   <meta name="twitter:description" content="免費台灣美術設計升學導航平台！整合全台 75 所大學 185 個校系、116 雙軌考科模擬、並排比較、新手教學與志願討論表，專為高中職學生、師長與家長設計。">
   <meta name="twitter:image" content="https://tom77777tw-dotcom.github.io/yitu/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F4EF'/%3E%3Cpath d='M8 24V13a8 8 0 0 1 16 0v11' stroke='%23176B54' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 24v-6a3.5 3.5 0 0 1 7 0v6' stroke='%23D64E1B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5.5 24h21' stroke='%23176B54' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <style>
     :root {
       /* Warm Atelier Paper × Botanical Forest × Studio Terracotta */
@@ -180,33 +184,48 @@
       background: var(--surface-2);
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .brand-text {
-      display: flex;
+    .brand-lockup-btn {
       flex-direction: column;
-      line-height: 1.2;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 6px 8px 8px;
     }
-    .brand-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--ink);
+    .brand-logo-img {
+      width: 178px;
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
     .brand-by {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--ink-muted);
       letter-spacing: 0.02em;
+      padding-left: 2px;
+    }
+    .mobile-brand-btn {
+      padding: 2px 0;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .mobile-brand-logo {
+      height: 32px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-brand-icon {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
     }
 
     /* Role Switcher inside Rail */
@@ -757,8 +776,8 @@
       align-items: center;
     }
     .hero-main-card h1 {
-      margin: 6px 0 10px;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      margin: 4px 0 0;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
       font-weight: 800;
       letter-spacing: -0.015em;
       line-height: 1.25;
@@ -2281,6 +2300,18 @@
       .guide-step-card {
         padding: 15px 14px;
       }
+      .hero-brand-head {
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .hero-brand-icon {
+        width: 44px;
+        height: 44px;
+      }
+      .mobile-brand-logo {
+        height: 30px;
+        max-width: 104px;
+      }
     }
 
     /* Clean Print Layout for Teacher-Student / Parent-Child Review */
@@ -2316,18 +2347,9 @@
   <div class="app-shell">
     <!-- Desktop Left Navigation Rail -->
     <aside class="side-rail no-print" aria-label="主工作台導覽側欄">
-      <button type="button" class="brand" id="brandHomeBtn" aria-label="回到藝途大展首頁總覽">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19V9a7 7 0 0 1 14 0v10" stroke="#176B54"/>
-            <path d="M9 19v-5a3 3 0 0 1 6 0v5" stroke="#D64E1B"/>
-            <path d="M3 19h18" stroke="#176B54"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">藝途大展</span>
-          <span class="brand-by">Designed by TOM CHEN</span>
-        </span>
+      <button type="button" class="brand brand-lockup-btn" id="brandHomeBtn" aria-label="回到藝途大展首頁總覽">
+        <img class="brand-logo-img" src="./brand-logo.png" alt="藝途大展 yitu" width="640" height="208">
+        <span class="brand-by">台灣美術設計升學導航 · Designed by TOM CHEN</span>
       </button>
 
       <div class="rail-section-label">使用視角切換</div>
@@ -2429,17 +2451,8 @@
       <!-- Mobile Sticky Header (<1024px) -->
       <header class="mobile-header no-print">
         <div class="mobile-header-top">
-          <button type="button" class="brand" id="mobileBrandBtn" style="padding:2px 0;width:auto;" aria-label="回到藝途大展首頁">
-            <span class="brand-mark" style="width:30px;height:30px;" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 19V9a7 7 0 0 1 14 0v10" stroke="#176B54"/>
-                <path d="M9 19v-5a3 3 0 0 1 6 0v5" stroke="#D64E1B"/>
-                <path d="M3 19h18" stroke="#176B54"/>
-              </svg>
-            </span>
-            <span class="brand-text">
-              <span class="brand-name" style="font-size:1rem;">藝途大展</span>
-            </span>
+          <button type="button" class="brand mobile-brand-btn" id="mobileBrandBtn" aria-label="回到藝途大展首頁">
+            <img class="mobile-brand-logo" src="./brand-logo.png" alt="藝途大展 yitu" width="640" height="208">
           </button>
           <div style="display:flex;align-items:center;gap:5px;">
             <button type="button" class="btn sm" id="mobileGuideBtn" data-tab="guide" style="padding:0 9px;">教學</button>
@@ -2486,12 +2499,17 @@
           <div class="overview-hero">
             <div class="hero-main-card">
               <div>
-                <div class="hero-kicker">
-                  <span>116 學年度（2027 入學）</span>
-                  <span>·</span>
-                  <span>美術設計升學導航溝通工具平台</span>
+                <div class="hero-brand-head">
+                  <img class="hero-brand-icon" src="./icon-192.png" alt="藝途大展標誌" width="192" height="192">
+                  <div style="min-width:0;flex:1;">
+                    <div class="hero-kicker">
+                      <span>116 學年度（2027 入學）</span>
+                      <span>·</span>
+                      <span>美術設計升學導航溝通工具平台</span>
+                    </div>
+                    <h1 id="overviewHeading">藝途大展 — 台灣美術設計升學導航</h1>
+                  </div>
                 </div>
-                <h1 id="overviewHeading">藝途大展 — 台灣美術設計升學導航</h1>
                 <p class="hero-lead">
                   專為對相關美術設計領域方向的<strong>高中與技職學生、師長與家長</strong>設計的升學導航溝通工具平台：整合全台 <strong>75 所大專校院</strong>、<span id="heroSchoolCount">185</span> 個美術設計相關校系、116 學年度統測自主選考／學測術科雙軌模擬、多校系並排比較與親子／師生志願討論表。
                 </p>
