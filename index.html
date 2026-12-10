@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NKZTHRZ7');</script>
+  <!-- End Google Tag Manager -->
   <title>藝途大展｜台灣美術設計升學導航（116 學年度參考）</title>
   <meta name="description" content="藝途大展（Designed by TOM CHEN）專為對相關美術設計領域方向的高中與技職學生、師長與家長設計的升學導航溝通工具平台：整合全台 70 所美術設計相關大學校系、116 學年度統測自主選考／學測術科雙軌模擬、多校系並排比較與親子／師生志願討論表。">
   <meta name="author" content="TOM CHEN">
@@ -1782,6 +1789,10 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NKZTHRZ7"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <div class="app-shell">
     <!-- Desktop Left Navigation Rail -->
     <aside class="side-rail no-print" aria-label="主工作台導覽側欄">
@@ -2805,6 +2816,14 @@
       } catch (e) {}
     }
 
+    // GTM dataLayer Event Helper
+    function trackEvent(eventName, params = {}) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: eventName }, params));
+      } catch (e) {}
+    }
+
     // Toast Notification
     let toastTimer = null;
     function showToast(msg) {
@@ -2952,7 +2971,10 @@
     }
 
     document.querySelectorAll('.role-btn').forEach(btn => {
-      btn.addEventListener('click', () => setRole(btn.dataset.role));
+      btn.addEventListener('click', () => {
+        setRole(btn.dataset.role);
+        trackEvent('role_switch', { user_role: btn.dataset.role });
+      });
     });
 
     // Notice Banner Dismiss & Restore
@@ -3001,6 +3023,7 @@
 
     // Tab Navigation
     function showTab(tabId, opts = {}) {
+      const prevTab = state.tab;
       state.tab = tabId;
       closeMoreSheet();
       document.querySelectorAll('.rail-item[data-tab], .mb-item[data-tab]').forEach(btn => {
@@ -3012,6 +3035,9 @@
       if (tabId === 'saved') renderSaved();
       if (!opts.keepFocus) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (prevTab !== tabId || !opts.keepFocus) {
+        trackEvent('tab_view', { tab_name: tabId });
       }
     }
 
@@ -3079,10 +3105,14 @@
     }
 
     document.querySelectorAll('#identitySwitch .track-btn').forEach(btn => {
-      btn.addEventListener('click', () => setIdentity(btn.dataset.identity));
+      btn.addEventListener('click', () => {
+        setIdentity(btn.dataset.identity);
+        trackEvent('track_switch', { study_track: btn.dataset.identity });
+      });
     });
     document.getElementById('mobileTrackSelect').addEventListener('change', (e) => {
       setIdentity(e.target.value);
+      trackEvent('track_switch', { study_track: e.target.value });
     });
 
     // Global Quick Search + Keyboard '/' Shortcut
@@ -3145,16 +3175,22 @@
     function toggleSave(id) {
       const target = schools.find(s => s.id === id);
       if (!target) return;
-      if (state.saved[id]) {
+      const isAdding = !state.saved[id];
+      if (!isAdding) {
         delete state.saved[id];
         showToast(`已從志願移除「${target.school} ${target.dept}」`);
       } else {
         state.saved[id] = { tier: '研究中', memo: '' };
         showToast(`已收藏「${target.school} ${target.dept}」`);
       }
+      trackEvent('wishlist_toggle', {
+        action: isAdding ? 'add' : 'remove',
+        school_name: target.school,
+        dept_name: target.dept
+      });
       persistSaved();
       renderSchools();
-      if (state.drawerSchoolId === id) openDetailDrawer(id);
+      if (state.drawerSchoolId === id) openDetailDrawer(id, { refresh: true });
       if (document.getElementById('compareModal').classList.contains('open')) renderCompareModal();
       if (state.tab === 'saved') renderSaved();
     }
@@ -3434,7 +3470,7 @@
     // Slide-Over Detail Drawer
     const detailDrawer = document.getElementById('detailDrawer');
 
-    function openDetailDrawer(id) {
+    function openDetailDrawer(id, opts = {}) {
       const s = schools.find(x => x.id === id);
       if (!s) return;
       state.drawerSchoolId = id;
@@ -3497,6 +3533,13 @@
       detailDrawer.classList.add('open');
       detailDrawer.setAttribute('aria-hidden', 'false');
       overlayBackdrop.classList.add('open');
+      if (!opts.refresh) {
+        trackEvent('school_detail_open', {
+          school_name: s.school,
+          dept_name: s.dept,
+          domain: s.domain
+        });
+      }
     }
 
     function closeDetailDrawer() {
@@ -3527,7 +3570,7 @@
       }
       renderCompareTray();
       renderSchools();
-      if (state.drawerSchoolId === id) openDetailDrawer(id);
+      if (state.drawerSchoolId === id) openDetailDrawer(id, { refresh: true });
     }
 
     function renderCompareTray() {
@@ -3631,6 +3674,13 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       overlayBackdrop.classList.add('open');
+      trackEvent('compare_open', {
+        compare_count: state.compareIds.length,
+        schools_list: state.compareIds.map(id => {
+          const x = schools.find(s => s.id === id);
+          return x ? `${x.school} ${x.dept}` : '';
+        }).filter(Boolean).join(' | ')
+      });
     }
 
     function closeCompareModal() {
@@ -4039,6 +4089,7 @@
       a.download = '藝途大展_美術設計升學志願清單.csv';
       a.click();
       URL.revokeObjectURL(url);
+      trackEvent('wishlist_export', { method: 'csv', item_count: rows.length });
       showToast('已下載 CSV 志願分析表');
     });
 
@@ -4052,7 +4103,10 @@
         rows.map((r, idx) => `${idx + 1}. [${r[0]}] ${r[1]} ${r[2]}（${r[7]}｜${r[6]}）${r[9] ? '｜備註：' + r[9] : ''}`).join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(
-          () => showToast('已複製純文字志願清單至剪貼簿'),
+          () => {
+            trackEvent('wishlist_export', { method: 'copy', item_count: rows.length });
+            showToast('已複製純文字志願清單至剪貼簿');
+          },
           () => showToast('瀏覽器限制剪貼簿存取，請改用 CSV 匯出')
         );
       } else {
@@ -4061,6 +4115,8 @@
     });
 
     document.getElementById('printSavedBtn').addEventListener('click', () => {
+      const itemCount = Object.keys(state.saved).length;
+      trackEvent('wishlist_export', { method: 'print', item_count: itemCount });
       window.print();
     });
 
@@ -4082,6 +4138,16 @@
         );
       } else {
         showToast('請直接點擊寄信：' + email);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[target="_blank"][href^="http"]') : null;
+      if (link) {
+        trackEvent('outbound_click', {
+          link_url: link.href,
+          link_text: (link.textContent || '').trim().slice(0, 60)
+        });
       }
     });
 
