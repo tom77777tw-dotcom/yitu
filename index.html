@@ -1965,12 +1965,12 @@
                 </div>
                 <h1 id="overviewHeading">藝途大展 — 台灣美術設計升學導航</h1>
                 <p class="hero-lead">
-                  專為對相關美術設計領域方向的<strong>高中與技職學生、師長與家長</strong>設計的升學導航溝通工具平台：整合全台 70 所美術設計相關大學校系、116 學年度統測自主選考／學測術科雙軌模擬、多校系並排比較與親子／師生志願討論表。
+                  專為對相關美術設計領域方向的<strong>高中與技職學生、師長與家長</strong>設計的升學導航溝通工具平台：整合全台 <span id="heroSchoolCount">70</span> 所美術設計相關大學校系、116 學年度統測自主選考／學測術科雙軌模擬、多校系並排比較與親子／師生志願討論表。
                 </p>
               </div>
               <div>
                 <div class="hero-actions">
-                  <button type="button" class="btn primary" onclick="showTab('schools')">探索 70 所校系 →</button>
+                  <button type="button" class="btn primary" id="heroExploreBtn" onclick="showTab('schools')">探索 70 所校系 →</button>
                   <button type="button" class="btn forest" onclick="showTab('simulator')">雙軌考科模擬</button>
                   <button type="button" class="btn" onclick="showTab('saved')">開啟志願討論表</button>
                 </div>
@@ -4152,8 +4152,60 @@
     });
 
     // Init
-    document.getElementById('kpiTotalSchools').textContent = `${schools.length} 所`;
-    document.getElementById('railSchoolCount').textContent = String(schools.length);
+    function syncDynamicSchoolCounts() {
+      const count = schools.length;
+      const kpiEl = document.getElementById('kpiTotalSchools');
+      const railEl = document.getElementById('railSchoolCount');
+      const heroCountEl = document.getElementById('heroSchoolCount');
+      const heroBtnEl = document.getElementById('heroExploreBtn');
+      if (kpiEl) kpiEl.textContent = `${count} 所`;
+      if (railEl) railEl.textContent = String(count);
+      if (heroCountEl) heroCountEl.textContent = String(count);
+      if (heroBtnEl) heroBtnEl.textContent = `探索 ${count} 所校系 →`;
+    }
+
+    async function loadLiveSchoolsJson() {
+      try {
+        if (window.location && window.location.protocol === 'file:') return;
+        const res = await fetch('./schools.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+        const validDomains = new Set(careerData.map(c => c.domain));
+        const validRegions = ['北部', '中部', '南部', '東部'];
+        const cleaned = data
+          .filter(x => x && typeof x === 'object' && x.school && x.dept)
+          .map((x, idx) => ({
+            id: Number(x.id) || (idx + 1),
+            school: String(x.school).trim(),
+            dept: String(x.dept).trim(),
+            system: ['一般大學', '科技大學', '藝術大學'].includes(x.system) ? x.system : '一般大學',
+            pub: x.pub === '私立' ? '私立' : '國立',
+            region: validRegions.includes(x.region) ? x.region : '北部',
+            city: String(x.city || '').trim(),
+            track: String(x.track || '統測／學測雙軌').trim(),
+            trackGroup: ['hs', 'tvet', 'both'].includes(x.trackGroup) ? x.trackGroup : 'both',
+            domain: validDomains.has(x.domain) ? x.domain : '視覺商業',
+            feature: String(x.feature || '').trim(),
+            career: String(x.career || '').trim(),
+            note: String(x.note || '').trim(),
+            url: String(x.url || '').trim(),
+            urlLabel: String(x.urlLabel || '系所官網 ↗').trim()
+          }));
+        if (!cleaned.length) return;
+        if (JSON.stringify(cleaned) === JSON.stringify(schools)) return;
+        schools.splice(0, schools.length, ...cleaned);
+        syncDynamicSchoolCounts();
+        renderRoleContext();
+        renderDomainChips();
+        renderSchools();
+        renderCompareTray();
+        renderCareers();
+        renderSaved();
+      } catch (e) {}
+    }
+
+    syncDynamicSchoolCounts();
     applyFontMode();
     initNoticeBanner();
     setRole(state.role);
@@ -4167,6 +4219,7 @@
     renderCareers();
     renderTasks();
     renderSaved();
+    loadLiveSchoolsJson();
   </script>
 </body>
 </html>

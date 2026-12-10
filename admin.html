@@ -1,0 +1,3585 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>藝途大展｜校系資料管理後台</title>
+  <meta name="description" content="藝途大展校系資料管理後台：提供站長與維護人員手動新增、編輯、複製、健檢校系資訊，並支援 JSON/CSV 匯出與 GitHub Pages 一鍵發布。">
+  <meta name="author" content="TOM CHEN">
+  <meta name="theme-color" content="#176B54">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F4EF'/%3E%3Cpath d='M8 24V13a8 8 0 0 1 16 0v11' stroke='%23176B54' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 24v-6a3.5 3.5 0 0 1 7 0v6' stroke='%23D64E1B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5.5 24h21' stroke='%23176B54' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE5;
+      --surface-rail: #FAF9F5;
+      --border: #E2DED5;
+      --border-strong: #C9C3B6;
+
+      --ink: #1A2822;
+      --ink-2: #46574F;
+      --ink-muted: #6C7B73;
+
+      --hs: #D64E1B;
+      --hs-hover: #B94013;
+      --hs-soft: #FDF0EA;
+      --hs-border: #F4C7B2;
+      --hs-ink: #A8380F;
+
+      --tvet: #176B54;
+      --tvet-hover: #115643;
+      --tvet-soft: #E9F5F0;
+      --tvet-border: #A7DAC9;
+      --tvet-ink: #115643;
+
+      --both: #2D5282;
+      --both-soft: #EDF3FA;
+      --both-border: #B9CEE8;
+      --both-ink: #23426B;
+
+      --ochre-bg: #FFF9EC;
+      --ochre-border: #EED59D;
+      --ochre-ink: #7C4D0B;
+
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --rail-w: 256px;
+      --topbar-h: 62px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(26, 40, 34, 0.04);
+      --shadow-sm: 0 2px 6px rgba(26, 40, 34, 0.05), 0 8px 20px rgba(26, 40, 34, 0.03);
+      --shadow-lg: 0 12px 32px rgba(26, 40, 34, 0.14);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a {
+      color: var(--tvet-ink);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    :focus-visible {
+      outline: 2.5px solid var(--hs);
+      outline-offset: 2px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Left Admin Rail */
+    .side-rail {
+      width: var(--rail-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface-rail);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 14px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: var(--radius-md);
+      text-align: left;
+      width: 100%;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .brand-by {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .rail-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      margin: 16px 8px 6px;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .rail-item:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .rail-item.active {
+      background: var(--tvet-soft);
+      color: var(--tvet-ink);
+      border-color: var(--tvet-border);
+      font-weight: 700;
+    }
+    .rail-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .rail-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+    .rail-item.active .rail-count {
+      background: var(--surface);
+      color: var(--tvet-ink);
+    }
+    .rail-count.is-accent {
+      background: var(--hs-soft);
+      color: var(--hs-ink);
+    }
+
+    .draft-status-card {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Workspace Column */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Utility Bar */
+    .top-utility {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      height: var(--topbar-h);
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 24px;
+    }
+    .quick-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+      min-width: 180px;
+    }
+    .quick-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .quick-search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+    .quick-search-input:focus {
+      outline: none;
+      border-color: var(--tvet);
+    }
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+    }
+
+    .main-wrap {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      flex: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn:active { transform: scale(0.985); }
+    .btn.sm { padding: 6px 11px; font-size: 0.82rem; }
+    .btn.primary { background: var(--hs); border-color: var(--hs); color: #FFFFFF; }
+    .btn.primary:hover { background: var(--hs-hover); border-color: var(--hs-hover); color: #FFFFFF; }
+    .btn.forest { background: var(--tvet); border-color: var(--tvet); color: #FFFFFF; }
+    .btn.forest:hover { background: var(--tvet-hover); border-color: var(--tvet-hover); color: #FFFFFF; }
+    .btn.subtle { background: transparent; border-color: transparent; color: var(--ink-2); }
+    .btn.subtle:hover { background: var(--surface-2); color: var(--ink); }
+    .btn.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn.danger:hover { background: #FEE2E2; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-hs { background: var(--hs-soft); color: var(--hs-ink); border-color: var(--hs-border); }
+    .tag-tvet { background: var(--tvet-soft); color: var(--tvet-ink); border-color: var(--tvet-border); }
+    .tag-both { background: var(--both-soft); color: var(--both-ink); border-color: var(--both-border); }
+    .tag-neutral { background: var(--surface-2); color: var(--ink-2); border-color: var(--border); }
+    .tag-warn { background: var(--ochre-bg); color: var(--ochre-ink); border-color: var(--ochre-border); }
+
+    /* Panels */
+    .panel {
+      display: none;
+      animation: panelFade 0.16s ease-out;
+    }
+    .panel.active { display: block; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 14px;
+    }
+    .sec-head h1, .sec-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sec-desc {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .editor-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .preview-sticky {
+      position: sticky;
+      top: calc(var(--topbar-h) + 16px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Form Controls */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .req-dot {
+      color: var(--hs);
+      font-weight: 800;
+    }
+    .field-hint {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      transition: border-color 0.14s ease;
+    }
+    .input, .select { height: 40px; }
+    .textarea {
+      min-height: 74px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--tvet);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .preset-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-rail);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-pill:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .preset-pill.active {
+      background: var(--tvet-soft);
+      border-color: var(--tvet-border);
+      color: var(--tvet-ink);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .mode-banner.is-create {
+      background: var(--tvet-soft);
+      border: 1px solid var(--tvet-border);
+      color: var(--tvet-ink);
+    }
+    .mode-banner.is-edit {
+      background: var(--hs-soft);
+      border: 1px solid var(--hs-border);
+      color: var(--hs-ink);
+    }
+
+    /* Live Front-end School Card Replica */
+    .school-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .school-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .school-name {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .school-dept {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--tvet-ink);
+      margin-top: 2px;
+    }
+    .school-loc {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .school-feature {
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .school-note {
+      font-size: 0.78rem;
+      color: var(--ochre-ink);
+      background: var(--ochre-bg);
+      border: 1px solid var(--ochre-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      line-height: 1.45;
+    }
+    .school-actions {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Validation Checklist */
+    .val-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .val-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-rail);
+    }
+    .val-item.ok {
+      border-color: var(--tvet-border);
+      background: var(--tvet-soft);
+      color: var(--tvet-ink);
+    }
+    .val-item.warn {
+      border-color: var(--ochre-border);
+      background: var(--ochre-bg);
+      color: var(--ochre-ink);
+    }
+
+    /* Catalog Filter & Table */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-xs);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 11px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-rail);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+    .data-table tbody tr:hover { background: var(--surface-rail); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Stats & Health Bars */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      border-top: 3px solid var(--tvet);
+    }
+    .kpi-card.is-hs { border-top-color: var(--hs); }
+    .kpi-card.is-both { border-top-color: var(--both); }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; color: var(--ink); margin: 4px 0; }
+    .kpi-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--tvet);
+      border-radius: 999px;
+    }
+
+    /* Publish Code Preview */
+    .code-area {
+      width: 100%;
+      min-height: 140px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-rail);
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .status-box {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .status-ok { background: var(--tvet-soft); color: var(--tvet-ink); border: 1px solid var(--tvet-border); }
+    .status-warn { background: var(--ochre-bg); color: var(--ochre-ink); border: 1px solid var(--ochre-border); }
+    .status-err { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 40, 34, 0.44);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: min(460px, 100%);
+      padding: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 74px;
+      z-index: 100;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Bottom Nav */
+    .mobile-bottom-nav { display: none; }
+
+    @media (max-width: 1120px) {
+      .editor-split, .two-col, .three-col { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1023px) {
+      .side-rail, .top-utility { display: none; }
+      .app-shell { display: block; }
+      .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        background: rgba(250, 249, 245, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+      }
+      .main-wrap { padding: 14px 14px 92px; }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      }
+      .mb-item {
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 2px;
+        cursor: pointer;
+      }
+      .mb-item.active { color: var(--tvet-ink); }
+    }
+
+    @media (max-width: 720px) {
+      .form-grid-2, .filter-grid { grid-template-columns: 1fr; }
+      .data-table { min-width: 0; }
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table tr { border-bottom: 1px solid var(--border); padding: 12px 14px; }
+      .data-table td { border: none; padding: 4px 0; }
+      .data-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 2px;
+      }
+    }
+
+    /* Independent Password Auth Gate Page */
+    body.is-locked .app-shell,
+    body.is-locked .mobile-bottom-nav {
+      display: none !important;
+    }
+    body:not(.is-locked) .auth-gate {
+      display: none !important;
+    }
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(23, 107, 84, 0.10), transparent 42%),
+        radial-gradient(circle at 86% 88%, rgba(214, 78, 27, 0.10), transparent 44%),
+        var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 472px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .auth-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .auth-brand h1 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .auth-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .auth-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--tvet-soft);
+      color: var(--tvet-ink);
+      border: 1px solid var(--tvet-border);
+      margin-bottom: 12px;
+    }
+    .auth-mode-badge.is-login {
+      background: var(--hs-soft);
+      color: var(--hs-ink);
+      border-color: var(--hs-border);
+    }
+    .auth-intro {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .input-pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-pw-wrap .input {
+      padding-right: 60px;
+    }
+    .pw-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      background: var(--surface-rail);
+      color: var(--ink-2);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pw-toggle-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .strength-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .strength-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: width 0.18s ease, background-color 0.18s ease;
+    }
+    .strength-fill.weak { background: var(--danger); }
+    .strength-fill.medium { background: var(--hs); }
+    .strength-fill.strong { background: var(--tvet); }
+    .strength-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 64px;
+      text-align: right;
+    }
+    .auth-hint-box {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ochre-bg);
+      border: 1px solid var(--ochre-border);
+      color: var(--ochre-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .auth-error {
+      display: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .auth-error.show { display: block; }
+    .auth-submit-btn {
+      width: 100%;
+      height: 44px;
+      justify-content: center;
+      font-size: 0.94rem;
+    }
+    .auth-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .auth-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Security & Password Management Tab */
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .sec-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .sec-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .code-export-box {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface-rail);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 126px;
+      resize: vertical;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .audit-meta {
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    @media (max-width: 1023px) {
+      .security-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .auth-card {
+        padding: 22px 18px 18px;
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <!-- Independent Full-Page Auth Gate -->
+  <main id="authGate" class="auth-gate" aria-label="後台密碼驗證">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M8 24V13a8 8 0 0 1 16 0v11" stroke="#176B54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 24v-6a3.5 3.5 0 0 1 7 0v6" stroke="#D64E1B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 24h21" stroke="#176B54" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>藝途大展｜後台管理驗證</h1>
+          <p class="auth-subtitle">獨立安全防護頁 · 僅限站長與授權人員操作</p>
+        </div>
+      </div>
+
+      <!-- Mode A: First-Time Setup -->
+      <section id="authSetupPanel" aria-label="首次設定管理密碼">
+        <div class="auth-mode-badge">首次啟用 · 設定本機管理密碼</div>
+        <p class="auth-intro">
+          本後台不預留通用預設密碼，保護校系資料不被未授權開啟。請設定一組專屬密碼（至少 8 碼）；密碼僅以「隨機鹽值 + SHA-256 單向雜湊」儲存於本機瀏覽器。
+        </p>
+        <form id="authSetupForm" novalidate>
+          <div class="field">
+            <label for="setupPw">設定管理密碼 <span class="req-dot">*</span></label>
+            <div class="input-pw-wrap">
+              <input type="password" id="setupPw" class="input" autocomplete="new-password" minlength="8" placeholder="至少 8 碼，建議含英文大小寫與數字" required>
+              <button type="button" class="pw-toggle-btn" id="toggleSetupPwBtn" aria-label="顯示或隱藏設定密碼">顯示</button>
+            </div>
+            <div class="strength-meter" aria-live="polite">
+              <div class="strength-track"><div class="strength-fill" id="setupStrengthBar"></div></div>
+              <span class="strength-label" id="setupStrengthLabel">未輸入</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="setupPwConfirm">再次確認密碼 <span class="req-dot">*</span></label>
+            <div class="input-pw-wrap">
+              <input type="password" id="setupPwConfirm" class="input" autocomplete="new-password" minlength="8" placeholder="請再次輸入相同密碼" required>
+              <button type="button" class="pw-toggle-btn" id="toggleSetupPwConfirmBtn" aria-label="顯示或隱藏確認密碼">顯示</button>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="setupHint">密碼提示（選填）</label>
+              <input type="text" id="setupHint" class="input" maxlength="60" placeholder="勿填寫密碼明文">
+            </div>
+            <div class="field">
+              <label for="setupIdleMinutes">閒置自動鎖定</label>
+              <select id="setupIdleMinutes" class="select">
+                <option value="15">15 分鐘無操作</option>
+                <option value="30" selected>30 分鐘無操作</option>
+                <option value="60">60 分鐘無操作</option>
+                <option value="0">不自動鎖定</option>
+              </select>
+            </div>
+          </div>
+          <div id="setupError" class="auth-error" role="alert"></div>
+          <button type="submit" class="btn forest auth-submit-btn" id="setupSubmitBtn">設定密碼並解鎖進入後台</button>
+        </form>
+      </section>
+
+      <!-- Mode B: Password Unlock -->
+      <section id="authLoginPanel" style="display:none;" aria-label="輸入密碼解鎖">
+        <div class="auth-mode-badge is-login" id="authSourceBadge">已鎖定 · 請輸入管理密碼</div>
+        <div class="auth-hint-box" id="authHintBanner" style="display:none;"></div>
+        <form id="authLoginForm" novalidate>
+          <div class="field">
+            <label for="loginPw">管理密碼 <span class="req-dot">*</span></label>
+            <div class="input-pw-wrap">
+              <input type="password" id="loginPw" class="input" autocomplete="current-password" placeholder="請輸入後台管理密碼" required>
+              <button type="button" class="pw-toggle-btn" id="toggleLoginPwBtn" aria-label="顯示或隱藏管理密碼">顯示</button>
+            </div>
+          </div>
+          <div id="loginError" class="auth-error" role="alert"></div>
+          <button type="submit" class="btn primary auth-submit-btn" id="loginSubmitBtn">解鎖進入管理後台</button>
+        </form>
+        <div class="auth-actions-row">
+          <button type="button" class="btn sm subtle" id="forgotLocalPwBtn">忘記本機密碼？（保留校系草稿重設）</button>
+        </div>
+      </section>
+
+      <div class="auth-footer">
+        <a href="https://tom77777tw-dotcom.github.io/yitu/" target="_blank" rel="noopener noreferrer">← 返回藝途大展前台網站</a>
+        <span>站長 TOM CHEN</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="app-shell">
+    <!-- Left Admin Navigation Rail -->
+    <aside class="side-rail" aria-label="後台管理選單">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19V9a7 7 0 0 1 14 0v10" stroke="#176B54"/>
+            <path d="M9 19v-5a3 3 0 0 1 6 0v5" stroke="#D64E1B"/>
+            <path d="M3 19h18" stroke="#176B54"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">藝途大展</span>
+          <span class="brand-by">校系資料管理後台 · TOM CHEN</span>
+        </span>
+      </div>
+
+      <div class="rail-section-label">資料維護功能</div>
+      <nav class="rail-nav" aria-label="後台頁面導覽">
+        <button type="button" class="rail-item active" data-view="editor">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>新增／編輯校系</span>
+          </span>
+        </button>
+        <button type="button" class="rail-item" data-view="catalog">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>校系資料庫管理</span>
+          </span>
+          <span class="rail-count tabular" id="railCatalogCount">70</span>
+        </button>
+        <button type="button" class="rail-item" data-view="health">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            <span>統計與資料健檢</span>
+          </span>
+          <span class="rail-count tabular" id="railHealthCount">0</span>
+        </button>
+        <button type="button" class="rail-item" data-view="publish">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>發布與匯入匯出</span>
+          </span>
+          <span class="rail-count is-accent tabular" id="railDiffCount">0</span>
+        </button>
+        <button type="button" class="rail-item" data-view="security">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>安全與密碼</span>
+          </span>
+          <span class="rail-count" id="railSecurityStatus">保護中</span>
+        </button>
+      </nav>
+
+      <div class="draft-status-card" id="railDraftCard">
+        <div style="font-weight:800;color:var(--ink);">草稿暫存狀態</div>
+        <div id="railDraftSummary" style="color:var(--ink-2);">目前與線上基準 70 筆一致</div>
+        <a href="https://tom77777tw-dotcom.github.io/yitu/" target="_blank" rel="noopener noreferrer" style="font-weight:700;margin-top:2px;">查看正式前台網站 ↗</a>
+        <button type="button" class="btn sm danger" id="railLockBtn" style="margin-top:8px;width:100%;justify-content:center;">🔒 鎖定後台</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace">
+      <!-- Top Utility Bar -->
+      <header class="top-utility">
+        <div class="quick-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="topQuickSearch" class="sr-only">快速搜尋校系資料庫</label>
+          <input id="topQuickSearch" class="quick-search-input" type="search" placeholder="快搜校名、科系或 ID（跳轉校系資料庫）">
+        </div>
+        <div class="utility-right">
+          <button type="button" class="btn sm forest" id="topNewBtn">＋ 新增校系</button>
+          <button type="button" class="btn sm" id="topExportJsonBtn">匯出 JSON</button>
+          <button type="button" class="btn sm primary" id="topPublishBtn">前往發布 <span class="tabular" id="topDiffBadge">(0)</span></button>
+          <button type="button" class="btn sm danger" id="topLockBtn" title="立即鎖定後台並返回密碼驗證頁">🔒 鎖定後台</button>
+        </div>
+      </header>
+
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="brand-mark" style="width:30px;height:30px;" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19V9a7 7 0 0 1 14 0v10" stroke="#176B54"/>
+              <path d="M9 19v-5a3 3 0 0 1 6 0v5" stroke="#D64E1B"/>
+              <path d="M3 19h18" stroke="#176B54"/>
+            </svg>
+          </span>
+          <div>
+            <strong style="font-size:0.98rem;display:block;line-height:1.1;">藝途大展後台</strong>
+            <span style="font-size:0.7rem;color:var(--ink-muted);">校系資料管理後台</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn sm" onclick="switchView('catalog')">校系庫 (<span id="mobileTotalBadge">70</span>)</button>
+          <button type="button" class="btn sm primary" onclick="switchView('publish')">發布</button>
+          <button type="button" class="btn sm danger" id="mobileLockBtn" aria-label="鎖定後台" title="鎖定後台">🔒</button>
+        </div>
+      </header>
+
+      <main class="main-wrap">
+        <!-- 1. Editor View (Add / Edit School + Live Preview) -->
+        <section id="view-editor" class="panel active" aria-labelledby="editorHeading">
+          <div class="sec-head">
+            <h1 id="editorHeading">手動新增與編輯校系資訊</h1>
+            <span class="tag tag-neutral" id="editorTotalTag">目前資料庫：70 所校系</span>
+          </div>
+
+          <div class="mode-banner is-create" id="editorModeBanner">
+            <span id="editorModeText">＋ 新增校系模式（將自動配發新編號 #71）</span>
+            <button type="button" class="btn sm" id="cancelEditBtn" style="display:none;">取消編輯，切回新增模式</button>
+          </div>
+
+          <div class="editor-split">
+            <!-- Left Form -->
+            <form class="card" id="schoolForm" novalidate>
+              <h3>1. 基本學校與科系識別</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inSchool"><span>學校名稱 <span class="req-dot">*</span></span><span class="field-hint">支援已收錄校名選取</span></label>
+                  <input id="inSchool" class="input" type="text" list="schoolNameList" placeholder="例：國立臺灣藝術大學" required>
+                  <datalist id="schoolNameList"></datalist>
+                </div>
+                <div class="field">
+                  <label for="inDept"><span>科系名稱 <span class="req-dot">*</span></span></label>
+                  <input id="inDept" class="input" type="text" placeholder="例：視覺傳達設計學系" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inSystem"><span>學校體系 <span class="req-dot">*</span></span></label>
+                  <select id="inSystem" class="select">
+                    <option value="一般大學">一般大學</option>
+                    <option value="科技大學">科技大學</option>
+                    <option value="藝術大學">藝術大學</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inPub"><span>公私立屬性 <span class="req-dot">*</span></span></label>
+                  <select id="inPub" class="select">
+                    <option value="國立">國立（含市立）</option>
+                    <option value="私立">私立</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inCity"><span>縣市與校區 <span class="req-dot">*</span></span><span class="field-hint">輸入縣市將自動帶入地區</span></label>
+                  <input id="inCity" class="input" type="text" placeholder="例：臺北市大安區" required>
+                </div>
+                <div class="field">
+                  <label for="inRegion"><span>所在區域 <span class="req-dot">*</span></span></label>
+                  <select id="inRegion" class="select">
+                    <option value="北部">北部（北北基桃竹）</option>
+                    <option value="中部">中部（中彰雲苗投）</option>
+                    <option value="南部">南部（嘉南高屏）</option>
+                    <option value="東部">東部（宜花東）</option>
+                  </select>
+                </div>
+              </div>
+
+              <h3 style="margin-top:16px;">2. 升學路徑與領域分類</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inTrackGroup"><span>升學路徑分類 <span class="req-dot">*</span></span></label>
+                  <select id="inTrackGroup" class="select">
+                    <option value="both">雙軌皆可報考 (both)</option>
+                    <option value="hs">普通高中路徑 (hs)</option>
+                    <option value="tvet">技術型高中統測 (tvet)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inDomain"><span>美術設計領域 <span class="req-dot">*</span></span></label>
+                  <select id="inDomain" class="select">
+                    <option value="美術創作">美術創作</option>
+                    <option value="視覺商業">視覺商業</option>
+                    <option value="動畫數媒">動畫數媒</option>
+                    <option value="互動新媒">互動新媒</option>
+                    <option value="工業工藝">工業工藝</option>
+                    <option value="空間時尚">空間時尚</option>
+                    <option value="文創跨域">文創跨域</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inTrack"><span>路徑顯示標籤文字 <span class="req-dot">*</span></span><span class="field-hint">可點下方常用標籤快速帶入</span></label>
+                <input id="inTrack" class="input" type="text" value="統測／學測雙軌" placeholder="例：統測／學測雙軌" required>
+                <div class="preset-pills" id="trackPresets">
+                  <button type="button" class="preset-pill" data-track="統測／學測雙軌" data-group="both">統測／學測雙軌</button>
+                  <button type="button" class="preset-pill" data-track="學測／術科" data-group="hs">學測／術科</button>
+                  <button type="button" class="preset-pill" data-track="獨招／學測" data-group="hs">獨招／學測</button>
+                  <button type="button" class="preset-pill" data-track="獨招／學測術科" data-group="hs">獨招／學測術科</button>
+                  <button type="button" class="preset-pill" data-track="統測為主" data-group="tvet">統測為主</button>
+                </div>
+              </div>
+
+              <h3 style="margin-top:16px;">3. 特色、出路與官方網站</h3>
+              <div class="field">
+                <label for="inFeature"><span>科系核心特色 <span class="req-dot">*</span></span></label>
+                <textarea id="inFeature" class="textarea" placeholder="例：融合視覺識別、包裝設計、字體設計與數位敘事專題實作" required></textarea>
+              </div>
+              <div class="field">
+                <label for="inCareer"><span>畢業常見發展方向 <span class="req-dot">*</span></span></label>
+                <input id="inCareer" class="input" type="text" placeholder="例：品牌設計師、藝術指導、平面與包裝設計" required>
+              </div>
+              <div class="field">
+                <label for="inNote"><span>報名／審查重點提醒</span><span class="field-hint">選填（如獨招限制、分組提醒等）</span></label>
+                <input id="inNote" class="input" type="text" placeholder="例：同時招收高中四技申請與高職設計群甄選">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inUrl"><span>官方網站網址 <span class="req-dot">*</span></span></label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="inUrl" class="input" type="url" placeholder="https://..." required>
+                    <a id="testUrlLink" class="btn sm" href="#" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;">測試 ↗</a>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="inUrlLabel"><span>連結按鈕文字</span></label>
+                  <input id="inUrlLabel" class="input" type="text" value="系所官網 ↗">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="submitSchoolBtn">儲存並新增校系</button>
+                <button type="button" class="btn forest" id="saveAndContinueBtn">儲存並繼續新增下一筆</button>
+                <button type="button" class="btn subtle" id="resetFormBtn">清空重填</button>
+              </div>
+            </form>
+
+            <!-- Right Live Preview + Validation -->
+            <div class="preview-sticky">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong style="font-size:0.9rem;">前台卡片即時預覽</strong>
+                  <span class="tag tag-neutral">與正式網站同步樣式</span>
+                </div>
+                <div id="livePreviewSlot"></div>
+              </div>
+
+              <div class="card">
+                <strong style="font-size:0.9rem;display:block;margin-bottom:10px;">填寫即時檢核</strong>
+                <ul class="val-list" id="liveValidationList"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Catalog Management View -->
+        <section id="view-catalog" class="panel" aria-labelledby="catalogHeading">
+          <div class="sec-head">
+            <h2 id="catalogHeading">校系資料庫管理</h2>
+            <span class="tag tag-tvet tabular" id="catalogResultCount">顯示 70 / 70 筆</span>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="catSearch" class="input" type="search" placeholder="搜尋 ID、校名、科系、縣市或特色..." style="flex:1;min-width:220px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="catOnlyDiff" style="width:16px;height:16px;accent-color:var(--hs);">
+                <span>只看本次新增／修改</span>
+              </label>
+              <button type="button" class="btn sm subtle" id="catResetFilters">重設篩選</button>
+              <button type="button" class="btn sm primary" onclick="startCreateMode()">＋ 新增校系</button>
+            </div>
+
+            <div class="filter-grid">
+              <select id="catRegion" class="select" aria-label="篩選地區">
+                <option value="all">全部地區</option>
+                <option value="北部">北部</option>
+                <option value="中部">中部</option>
+                <option value="南部">南部</option>
+                <option value="東部">東部</option>
+              </select>
+              <select id="catPub" class="select" aria-label="篩選公私立">
+                <option value="all">全部屬性</option>
+                <option value="國立">國立（含市立）</option>
+                <option value="私立">私立</option>
+              </select>
+              <select id="catSystem" class="select" aria-label="篩選體系">
+                <option value="all">全部體系</option>
+                <option value="藝術大學">藝術大學</option>
+                <option value="一般大學">一般大學</option>
+                <option value="科技大學">科技大學</option>
+              </select>
+              <select id="catTrack" class="select" aria-label="篩選路徑">
+                <option value="all">全部升學路徑</option>
+                <option value="both">雙軌皆可</option>
+                <option value="hs">高中・學測／術科</option>
+                <option value="tvet">高職・統測設計群</option>
+              </select>
+              <select id="catDomain" class="select" aria-label="篩選領域">
+                <option value="all">全部領域</option>
+                <option value="美術創作">美術創作</option>
+                <option value="視覺商業">視覺商業</option>
+                <option value="動畫數媒">動畫數媒</option>
+                <option value="互動新媒">互動新媒</option>
+                <option value="工業工藝">工業工藝</option>
+                <option value="空間時尚">空間時尚</option>
+                <option value="文創跨域">文創跨域</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID / 狀態</th>
+                  <th>學校與科系 / 官網</th>
+                  <th>地區 / 校區</th>
+                  <th>屬性 / 體系</th>
+                  <th>升學路徑</th>
+                  <th>領域</th>
+                  <th style="text-align:right;">管理操作</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <span class="kpi-note">所有編輯草稿皆自動暫存在瀏覽器本機（<code>yitu_admin_draft_v1</code>），確認無誤後可至「發布與匯入匯出」同步至線上。</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="catExportCsvBtn">匯出全部校系 CSV</button>
+              <button type="button" class="btn sm danger" id="restoreDefaultBtn">還原為線上基準 (70 筆)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Stats & Health Check View -->
+        <section id="view-health" class="panel" aria-labelledby="healthHeading">
+          <div class="sec-head">
+            <h2 id="healthHeading">資料庫統計與自動健檢</h2>
+          </div>
+
+          <div class="kpi-grid" id="healthKpiGrid"></div>
+
+          <div class="three-col" style="margin-bottom:18px;">
+            <div class="card">
+              <h3>台灣區域分佈</h3>
+              <div id="statRegions"></div>
+            </div>
+            <div class="card">
+              <h3>公私立與學校體系</h3>
+              <div id="statSystems"></div>
+            </div>
+            <div class="card">
+              <h3>7 大美術設計領域</h3>
+              <div id="statDomains"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <h3 style="margin:0;">資料品質自動健檢清單</h3>
+              <span class="tag tag-tvet" id="healthBadge">檢查中</span>
+            </div>
+            <p class="sec-desc" style="margin-bottom:12px;">自動掃描所有校系是否有重複（同校同系）、非 <code>https://</code> 網址或關鍵欄位空白。</p>
+            <div id="healthIssuesList"></div>
+          </div>
+        </section>
+
+        <!-- 4. Publish & Import/Export View -->
+        <section id="view-publish" class="panel" aria-labelledby="publishHeading">
+          <div class="sec-head">
+            <h2 id="publishHeading">發布更新與資料匯入／匯出</h2>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>本次異動摘要（對照線上基準資料）</h3>
+            <div id="diffSummaryBox"></div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:16px;">
+            <!-- Method 1: GitHub Pages Contents API -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">方式一：GitHub Pages 一鍵更新發布</h3>
+                <span class="tag tag-both">Contents API</span>
+              </div>
+              <p class="sec-desc" style="margin-bottom:12px;">
+                直接呼叫 GitHub 官方 API 將最新資料寫入儲存庫 <code>schools.json</code>。
+                <br><span class="field-hint">前台 <code>index.html</code> 已串接自動讀取 <code>schools.json</code>；在此點擊發布並待 GitHub Pages 部署完成（約 30 秒）即自動同步上線。</span>
+              </p>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="ghOwner">GitHub 帳號 (Owner)</label>
+                  <input id="ghOwner" class="input" type="text" value="tom77777tw-dotcom">
+                </div>
+                <div class="field">
+                  <label for="ghRepo">儲存庫名稱 (Repo)</label>
+                  <input id="ghRepo" class="input" type="text" value="yitu">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="ghBranch">目標分支</label>
+                  <input id="ghBranch" class="input" type="text" value="main">
+                </div>
+                <div class="field">
+                  <label for="ghPath">JSON 檔案路徑</label>
+                  <input id="ghPath" class="input" type="text" value="schools.json">
+                </div>
+              </div>
+              <div class="field">
+                <label for="ghMessage">Commit 說明</label>
+                <input id="ghMessage" class="input" type="text" value="Update schools.json via admin panel">
+              </div>
+              <div class="field">
+                <label for="ghToken"><span>GitHub Fine-grained PAT（具 Contents Read/Write 權限）</span></label>
+                <div style="display:flex;gap:6px;">
+                  <input id="ghToken" class="input" type="password" placeholder="貼上 github_pat_...（不會寫入程式原始碼）">
+                  <button type="button" class="btn sm" id="toggleTokenVisBtn">顯示</button>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--ink-2);font-weight:500;margin-top:4px;cursor:pointer;">
+                  <input type="checkbox" id="rememberSessionToken" style="accent-color:var(--tvet);">
+                  <span>僅暫存於目前分頁（sessionStorage，關閉分頁即自動清除）</span>
+                </label>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button type="button" class="btn sm" id="testGhBtn">測試 Repo 連線</button>
+                <button type="button" class="btn primary sm" id="publishGhBtn">發布 schools.json 至 GitHub</button>
+              </div>
+              <div id="ghPublishStatus"></div>
+
+              <details style="margin-top:14px;font-size:0.82rem;color:var(--ink-2);background:var(--surface-rail);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;">
+                <summary style="cursor:pointer;font-weight:700;color:var(--ink);">如何建立安全 GitHub Fine-grained 權杖（3 步驟）</summary>
+                <ol style="margin:8px 0 0;padding-left:18px;line-height:1.6;">
+                  <li>登入 GitHub → Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate new token。</li>
+                  <li>Repository access 選擇 <strong>Only select repositories → <code>yitu</code></strong>（僅授權此網站，最安全）。</li>
+                  <li>Permissions → Repository permissions → 將 <strong>Contents</strong> 設為 <strong>Read and write</strong>，產生後複製貼至上方即可發布。</li>
+                </ol>
+              </details>
+            </div>
+
+            <!-- Method 2 & 3: Local Files & JS Code -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="card">
+                <h3>方式二：本機檔案匯出與還原匯入</h3>
+                <p class="sec-desc" style="margin-bottom:12px;">可先下載 <code>schools.json</code> 備份或提交給 GitHub，也支援將 JSON 重新匯入編輯。</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn forest sm" id="downloadJsonBtn">下載 schools.json</button>
+                  <button type="button" class="btn sm" id="downloadCsvBtn">匯出全部校系 CSV</button>
+                  <label class="btn sm" style="cursor:pointer;">
+                    匯入 schools.json
+                    <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+                  </label>
+                </div>
+              </div>
+
+              <div class="card" style="flex:1;display:flex;flex-direction:column;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <h3 style="margin:0;">方式三：複製完整 JS 資料陣列</h3>
+                  <button type="button" class="btn sm primary" id="copyJsCodeBtn">複製程式碼</button>
+                </div>
+                <p class="kpi-note" style="margin-bottom:8px;">可直接貼入 <code>index.html</code> 替換 <code>const schools = [...]</code> 區段。</p>
+                <textarea id="jsExportPreview" class="code-area" readonly aria-label="匯出的 JS schools 程式碼"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 5: Security & Password Management -->
+        <section id="view-security" class="panel" aria-label="安全與密碼管理">
+          <div class="sec-head">
+            <h2>安全與密碼管理</h2>
+            <button type="button" class="btn sm danger" id="secQuickLockBtn">🔒 立即鎖定後台</button>
+          </div>
+          <p class="sec-desc">管理本機後台登入密碼、閒置自動鎖定策略、跨裝置靜態部署雜湊匯出，以及最近安全操作紀錄。</p>
+
+          <div class="security-grid">
+            <!-- Card 1: Change Password -->
+            <div class="card">
+              <h3>變更管理密碼</h3>
+              <p class="field-hint" style="margin:0 0 12px;">變更成功後會以新的隨機鹽值與 SHA-256 重新計算雜湊，原密碼立即失效。</p>
+              <form id="changePwForm" novalidate>
+                <div class="field">
+                  <label for="currPw">目前管理密碼 <span class="req-dot">*</span></label>
+                  <div class="input-pw-wrap">
+                    <input type="password" id="currPw" class="input" autocomplete="current-password" placeholder="請輸入目前使用的管理密碼" required>
+                    <button type="button" class="pw-toggle-btn" id="toggleCurrPwBtn" aria-label="顯示或隱藏目前密碼">顯示</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="newPw">新管理密碼（至少 8 碼） <span class="req-dot">*</span></label>
+                  <div class="input-pw-wrap">
+                    <input type="password" id="newPw" class="input" autocomplete="new-password" minlength="8" placeholder="至少 8 碼，建議含英文大小寫與數字" required>
+                    <button type="button" class="pw-toggle-btn" id="toggleNewPwBtn" aria-label="顯示或隱藏新密碼">顯示</button>
+                  </div>
+                  <div class="strength-meter" aria-live="polite">
+                    <div class="strength-track"><div class="strength-fill" id="newStrengthBar"></div></div>
+                    <span class="strength-label" id="newStrengthLabel">未輸入</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="newPwConfirm">確認新管理密碼 <span class="req-dot">*</span></label>
+                  <div class="input-pw-wrap">
+                    <input type="password" id="newPwConfirm" class="input" autocomplete="new-password" minlength="8" placeholder="請再次輸入新密碼" required>
+                    <button type="button" class="pw-toggle-btn" id="toggleNewPwConfirmBtn" aria-label="顯示或隱藏確認新密碼">顯示</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="newHint">密碼提示（選填）</label>
+                  <input type="text" id="newHint" class="input" maxlength="60" placeholder="更新密碼提示（請勿寫明文密碼）">
+                </div>
+                <div id="changePwError" class="auth-error" role="alert"></div>
+                <button type="submit" class="btn forest">更新管理密碼</button>
+              </form>
+            </div>
+
+            <!-- Card 2: Session & Lock Policy -->
+            <div class="card">
+              <h3>工作階段與鎖定設定</h3>
+              <div class="sec-stat-list">
+                <div class="sec-stat-row">
+                  <span style="color:var(--ink-muted);">目前驗證來源</span>
+                  <strong id="secAuthSourceText">本機瀏覽器密碼設定</strong>
+                </div>
+                <div class="sec-stat-row">
+                  <span style="color:var(--ink-muted);">密碼設定 / 更新時間</span>
+                  <strong class="tabular" id="secUpdatedAtText">-</strong>
+                </div>
+                <div class="sec-stat-row">
+                  <span style="color:var(--ink-muted);">本次解鎖時間</span>
+                  <strong class="tabular" id="secUnlockedAtText">-</strong>
+                </div>
+                <div class="sec-stat-row">
+                  <span style="color:var(--ink-muted);">目前提示字樣</span>
+                  <strong id="secHintPreviewText">無設定</strong>
+                </div>
+              </div>
+              <div class="field">
+                <label for="secIdleSelect">閒置自動鎖定時間</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select id="secIdleSelect" class="select" style="flex:1;min-width:170px;">
+                    <option value="15">15 分鐘無操作</option>
+                    <option value="30">30 分鐘無操作</option>
+                    <option value="60">60 分鐘無操作</option>
+                    <option value="0">不自動鎖定</option>
+                  </select>
+                  <button type="button" class="btn" id="saveIdleBtn">套用閒置設定</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+                <button type="button" class="btn primary sm" id="secCardLockBtn">🔒 立即鎖定並返回驗證頁</button>
+                <button type="button" class="btn danger sm" id="secResetLocalPwBtn">重設本機密碼（保留校系草稿）</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Static Export for Cross-Device Deployment -->
+            <div class="card">
+              <h3>跨裝置靜態部署雜湊匯出</h3>
+              <p class="field-hint" style="margin:0 0 10px;">
+                本機設定的密碼僅儲存於這台瀏覽器的 <code>localStorage</code>。若未來要部署到線上並讓多台裝置共用同一組管理密碼，可複製下方只含「鹽值 + SHA-256 雜湊」的程式碼貼回 <code>BUILTIN_AUTH_CONFIG</code>（<strong>不含任何密碼明文</strong>）。
+              </p>
+              <textarea id="builtinConfigExport" class="code-export-box" readonly aria-label="BUILTIN_AUTH_CONFIG 雜湊設定匯出"></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <span class="tag tag-tvet">已加鹽單向 SHA-256 · 安全可公開檢視</span>
+                <button type="button" class="btn sm forest" id="copyBuiltinConfigBtn">複製設定程式碼</button>
+              </div>
+            </div>
+
+            <!-- Card 4: Recent Security Audit Log -->
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">最近安全操作紀錄</h3>
+                <button type="button" class="btn sm subtle" id="clearAuditBtn">清除紀錄</button>
+              </div>
+              <p class="field-hint" style="margin:0 0 10px;">本機最多保留最近 12 筆驗證、鎖定與密碼變更記錄。</p>
+              <div id="auditLogList" class="audit-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="行動版後台導覽">
+    <button type="button" class="mb-item active" data-view="editor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>新增</span>
+    </button>
+    <button type="button" class="mb-item" data-view="catalog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>校系庫</span>
+    </button>
+    <button type="button" class="mb-item" data-view="health">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      <span>健檢</span>
+    </button>
+    <button type="button" class="mb-item" data-view="publish">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>發布</span>
+    </button>
+    <button type="button" class="mb-item" data-view="security">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>安全</span>
+    </button>
+  </nav>
+
+  <!-- In-Page Confirm Modal -->
+  <div class="backdrop" id="confirmBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog">
+      <h3 id="confirmTitle" style="margin:0 0 8px;font-size:1.1rem;font-weight:800;">確認操作</h3>
+      <p id="confirmMessage" style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-2);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn sm" id="confirmCancelBtn">取消</button>
+        <button type="button" class="btn sm danger" id="confirmOkBtn">確認執行</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_SCHOOLS = [
+      // 北部 (33)
+      { id: 1, school: '國立臺北藝術大學', dept: '美術學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測術科', trackGroup: 'hs', domain: '美術創作', feature: '當代藝術創作、繪畫、雕塑、版畫與跨領域媒材實踐', career: '當代藝術家、策展人、藝術教育與創作研究', note: '採學士班單獨招生，完成報到者不得再參加申請入學分發', url: 'https://finearts.tnua.edu.tw/', urlLabel: '學院官網 ↗' },
+      { id: 2, school: '國立臺北藝術大學', dept: '動畫學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '動畫數媒', feature: '角色表演、2D/3D 動畫美學、編導敘事與獨立製片', career: '動畫導演、角色動畫師、分鏡師、影視特效', note: '主辦關渡國際動畫藝術節，採單獨招生與申請入學', url: 'https://www.tnua-ani.com/', urlLabel: '系所官網 ↗' },
+      { id: 3, school: '國立臺北藝術大學', dept: '新媒體藝術學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '互動新媒', feature: '科技藝術、聲音影像、體感裝置與互動媒體創作', career: '新媒體藝術家、互動展演設計、科技策展', note: '重視實驗性與跨科技媒材創作作品集', url: 'https://nma.tnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 4, school: '國立臺北藝術大學', dept: '劇場設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '臺北市北投區', track: '獨招／學測', trackGroup: 'hs', domain: '空間時尚', feature: '舞台、服裝、燈光、技術設計與空間視覺構成', career: '劇場視覺設計、演唱會舞台美術、展場空間設計', note: '結合美術造型、空間與服裝技術實作', url: 'https://design.tnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 5, school: '國立臺灣藝術大學', dept: '美術學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '中西繪畫、當代視覺文化、立體複合媒材與藝術史論', career: '專業藝術創作者、美術教育、藝廊與博物館專業', note: '重視術科基礎與當代視覺文化思辨', url: 'https://arts.ntua.edu.tw/home.jsp?lang=tw', urlLabel: '系所官網 ↗' },
+      { id: 6, school: '國立臺灣藝術大學', dept: '視覺傳達設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面視覺、品牌識別、插畫文化轉譯與整合編輯設計', career: '品牌設計師、平面設計、視覺藝術指導、插畫師', note: '同時招收高中申請與高職設計群四技二專甄選', url: 'https://vcd.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 7, school: '國立臺灣藝術大學', dept: '多媒體動畫藝術學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '手繪與數位動畫、動態影像、跨媒體敘事與數位特效', career: '2D/3D 動畫師、動態圖像設計師、影視前期概念設計', note: '兼顧傳統美術敘事與數位動畫技術', url: 'https://maa.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 8, school: '國立臺灣藝術大學', dept: '工藝設計學系', system: '藝術大學', pub: '國立', region: '北部', city: '新北市板橋區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '陶瓷、金工、木藝、玻璃與數位製造工作室雙軌並重', career: '工藝設計師、生活器物品牌創辦人、珠寶金工設計', note: '採分工作室深度實作教學', url: 'https://crafts.ntua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 9, school: '國立臺灣師範大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '中西畫作、藝術史論、藝術行政與中等美術師資培育', career: '藝術創作者、國高中美術教師、美術館典藏與策展', note: '分設繪畫組、國畫組與美術史論相關領域', url: 'https://www.art.ntnu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 10, school: '國立臺灣師範大學', dept: '設計學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '視覺設計與產品設計組並行，融合設計研究與國際視野', career: '品牌識別、產品設計、UI/UX 設計與設計研究', note: '具設計教育與跨學院資源優勢', url: 'https://www.design.ntnu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 11, school: '國立臺灣科技大學', dept: '設計系（商業設計／工業設計）', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '台灣頂尖設計學府，涵蓋商業視覺、品牌整合與工業產品設計', career: '品牌藝術指導、產品設計師、使用者體驗設計', note: '高職設計群首選志願之一，亦開放高中四技申請入學', url: 'https://www.dt.ntust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 12, school: '國立臺北科技大學', dept: '互動設計系', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '互動新媒', feature: '視覺互動、媒體運算、UX 研究與數位體驗設計並重', career: 'UI/UX 設計師、互動前端設計、XR／體驗設計師', note: '分為媒體設計組與視覺傳達組等多元方向，請依當年度簡章核對', url: 'https://ixd.ntut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 13, school: '國立臺北科技大學', dept: '工業設計系', system: '科技大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '產品造型、CMF 材質、家具設計與產學實務導向', career: '工業設計師、消費電子產品設計、交通工具與機構設計', note: '實作工坊資源齊備，產學合作緊密', url: 'https://wwwid.ntut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 14, school: '國立臺北教育大學', dept: '藝術與造形設計學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市大安區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '藝術創作與造形設計分組，結合當代藝術與國小視覺藝術師培', career: '藝術創作、產品與工藝設計、兒童美術教育與策展', note: '分設藝術組與設計組，各有不同術科與學測採計重點', url: 'https://s12.ntue.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 15, school: '臺北市立大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '北部', city: '臺北市中正區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '個人創作、社會實踐、公共藝術與視覺藝術師資培育', career: '藝術教育、插畫與繪畫創作、藝術行政與療癒相關', note: '位處博愛特區，緊鄰北市重要藝文場館', url: 'https://art.utaipei.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 16, school: '國立清華大學', dept: '藝術與設計學系（創作組／設計組）', system: '一般大學', pub: '國立', region: '北部', city: '新竹市東區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '結合清大科技藝術資源，培育當代創作、立體工藝與跨科技設計人才', career: '當代藝術家、工藝與產品設計、科技藝術策展', note: '分為創作組與設計組，並可跨修清大科技藝術與資訊學程', url: 'https://artdesign.nthu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 17, school: '國立臺北商業大學', dept: '商業設計管理系', system: '科技大學', pub: '國立', region: '北部', city: '桃園市平鎮區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '商業設計結合品牌行銷、企劃管理與商品包裝應用', career: '品牌視覺企劃、商業設計師、整合行銷與電商視覺', note: '設計與商業管理雙核心，位於桃園平鎮校區', url: 'https://cdm.ntub.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 18, school: '國立臺北商業大學', dept: '數位多媒體設計系', system: '科技大學', pub: '國立', region: '北部', city: '桃園市平鎮區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '遊戲美術、數位動畫、影音剪輯與 AI 多媒體互動應用', career: '遊戲美術設計、多媒體設計師、動態影音製作', note: '位於桃園校區，收錄高職設計群與高中四技申請名額', url: 'https://dmd.ntub.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 19, school: '實踐大學', dept: '媒體傳達設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '創意媒體與數位 3D 動畫組並行，強調實驗影像、概念發想與美學張力', career: '創意總監、實驗動畫師、互動媒體與遊戲美術設計', note: '分創意媒體設計組與數位3D動畫設計組；同時招收高中申請與統測管道', url: 'https://sccd.usc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 20, school: '實踐大學', dept: '工業產品設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '以生活美學與國際工作坊著稱，強化產品設計與實體打樣能力', career: '工業設計師、生活風格產品設計、設計策略顧問', note: '臺北校區大直設計學院核心系所之一', url: 'https://scid.usc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 21, school: '實踐大學', dept: '服裝設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '空間時尚', feature: '國際知名服裝教育重鎮，涵蓋服裝設計、織品構成與時尚展演', career: '服裝設計師、造型師、時尚品牌經營與織品開發', note: '重視服裝創作作品集與展演實務', url: 'https://scfd.usc.edu.tw/zh', urlLabel: '系所官網 ↗' },
+      { id: 22, school: '輔仁大學', dept: '應用美術學系', system: '一般大學', pub: '私立', region: '北部', city: '新北市新莊區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '涵蓋視覺傳達、電腦動畫、室內設計與金工產品四大領域課程', career: '平面品牌設計、插畫與動畫設計、金工飾品與空間設計', note: '大一二打底後可深入多元應用設計模組', url: 'https://www.aart.fju.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 23, school: '大同大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市中山區', track: '學測／術科', trackGroup: 'hs', domain: '互動新媒', feature: '聚焦數位遊戲設計、互動媒體、3D 動畫與生成式 AI 數位內容創作', career: '遊戲美術與企劃、互動設計師、UI/UX 與數位媒體製作', note: '已由原媒體設計學系更名為數位媒體設計學系，位處北市中心', url: 'https://md.ttu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 24, school: '世新大學', dept: '數位多媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '學測／術科', trackGroup: 'hs', domain: '動畫數媒', feature: '分設動畫設計組與遊戲設計組，整合傳播敘事與即時運算影視', career: '2D/3D 動畫師、遊戲美術與關卡設計、虛擬棚製作', note: '依托世新傳播與智能攝製基地資源', url: 'https://dma.wp.shu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 25, school: '世新大學', dept: '圖文傳播學系', system: '一般大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '以商業攝影、平面視覺設計與跨媒材影像製作為核心', career: '商業攝影師、視覺設計師、雜誌編輯與數位社群視覺', note: '結合攝影棚實拍與 3D／生成式視覺後製', url: 'https://gc.shu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 26, school: '中原大學', dept: '商業設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市中壢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '設有商業設計組與產品設計組，強調跨界合作、品牌實戰與人文美學', career: '品牌設計師、包裝設計、廣告創意與產品企劃', note: '兼招高中學測與高職設計群管道學生', url: 'https://cycd.cycu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 27, school: '元智大學', dept: '藝術與設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市中壢區', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '結合當代藝術創作、空間裝置、數位製造與 AI 跨域創作', career: '策展企劃、裝置與跨媒體創作、空間及品牌美學設計', note: '不侷限傳統畫種，重視實驗性思考與多媒材整合', url: 'https://www.ad.yzu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 28, school: '銘傳大學', dept: '商業設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市龜山區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '廣告視覺、品牌包裝、插畫繪本與文化商品創意設計', career: '廣告設計、品牌識別、插畫師與包裝設計師', note: '高職設計群四技甄選與高中申請入學熱門私立校系', url: 'https://mcucd.mcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 29, school: '銘傳大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '北部', city: '桃園市龜山區（桃園校區）', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '遊戲互動、動畫文創、影視特效與 AI 生成式美術應用', career: '遊戲美術設計、影視特效師、動畫與互動設計師', note: '雙軌招生，重視數位作品與分鏡敘事能力', url: 'https://dmd.mcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 30, school: '明志科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '新北市泰山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '資訊視覺化、包裝識別、品牌企劃搭配全校必修一年期校外實習', career: '企業識別設計、品牌設計師、包裝設計與商業平面', note: '特色為大三起完整業界實習機制，就業銜接度高', url: 'https://vcd.mcut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 31, school: '中國科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、包裝、編輯、影像與國際競賽實戰指導', career: '平面視覺設計、包裝設計、數位行銷與廣告製作', note: '位於臺北文山校區，競賽指導與產學實作豐富', url: 'https://www.cute.edu.tw/dvcd/master.html', urlLabel: '系所頁面 ↗' },
+      { id: 32, school: '中國科技大學', dept: '數位多媒體設計系', system: '科技大學', pub: '私立', region: '北部', city: '臺北市文山區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '3D 動畫、動作捕捉技術、遊戲美術與 VR 虛擬實境敘事', career: '3D 動畫師、動作捕捉技術人員、遊戲美術設計', note: '具備動作捕捉與 XR 專業實驗室設備', url: 'https://dmd.cute.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 33, school: '景文科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '北部', city: '新北市新店區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計立體化、環境視覺設計、3D 列印實驗與品牌實務', career: '商業視覺設計、海報與印刷設計、空間視覺指標設計', note: '已查證系所現況，招生組別以官方簡章為準', url: 'https://vcd.just.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 中部 (16)
+      { id: 34, school: '國立雲林科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '品牌視覺、設計研究、數位影音整合與國際設計競賽實力強', career: '品牌設計總監、包裝與資訊設計、商業攝影與動態視覺', note: '中部頂尖國立科大設計重鎮，統測與高中四技申請皆具代表性', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-61', urlLabel: '系所專區 ↗' },
+      { id: 35, school: '國立雲林科技大學', dept: '數位媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '2D/3D 動畫、遊戲開發、互動媒體與多媒體專案製作', career: '動畫師、遊戲開發美術、互動新媒體工程與設計', note: '在放視大賞與國際競賽表現活躍', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-62', urlLabel: '系所專區 ↗' },
+      { id: 36, school: '國立雲林科技大學', dept: '創意生活設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣斗六市', track: '統測／學測雙軌', trackGroup: 'both', domain: '文創跨域', feature: '文化生活設計、在地創生、服務體驗與品牌策展規劃', career: '文創品牌企劃、展覽與空間體驗設計、服務設計師', note: '結合生活美學、文化研究與商業設計企劃', url: 'https://www.yuntech.edu.tw/index.php/2019-04-10-08-06-20/2019-04-10-08-06-21/2019-04-10-08-06-56/2019-04-10-08-06-63', urlLabel: '系所專區 ↗' },
+      { id: 37, school: '國立臺中科技大學', dept: '商業設計系', system: '科技大學', pub: '國立', region: '中部', city: '臺中市北區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '廣告與包裝設計為核心，結合插畫繪本、品牌傳播與創業孵化基地', career: '廣告設計、品牌包裝設計師、插畫與自媒體創業', note: '位於臺中市區，產學實習與設計創業風氣興盛', url: 'https://cd.nutc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 38, school: '國立臺中科技大學', dept: '多媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '臺中市北區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '多媒體系統、影音動畫、數位繪圖與前端互動設計應用', career: '多媒體設計師、動態影音製作、網頁與遊戲美術', note: '兼顧視覺美感與多媒體互動系統實作', url: 'https://md.nutc.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 39, school: '國立臺中教育大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '中部', city: '臺中市西區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '繪畫、版畫、膠彩、書畫與視覺藝術師資培育、插畫繪本選修', career: '美術教師、藝術創作者、插畫繪本與平面設計', note: '師資培育與創作應用兼備，位於臺中草悟道生活圈', url: 'https://finearts.ntcu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 40, school: '國立彰化師範大學', dept: '美術學系', system: '一般大學', pub: '國立', region: '中部', city: '彰化縣彰化市', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '西畫、水墨、立體雕塑、藝術教育與當代藝術策展', career: '國高中美術教師、當代藝術家、藝術行政與文創設計', note: '中部重要美術師資培育基地', url: 'https://artwww.ncue.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 41, school: '國立虎尾科技大學', dept: '多媒體設計系', system: '科技大學', pub: '國立', region: '中部', city: '雲林縣虎尾鎮', track: '統測為主', trackGroup: 'tvet', domain: '動畫數媒', feature: '數位影音、動畫製作、多媒體互動科技與遊戲美術實務', career: '影視後製剪輯、2D/3D 動畫與遊戲美術、互動媒體設計', note: '國立技職數媒代表科系之一，重實作與校外實習', url: 'https://mmd.nfu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 42, school: '東海大學', dept: '美術學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市西屯區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '古典西畫、膠彩、水墨雕塑與當代複合媒材、藝術行政實習並行', career: '藝術創作、畫廊與藝術行政、數位影像與插畫工作', note: '兼具深厚創作工作室訓練與當代藝術視野', url: 'https://fineart.thu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 43, school: '東海大學', dept: '工業設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市西屯區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '產品創新、人因互動、永續設計與生成式 AI 設計整合', career: '工業產品設計師、設計研究員、使用者體驗設計', note: '歷史悠久的設計名校，創藝學院資源完整', url: 'https://id.thu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 44, school: '朝陽科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '包裝、品牌識別、數位繪畫、動態圖像與實戰競賽訓練', career: '品牌平面設計、包裝與商業視覺、中等設計群教師', note: '設計競賽獲獎率高，亦有多位校友任教於高職廣設科', url: 'https://visual.cyut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 45, school: '嶺東科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市南屯區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '企業識別、包裝實務、書籍裝幀與品牌策略設計', career: '平面品牌設計、包裝結構設計、藝術指導', note: '與校內設計學院及藝術中心展演資源連結緊密', url: 'https://www.techadmi.edu.tw/schools_detail.php?psrid=218', urlLabel: '招策會校系資訊 ↗' },
+      { id: 46, school: '嶺東科技大學', dept: '數位媒體設計系', system: '科技大學', pub: '私立', region: '中部', city: '臺中市南屯區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '角色設計、2D/3D 動畫、遊戲美術與數位影像後製', career: '角色美術師、遊戲與動畫製作、動態影像設計', note: '同時招收設計群、商管群與藝術群影視類，以當年簡章為準', url: 'https://techadmi.edu.tw/schools_detail_search.php?psrid=218&seq=5816', urlLabel: '招策會校系資訊 ↗' },
+      { id: 47, school: '亞洲大學', dept: '數位媒體設計學系（視覺傳達組）', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '整併視覺傳達與數位媒體資源，強化品牌、海報與互動視覺設計', career: '視覺傳達設計、品牌識別、資訊與介面設計', note: '最新整併分組名稱為數位媒體設計學系（視覺傳達組）', url: 'https://vcd.asia.edu.tw/', urlLabel: '系組官網 ↗' },
+      { id: 48, school: '亞洲大學', dept: '數位媒體設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '2D/3D 動畫、遊戲設計結合 AI 生成與國際競賽培育', career: '動畫設計、遊戲開發美術、數位內容創意總監', note: '校內安藤忠雄現代美術館提供豐富藝文展演環境', url: 'https://dmd.asia.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 49, school: '亞洲大學', dept: '創意商品設計學系', system: '一般大學', pub: '私立', region: '中部', city: '臺中市霧峰區', track: '統測／學測雙軌', trackGroup: 'both', domain: '工業工藝', feature: '生活用品、文化創意商品開發、3D 打樣與國際設計工作營', career: '文創商品設計、產品設計師、品牌商品企劃', note: '注重國際設計比賽與跨領域商品實作', url: 'https://cpd.asia.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 南部 (18)
+      { id: 50, school: '國立成功大學', dept: '工業設計學系', system: '一般大學', pub: '國立', region: '南部', city: '臺南市東區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '頂尖綜合大學設計系，結合人因工程、產品創新與系統設計思考', career: '產品設計師、UI/UX 研究與設計、科技業硬體設計策略', note: '適合數理與設計邏輯兼備、重視產學研發之高中生', url: 'https://ide.ncku.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 51, school: '國立臺南藝術大學', dept: '材質創作與設計系', system: '藝術大學', pub: '國立', region: '南部', city: '臺南市官田區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '採木質、金工、陶瓷、纖維與玻璃工作室制，融合藝術工藝與產品設計', career: '工藝藝術家、家具與生活設計、首飾金工與品牌創業', note: '強調親手掌握材質語言與駐村級創作環境', url: 'https://materialarts.tnnua.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 52, school: '國立臺南大學', dept: '視覺藝術與設計學系', system: '一般大學', pub: '國立', region: '南部', city: '臺南市中西區', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '五大體系並行：中西繪畫、版畫雕塑、設計應用、藝術史論與師培', career: '美術教師、藝術創作者、視覺設計與文化行政', note: '融合傳統美術根基與視覺設計實務', url: 'https://fineart.nutn.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 53, school: '國立嘉義大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '南部', city: '嘉義縣民雄鄉', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '涵蓋中西繪畫、應用工藝媒材（陶藝／版畫）與電腦藝術設計學程', career: '藝術創作者、美術教師、繪本與數位媒體設計', note: '設有新藝樓與藝術館專業創作與展演空間', url: 'https://www.ncyu.edu.tw/art/', urlLabel: '系所官網 ↗' },
+      { id: 54, school: '國立高雄師範大學', dept: '視覺設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '學測／術科', trackGroup: 'hs', domain: '視覺商業', feature: '重視文化內涵、商業設計、視覺文創與產學實務交流', career: '視覺設計師、品牌企劃、藝術與設計教育', note: '位處高師大燕巢校區藝術學院', url: 'https://vd.nknu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 55, school: '國立高雄師範大學', dept: '工業設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '產品開發、創意設計與製造應用並重，連結高雄製造與設計產業', career: '工業設計師、產品機構規劃、設計專案管理', note: '南部國立大學重要工業設計系所', url: 'https://id.nknu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 56, school: '國立高雄大學', dept: '工藝與創意設計學系', system: '一般大學', pub: '國立', region: '南部', city: '高雄市楠梓區', track: '學測／術科', trackGroup: 'hs', domain: '工業工藝', feature: '結合傳統工藝技法（金工／木竹／陶瓷）與當代數位創意設計', career: '生活工藝設計、文創商品開發、品牌設計師', note: '著重手造溫度與商業商品化轉譯', url: 'https://ccd.nuk.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 57, school: '國立高雄科技大學', dept: '文化創意產業系', system: '科技大學', pub: '國立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '文創跨域', feature: '跨文學、設計與行銷傳播整合，培育文創品牌與展演企劃人才', career: '文創專案企劃、品牌策展、地方創生與整合行銷', note: '部分課程於燕巢／建工校區授課，報考前可確認校區', url: 'https://cci.nkust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 58, school: '國立屏東大學', dept: '視覺藝術學系', system: '一般大學', pub: '國立', region: '南部', city: '屏東縣屏東市', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '西畫、水墨、立體造形、數位創作與兒童藝術教育均衡發展', career: '視覺藝術創作、國小藝術教師、文化展演與策展', note: '融合多元媒材創作與在地文化觀察', url: 'https://vart.nptu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 59, school: '國立屏東科技大學', dept: '木材科學與設計系', system: '科技大學', pub: '國立', region: '南部', city: '屏東縣內埔鄉', track: '統測為主', trackGroup: 'tvet', domain: '工業工藝', feature: '從木材材料科學延伸至木作家具、室內木構與工藝產品設計', career: '木藝家具設計師、實木空間與文創產品開發', note: '具創新研發大樓與大型木工設計實作工坊', url: 'https://wsd.npust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 60, school: '台南應用科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、品牌包裝、繪本插畫與國際設計獎實戰經驗豐富', career: '平面與包裝設計師、品牌規劃、插畫創作者', note: '南台灣設計群指標校系之一，校友網與競賽表現突出', url: 'https://vcd.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 61, school: '台南應用科技大學', dept: '多媒體動畫系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '手繪動畫、2D/3D 電腦動畫、停格動畫、動態圖像與角色造型', career: '動畫師、動態設計師、影視製作與展示科技應用', note: '從基礎逐格到 3D 動畫製作體系完整', url: 'https://dma.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 62, school: '台南應用科技大學', dept: '漫畫系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '全台少見以漫畫、條漫、角色插畫與原創 IP 敘事為專業之獨立學系', career: '漫畫家、條漫與分鏡助手、角色插畫師、IP 授權設計', note: '極適合熱愛原創角色、漫畫分鏡與日韓條漫創作的高中職生', url: 'https://comic.tut.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 63, school: '南臺科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '品牌企劃、視覺創意與商業數位應用整合', career: '視覺設計師、品牌整合行銷、多媒體視覺製作', note: '數位設計學院資源完整，注重產學專題', url: 'https://vc.stust.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 64, school: '崑山科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '平面設計、版面編輯、3D 繪圖與動態媒體設計並行', career: '廣告設計、平面品牌、包裝與動畫視覺', note: '創意媒體學院歷史悠久，專題創作風氣佳', url: 'https://www.vcd.ksu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 65, school: '崑山科技大學', dept: '視訊傳播設計系', system: '科技大學', pub: '私立', region: '南部', city: '臺南市永康區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '影視攝製、導演編劇、攝影燈光與影視美術後製', career: '影視美術、攝影燈光師、剪輯與影音導演', note: '南台灣影視與影像敘事技職教育重鎮', url: 'https://mpv.ksu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 66, school: '樹德科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '插畫表現、品牌包裝、視覺創意並在青春設計節表現優異', career: '插畫設計、品牌平面設計、商業廣告設計', note: '重視學生專題策展與商業創意競賽', url: 'https://www.vcd.stu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 67, school: '樹德科技大學', dept: '動畫與遊戲設計系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市燕巢區', track: '統測／學測雙軌', trackGroup: 'both', domain: '動畫數媒', feature: '全台首創遊戲設計系之一，聚焦動畫、遊戲美術與互動媒體實戰', career: '遊戲美術師、3D 動畫師、互動媒體開發與特效', note: '具備海外實習合作與遊戲專案開發訓練', url: 'https://www.dgd.stu.edu.tw/', urlLabel: '系所官網 ↗' },
+
+      // 東部 (3)
+      { id: 68, school: '國立東華大學', dept: '藝術與設計學系', system: '一般大學', pub: '國立', region: '東部', city: '花蓮縣壽豐鄉', track: '學測／術科', trackGroup: 'hs', domain: '美術創作', feature: '融合當代平面與立體造型藝術創作、視覺傳達設計與數位科技藝術', career: '藝術創作者、視覺設計、文化藝術策展與教育', note: '環境開闊，兼修純藝創作與應用設計', url: 'https://artech.ndhu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 69, school: '國立東華大學', dept: '藝術創意產業學系', system: '一般大學', pub: '國立', region: '東部', city: '花蓮縣壽豐鄉', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '結合原民／地方文化、工藝文創設計、數位行銷與藝術管理', career: '文創產業企劃、藝術行政與策展、文化商品開發', note: '適合對文化故事、工藝應用與文創經營有興趣者', url: 'https://artci.ndhu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 70, school: '國立臺東大學', dept: '美術產業學系', system: '一般大學', pub: '國立', region: '東部', city: '臺東縣臺東市', track: '學測／術科', trackGroup: 'hs', domain: '文創跨域', feature: '分藝術創作與產業設計雙向課程，結合在地工藝、公共藝術與文創應用', career: '藝術創作、文創商品與視覺設計、文化場館企劃', note: '兼顧繪畫創作根基與文化產業實作應用', url: 'https://art.nttu.edu.tw/', urlLabel: '系所官網 ↗' }
+    ];
+
+    const STORAGE_KEY = 'yitu_admin_draft_v1';
+    const TOKEN_SESSION_KEY = 'yitu_admin_gh_pat_v1';
+    const DOMAINS = ['美術創作', '視覺商業', '動畫數媒', '互動新媒', '工業工藝', '空間時尚', '文創跨域'];
+    const REGIONS = ['北部', '中部', '南部', '東部'];
+
+    function cloneList(arr) {
+      return arr.map(x => ({ ...x }));
+    }
+
+    function loadDraftSchools() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return cloneList(DEFAULT_SCHOOLS);
+    }
+
+    let adminState = {
+      view: 'editor',
+      editingId: null,
+      schools: loadDraftSchools(),
+      confirmCb: null
+    };
+
+    function persistDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(adminState.schools));
+      } catch (e) {}
+      refreshAllBadgesAndViews();
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Confirm Modal
+    const confirmBackdrop = document.getElementById('confirmBackdrop');
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      adminState.confirmCb = onOk;
+      confirmBackdrop.classList.add('open');
+      confirmBackdrop.setAttribute('aria-hidden', 'false');
+    }
+    function closeConfirm() {
+      adminState.confirmCb = null;
+      confirmBackdrop.classList.remove('open');
+      confirmBackdrop.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      const fn = adminState.confirmCb;
+      closeConfirm();
+      if (fn) fn();
+    });
+    confirmBackdrop.addEventListener('click', (e) => {
+      if (e.target === confirmBackdrop) closeConfirm();
+    });
+
+    // View Navigation
+    function switchView(viewId) {
+      adminState.view = viewId;
+      document.querySelectorAll('.rail-item[data-view], .mb-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      document.querySelectorAll('section.panel').forEach(p => {
+        p.classList.toggle('active', p.id === `view-${viewId}`);
+      });
+      if (viewId === 'catalog') renderCatalog();
+      if (viewId === 'health') renderHealth();
+      if (viewId === 'publish') renderPublishView();
+      if (viewId === 'security') renderSecurityView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // Diff Computation vs DEFAULT_SCHOOLS
+    function computeDiff() {
+      const defaultMap = new Map(DEFAULT_SCHOOLS.map(s => [s.id, s]));
+      const currentMap = new Map(adminState.schools.map(s => [s.id, s]));
+      const added = [];
+      const modified = [];
+      const deleted = [];
+      const keys = ['school', 'dept', 'system', 'pub', 'region', 'city', 'track', 'trackGroup', 'domain', 'feature', 'career', 'note', 'url', 'urlLabel'];
+
+      adminState.schools.forEach(s => {
+        const orig = defaultMap.get(s.id);
+        if (!orig) {
+          added.push(s);
+        } else if (keys.some(k => String(s[k] || '') !== String(orig[k] || ''))) {
+          modified.push(s);
+        }
+      });
+      DEFAULT_SCHOOLS.forEach(orig => {
+        if (!currentMap.has(orig.id)) deleted.push(orig);
+      });
+
+      return { added, modified, deleted, totalDiff: added.length + modified.length + deleted.length };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getTrackTag(s) {
+      if (s.trackGroup === 'hs') return `<span class="tag tag-hs">${escapeHtml(s.track || '高中')}</span>`;
+      if (s.trackGroup === 'tvet') return `<span class="tag tag-tvet">${escapeHtml(s.track || '高職')}</span>`;
+      return `<span class="tag tag-both">${escapeHtml(s.track || '雙軌')}</span>`;
+    }
+
+    // Form Helpers & Region Auto-Detection
+    const fIds = {
+      school: document.getElementById('inSchool'),
+      dept: document.getElementById('inDept'),
+      system: document.getElementById('inSystem'),
+      pub: document.getElementById('inPub'),
+      city: document.getElementById('inCity'),
+      region: document.getElementById('inRegion'),
+      trackGroup: document.getElementById('inTrackGroup'),
+      domain: document.getElementById('inDomain'),
+      track: document.getElementById('inTrack'),
+      feature: document.getElementById('inFeature'),
+      career: document.getElementById('inCareer'),
+      note: document.getElementById('inNote'),
+      url: document.getElementById('inUrl'),
+      urlLabel: document.getElementById('inUrlLabel')
+    };
+
+    function detectRegionFromCity(cityStr) {
+      const c = String(cityStr || '').trim();
+      if (/^(臺北|台北|新北|基隆|桃園|新竹)/.test(c)) return '北部';
+      if (/^(臺中|台中|苗栗|彰化|南投|雲林)/.test(c)) return '中部';
+      if (/^(嘉義|臺南|台南|高雄|屏東)/.test(c)) return '南部';
+      if (/^(宜蘭|花蓮|臺東|台東)/.test(c)) return '東部';
+      return null;
+    }
+
+    fIds.city.addEventListener('input', () => {
+      const detected = detectRegionFromCity(fIds.city.value);
+      if (detected) {
+        fIds.region.value = detected;
+      }
+      renderLivePreview();
+    });
+
+    document.querySelectorAll('#trackPresets .preset-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fIds.track.value = btn.dataset.track;
+        fIds.trackGroup.value = btn.dataset.group;
+        syncPresetHighlight();
+        renderLivePreview();
+      });
+    });
+
+    function syncPresetHighlight() {
+      const cur = fIds.track.value.trim();
+      document.querySelectorAll('#trackPresets .preset-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.track === cur);
+      });
+    }
+
+    function readFormValues() {
+      const nextId = adminState.editingId !== null
+        ? adminState.editingId
+        : (adminState.schools.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1);
+      return {
+        id: nextId,
+        school: fIds.school.value.trim(),
+        dept: fIds.dept.value.trim(),
+        system: fIds.system.value,
+        pub: fIds.pub.value,
+        region: fIds.region.value,
+        city: fIds.city.value.trim(),
+        track: fIds.track.value.trim(),
+        trackGroup: fIds.trackGroup.value,
+        domain: fIds.domain.value,
+        feature: fIds.feature.value.trim(),
+        career: fIds.career.value.trim(),
+        note: fIds.note.value.trim(),
+        url: fIds.url.value.trim(),
+        urlLabel: fIds.urlLabel.value.trim() || '系所官網 ↗'
+      };
+    }
+
+    function validateEntry(item) {
+      const requiredMissing = [];
+      if (!item.school) requiredMissing.push('學校名稱');
+      if (!item.dept) requiredMissing.push('科系名稱');
+      if (!item.city) requiredMissing.push('縣市與校區');
+      if (!item.track) requiredMissing.push('路徑顯示標籤');
+      if (!item.feature) requiredMissing.push('科系核心特色');
+      if (!item.career) requiredMissing.push('畢業常見發展方向');
+      if (!item.url) requiredMissing.push('官方網站網址');
+
+      const validUrl = /^https:\/\/[^\s]+$/i.test(item.url);
+      const httpUrl = /^http:\/\/[^\s]+$/i.test(item.url);
+      const dup = adminState.schools.find(s =>
+        s.id !== adminState.editingId &&
+        s.school.trim() === item.school &&
+        s.dept.trim() === item.dept
+      );
+
+      return {
+        requiredMissing,
+        validUrl,
+        httpUrl,
+        anyUrl: validUrl || httpUrl,
+        duplicate: Boolean(item.school && item.dept && dup),
+        isValid: requiredMissing.length === 0 && (validUrl || httpUrl)
+      };
+    }
+
+    function renderLivePreview() {
+      syncPresetHighlight();
+      const s = readFormValues();
+      const preview = {
+        ...s,
+        school: s.school || '範例科技大學（請輸入學校名稱）',
+        dept: s.dept || '美術設計相關學系',
+        city: s.city || '臺北市大安區',
+        feature: s.feature || '輸入科系核心特色後，這裡將即時呈現與正式前台完全一致的說明文字。',
+        track: s.track || '統測／學測雙軌',
+        urlLabel: s.urlLabel || '系所官網 ↗'
+      };
+
+      const urlLink = document.getElementById('testUrlLink');
+      if (/^https?:\/\/[^\s]+$/i.test(s.url)) {
+        urlLink.href = s.url;
+        urlLink.style.opacity = '1';
+      } else {
+        urlLink.href = '#';
+        urlLink.style.opacity = '0.55';
+      }
+
+      document.getElementById('livePreviewSlot').innerHTML = `
+        <article class="school-card">
+          <div class="school-top">
+            <span class="tag tag-neutral">${escapeHtml(preview.region)} · ${escapeHtml(preview.pub)} · ${escapeHtml(preview.system)}</span>
+            ${getTrackTag(preview)}
+          </div>
+          <div>
+            <h3 class="school-name">${escapeHtml(preview.school)}</h3>
+            <div class="school-dept">${escapeHtml(preview.dept)}</div>
+          </div>
+          <div class="school-loc">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(preview.city)}</span>
+            <span>·</span>
+            <span>${escapeHtml(preview.domain)}</span>
+          </div>
+          <p class="school-feature">${escapeHtml(preview.feature)}</p>
+          ${preview.note ? `<div class="school-note">💡 ${escapeHtml(preview.note)}</div>` : ''}
+          <div class="school-actions">
+            <span class="btn sm">＋ 加入志願</span>
+            <span class="btn sm">＋ 比較</span>
+            <span class="btn sm">詳細資訊</span>
+            <span class="btn sm subtle">${escapeHtml(preview.urlLabel)}</span>
+          </div>
+        </article>
+      `;
+
+      const v = validateEntry(s);
+      const valList = document.getElementById('liveValidationList');
+      valList.innerHTML = `
+        <li class="val-item ${v.requiredMissing.length === 0 ? 'ok' : 'warn'}">
+          <span>${v.requiredMissing.length === 0 ? '✓' : '!'}</span>
+          <span>${v.requiredMissing.length === 0 ? '所有必填欄位已完成' : '尚缺必填：' + v.requiredMissing.join('、')}</span>
+        </li>
+        <li class="val-item ${v.validUrl ? 'ok' : 'warn'}">
+          <span>${v.validUrl ? '✓' : '!'}</span>
+          <span>${v.validUrl ? '官網連結為有效 HTTPS 安全網址' : (v.httpUrl ? '建議改用 HTTPS 加密網址（目前為 HTTP）' : '請填入以 https:// 開頭的完整官網網址')}</span>
+        </li>
+        <li class="val-item ${!v.duplicate ? 'ok' : 'warn'}">
+          <span>${!v.duplicate ? '✓' : '!'}</span>
+          <span>${!v.duplicate ? '無同校同科系重複紀錄' : '注意：資料庫中已存在相同「學校＋科系」，請確認是否為不同組別'}</span>
+        </li>
+      `;
+    }
+
+    Object.values(fIds).forEach(el => {
+      if (el) {
+        el.addEventListener('input', renderLivePreview);
+        el.addEventListener('change', renderLivePreview);
+      }
+    });
+
+    function resetFormFields(keepSchoolContext = false) {
+      if (!keepSchoolContext) {
+        fIds.school.value = '';
+        fIds.system.value = '一般大學';
+        fIds.pub.value = '國立';
+        fIds.city.value = '';
+        fIds.region.value = '北部';
+      }
+      fIds.dept.value = '';
+      fIds.trackGroup.value = 'both';
+      fIds.track.value = '統測／學測雙軌';
+      fIds.domain.value = '視覺商業';
+      fIds.feature.value = '';
+      fIds.career.value = '';
+      fIds.note.value = '';
+      fIds.url.value = '';
+      fIds.urlLabel.value = '系所官網 ↗';
+      renderLivePreview();
+    }
+
+    function updateEditorModeUI() {
+      const nextId = adminState.schools.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
+      const banner = document.getElementById('editorModeBanner');
+      const modeText = document.getElementById('editorModeText');
+      const cancelBtn = document.getElementById('cancelEditBtn');
+      const submitBtn = document.getElementById('submitSchoolBtn');
+      const contBtn = document.getElementById('saveAndContinueBtn');
+
+      if (adminState.editingId !== null) {
+        const s = adminState.schools.find(x => x.id === adminState.editingId);
+        banner.className = 'mode-banner is-edit';
+        modeText.textContent = `✎ 編輯模式（ID #${adminState.editingId}：${s ? s.school + ' ' + s.dept : ''}）`;
+        cancelBtn.style.display = 'inline-flex';
+        submitBtn.textContent = '儲存修改';
+        contBtn.style.display = 'none';
+      } else {
+        banner.className = 'mode-banner is-create';
+        modeText.textContent = `＋ 新增校系模式（將自動配發新編號 #${nextId}）`;
+        cancelBtn.style.display = 'none';
+        submitBtn.textContent = '儲存並新增校系';
+        contBtn.style.display = 'inline-flex';
+      }
+      renderLivePreview();
+    }
+
+    function startCreateMode(keepContext = false) {
+      adminState.editingId = null;
+      resetFormFields(keepContext);
+      updateEditorModeUI();
+      switchView('editor');
+      fIds.school.focus();
+    }
+
+    function startEditMode(id) {
+      const s = adminState.schools.find(x => x.id === id);
+      if (!s) return;
+      adminState.editingId = id;
+      fIds.school.value = s.school || '';
+      fIds.dept.value = s.dept || '';
+      fIds.system.value = s.system || '一般大學';
+      fIds.pub.value = s.pub || '國立';
+      fIds.region.value = s.region || '北部';
+      fIds.city.value = s.city || '';
+      fIds.trackGroup.value = s.trackGroup || 'both';
+      fIds.track.value = s.track || '';
+      fIds.domain.value = s.domain || '視覺商業';
+      fIds.feature.value = s.feature || '';
+      fIds.career.value = s.career || '';
+      fIds.note.value = s.note || '';
+      fIds.url.value = s.url || '';
+      fIds.urlLabel.value = s.urlLabel || '系所官網 ↗';
+      updateEditorModeUI();
+      switchView('editor');
+    }
+
+    function duplicateAsNew(id) {
+      const s = adminState.schools.find(x => x.id === id);
+      if (!s) return;
+      adminState.editingId = null;
+      fIds.school.value = s.school || '';
+      fIds.dept.value = '';
+      fIds.system.value = s.system || '一般大學';
+      fIds.pub.value = s.pub || '國立';
+      fIds.region.value = s.region || '北部';
+      fIds.city.value = s.city || '';
+      fIds.trackGroup.value = s.trackGroup || 'both';
+      fIds.track.value = s.track || '統測／學測雙軌';
+      fIds.domain.value = s.domain || '視覺商業';
+      fIds.feature.value = '';
+      fIds.career.value = '';
+      fIds.note.value = '';
+      fIds.url.value = '';
+      fIds.urlLabel.value = '系所官網 ↗';
+      updateEditorModeUI();
+      switchView('editor');
+      fIds.dept.focus();
+      showToast(`已帶入「${s.school}」基本資料，請輸入新科系`);
+    }
+
+    function saveCurrentEntry(continueNext = false) {
+      const item = readFormValues();
+      const v = validateEntry(item);
+      if (!v.isValid) {
+        const msg = v.requiredMissing.length
+          ? `請先填寫必填欄位：${v.requiredMissing.join('、')}`
+          : '請填入有效官網網址（需以 https:// 或 http:// 開頭）';
+        showToast(msg);
+        return false;
+      }
+
+      if (adminState.editingId !== null) {
+        const idx = adminState.schools.findIndex(s => s.id === adminState.editingId);
+        if (idx !== -1) {
+          adminState.schools[idx] = item;
+          showToast(`已更新「${item.school} ${item.dept}」`);
+        }
+        adminState.editingId = null;
+        resetFormFields(false);
+      } else {
+        adminState.schools.push(item);
+        showToast(`已新增「${item.school} ${item.dept}」（ID #${item.id}）`);
+        resetFormFields(continueNext);
+        if (continueNext) fIds.dept.focus();
+      }
+
+      persistDraft();
+      updateEditorModeUI();
+      return true;
+    }
+
+    document.getElementById('schoolForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveCurrentEntry(false);
+    });
+    document.getElementById('saveAndContinueBtn').addEventListener('click', () => {
+      saveCurrentEntry(true);
+    });
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      resetFormFields(false);
+      showToast('已清空表單');
+    });
+    document.getElementById('cancelEditBtn').addEventListener('click', () => startCreateMode(false));
+    document.getElementById('topNewBtn').addEventListener('click', () => startCreateMode(false));
+
+    // Top Quick Search
+    const topQuickSearch = document.getElementById('topQuickSearch');
+    const catSearch = document.getElementById('catSearch');
+    topQuickSearch.addEventListener('input', () => {
+      catSearch.value = topQuickSearch.value;
+      if (topQuickSearch.value.trim().length > 0 && adminState.view !== 'catalog') {
+        switchView('catalog');
+      } else {
+        renderCatalog();
+      }
+    });
+    catSearch.addEventListener('input', () => {
+      topQuickSearch.value = catSearch.value;
+      renderCatalog();
+    });
+
+    // Catalog Management
+    function renderCatalog() {
+      const q = catSearch.value.trim().toLowerCase();
+      const region = document.getElementById('catRegion').value;
+      const pub = document.getElementById('catPub').value;
+      const system = document.getElementById('catSystem').value;
+      const track = document.getElementById('catTrack').value;
+      const domain = document.getElementById('catDomain').value;
+      const onlyDiff = document.getElementById('catOnlyDiff').checked;
+
+      const diff = computeDiff();
+      const addedSet = new Set(diff.added.map(s => s.id));
+      const modSet = new Set(diff.modified.map(s => s.id));
+
+      const filtered = adminState.schools.filter(s => {
+        if (q) {
+          const hay = [s.id, s.school, s.dept, s.city, s.feature, s.career, s.domain, s.system, s.note].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (region !== 'all' && s.region !== region) return false;
+        if (pub !== 'all' && s.pub !== pub) return false;
+        if (system !== 'all' && s.system !== system) return false;
+        if (track !== 'all' && s.trackGroup !== track) return false;
+        if (domain !== 'all' && s.domain !== domain) return false;
+        if (onlyDiff && !addedSet.has(s.id) && !modSet.has(s.id)) return false;
+        return true;
+      });
+
+      document.getElementById('catalogResultCount').textContent = `顯示 ${filtered.length} / ${adminState.schools.length} 筆`;
+      const tbody = document.getElementById('catalogTableBody');
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;">查無符合條件的校系，請調整篩選或新增校系。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const statusBadge = addedSet.has(s.id)
+          ? '<span class="tag tag-hs" style="margin-top:4px;">新增</span>'
+          : (modSet.has(s.id) ? '<span class="tag tag-warn" style="margin-top:4px;">已修改</span>' : '');
+        return `
+          <tr>
+            <td data-label="ID / 狀態" class="tabular" style="white-space:nowrap;">
+              <strong>#${s.id}</strong>
+              <div>${statusBadge}</div>
+            </td>
+            <td data-label="學校與科系" style="min-width:200px;">
+              <strong style="color:var(--ink);">${escapeHtml(s.school)}</strong>
+              <div style="color:var(--tvet-ink);font-weight:700;">${escapeHtml(s.dept)}</div>
+              <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">${escapeHtml(s.url)} ↗</a>
+            </td>
+            <td data-label="地區 / 校區" style="white-space:nowrap;">
+              ${escapeHtml(s.region)}
+              <div class="kpi-note">${escapeHtml(s.city)}</div>
+            </td>
+            <td data-label="屬性 / 體系" style="white-space:nowrap;">
+              ${escapeHtml(s.pub)}
+              <div class="kpi-note">${escapeHtml(s.system)}</div>
+            </td>
+            <td data-label="升學路徑">${getTrackTag(s)}</td>
+            <td data-label="領域"><span class="tag tag-neutral">${escapeHtml(s.domain)}</span></td>
+            <td data-label="管理操作" style="text-align:right;white-space:nowrap;">
+              <div style="display:inline-flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+                <button type="button" class="btn sm" onclick="startEditMode(${s.id})">編輯</button>
+                <button type="button" class="btn sm subtle" onclick="duplicateAsNew(${s.id})">複製新增</button>
+                <button type="button" class="btn sm danger" onclick="requestDeleteSchool(${s.id})">刪除</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function requestDeleteSchool(id) {
+      const target = adminState.schools.find(s => s.id === id);
+      if (!target) return;
+      openConfirm(
+        '確認刪除此校系？',
+        `即將從後台草稿移除「#${target.id} ${target.school} ${target.dept}」。若誤刪仍可按「還原為線上基準 (${DEFAULT_SCHOOLS.length} 筆)」恢復。`,
+        () => {
+          adminState.schools = adminState.schools.filter(s => s.id !== id);
+          if (adminState.editingId === id) {
+            adminState.editingId = null;
+            resetFormFields(false);
+            updateEditorModeUI();
+          }
+          persistDraft();
+          renderCatalog();
+          showToast(`已刪除「${target.school} ${target.dept}」`);
+        }
+      );
+    }
+
+    ['catRegion', 'catPub', 'catSystem', 'catTrack', 'catDomain', 'catOnlyDiff'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderCatalog);
+    });
+    document.getElementById('catResetFilters').addEventListener('click', () => {
+      catSearch.value = '';
+      topQuickSearch.value = '';
+      ['catRegion', 'catPub', 'catSystem', 'catTrack', 'catDomain'].forEach(id => {
+        document.getElementById(id).value = 'all';
+      });
+      document.getElementById('catOnlyDiff').checked = false;
+      renderCatalog();
+    });
+
+    document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+      openConfirm(
+        `還原為線上基準 (${DEFAULT_SCHOOLS.length} 筆)？`,
+        `此操作將清除目前瀏覽器內所有新增、修改與刪除的草稿變更，恢復為線上基準的 ${DEFAULT_SCHOOLS.length} 所校系。`,
+        () => {
+          adminState.schools = cloneList(DEFAULT_SCHOOLS);
+          adminState.editingId = null;
+          localStorage.removeItem(STORAGE_KEY);
+          resetFormFields(false);
+          updateEditorModeUI();
+          refreshAllBadgesAndViews();
+          renderCatalog();
+          showToast(`已還原為線上基準 ${DEFAULT_SCHOOLS.length} 筆校系資料庫`);
+        }
+      );
+    });
+
+    // Stats & Automated Health Checks
+    function computeHealthIssues() {
+      const issues = [];
+      const seen = new Map();
+      adminState.schools.forEach(s => {
+        const key = `${s.school}__${s.dept}`;
+        if (seen.has(key)) {
+          issues.push({ id: s.id, level: 'warn', msg: `與 #${seen.get(key)} 重複校名＋科系：「${s.school} ${s.dept}」` });
+        } else {
+          seen.set(key, s.id);
+        }
+        if (!/^https:\/\/[^\s]+$/i.test(s.url || '')) {
+          issues.push({ id: s.id, level: 'warn', msg: `#${s.id}「${s.school} ${s.dept}」官網網址非 HTTPS（目前：${s.url || '空白'}）` });
+        }
+        if (!s.feature || !s.career) {
+          issues.push({ id: s.id, level: 'warn', msg: `#${s.id}「${s.school} ${s.dept}」缺少核心特色或發展方向說明` });
+        }
+      });
+      return issues;
+    }
+
+    function renderBars(elId, rows, total, color = 'var(--tvet)') {
+      document.getElementById(elId).innerHTML = rows.map(([label, count]) => {
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-meta"><span>${label}</span><span class="tabular">${count} 所 (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHealth() {
+      const diff = computeDiff();
+      const issues = computeHealthIssues();
+      const total = adminState.schools.length;
+
+      document.getElementById('healthKpiGrid').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">目前收錄總數</div><div class="kpi-val tabular">${total} 所</div><p class="kpi-note">基準：${DEFAULT_SCHOOLS.length} 所</p></div>
+        <div class="kpi-card is-hs"><div class="kpi-label">本次新增筆數</div><div class="kpi-val tabular" style="color:var(--hs-ink);">+${diff.added.length}</div><p class="kpi-note">等待發布更新</p></div>
+        <div class="kpi-card is-both"><div class="kpi-label">本次修改 / 刪除</div><div class="kpi-val tabular" style="color:var(--both-ink);">${diff.modified.length} / ${diff.deleted.length}</div><p class="kpi-note">修改筆數 / 刪除筆數</p></div>
+        <div class="kpi-card"><div class="kpi-label">健檢警示項目</div><div class="kpi-val tabular">${issues.length} 項</div><p class="kpi-note">重複、網址或空值檢查</p></div>
+      `;
+
+      renderBars('statRegions', REGIONS.map(r => [r, adminState.schools.filter(s => s.region === r).length]), total, 'var(--tvet)');
+      renderBars('statSystems', [
+        ['國立（含市立）', adminState.schools.filter(s => s.pub === '國立').length],
+        ['私立', adminState.schools.filter(s => s.pub === '私立').length],
+        ['一般大學', adminState.schools.filter(s => s.system === '一般大學').length],
+        ['科技大學', adminState.schools.filter(s => s.system === '科技大學').length],
+        ['藝術大學', adminState.schools.filter(s => s.system === '藝術大學').length]
+      ], total, 'var(--both)');
+      renderBars('statDomains', DOMAINS.map(d => [d, adminState.schools.filter(s => s.domain === d).length]), total, 'var(--hs)');
+
+      const badge = document.getElementById('healthBadge');
+      const listEl = document.getElementById('healthIssuesList');
+      if (!issues.length) {
+        badge.className = 'tag tag-tvet';
+        badge.textContent = '✓ 全數通過健檢';
+        listEl.innerHTML = `<div class="status-box status-ok">✓ 所有 ${total} 所校系皆具備唯一識別、HTTPS 網址與完整特色說明。</div>`;
+      } else {
+        badge.className = 'tag tag-warn';
+        badge.textContent = `發現 ${issues.length} 項提醒`;
+        listEl.innerHTML = issues.map(i => `
+          <div class="val-item warn" style="justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span>! ${escapeHtml(i.msg)}</span>
+            <button type="button" class="btn sm" onclick="startEditMode(${i.id})">前往修正</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Export Helpers
+    function exportJsonString() {
+      return JSON.stringify(adminState.schools, null, 2) + '\n';
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllCsv() {
+      const header = ['ID', '學校', '科系', '學校體系', '公私立', '地區', '縣市校區', '升學路徑', '路徑群組', '領域', '核心特色', '畢業發展', '補充提醒', '官網網址', '按鈕文字'];
+      const rows = adminState.schools.map(s => [
+        s.id, s.school, s.dept, s.system, s.pub, s.region, s.city, s.track, s.trackGroup, s.domain, s.feature, s.career, s.note || '', s.url, s.urlLabel || ''
+      ]);
+      const csv = '\ufeff' + [header, ...rows].map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\r\n');
+      downloadTextFile('藝途大展_全台美術設計校系總表.csv', csv, 'text/csv;charset=utf-8;');
+      showToast(`已匯出全部 ${adminState.schools.length} 筆校系 CSV`);
+    }
+
+    document.getElementById('topExportJsonBtn').addEventListener('click', () => {
+      downloadTextFile('schools.json', exportJsonString(), 'application/json;charset=utf-8;');
+      showToast('已下載 schools.json');
+    });
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      downloadTextFile('schools.json', exportJsonString(), 'application/json;charset=utf-8;');
+      showToast('已下載 schools.json');
+    });
+    document.getElementById('downloadCsvBtn').addEventListener('click', exportAllCsv);
+    document.getElementById('catExportCsvBtn').addEventListener('click', exportAllCsv);
+
+    function normalizeImportedSchools(data) {
+      if (!Array.isArray(data) || !data.length) throw new Error('JSON 必須為非空校系陣列');
+      return data.map((x, idx) => {
+        if (!x || typeof x !== 'object' || !x.school || !x.dept) {
+          throw new Error(`第 ${idx + 1} 筆缺少 school 或 dept 欄位`);
+        }
+        return {
+          id: Number(x.id) || (idx + 1),
+          school: String(x.school).trim(),
+          dept: String(x.dept).trim(),
+          system: ['一般大學', '科技大學', '藝術大學'].includes(x.system) ? x.system : '一般大學',
+          pub: x.pub === '私立' ? '私立' : '國立',
+          region: REGIONS.includes(x.region) ? x.region : (detectRegionFromCity(x.city) || '北部'),
+          city: String(x.city || '').trim(),
+          track: String(x.track || '統測／學測雙軌').trim(),
+          trackGroup: ['hs', 'tvet', 'both'].includes(x.trackGroup) ? x.trackGroup : 'both',
+          domain: DOMAINS.includes(x.domain) ? x.domain : '視覺商業',
+          feature: String(x.feature || '').trim(),
+          career: String(x.career || '').trim(),
+          note: String(x.note || '').trim(),
+          url: String(x.url || '').trim(),
+          urlLabel: String(x.urlLabel || '系所官網 ↗').trim()
+        };
+      });
+    }
+
+    // Import JSON
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const cleaned = normalizeImportedSchools(data);
+        adminState.schools = cleaned;
+        adminState.editingId = null;
+        persistDraft();
+        updateEditorModeUI();
+        renderPublishView();
+        showToast(`已成功匯入 ${cleaned.length} 筆校系資料`);
+      } catch (err) {
+        showToast('匯入失敗：' + err.message);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // Publish View & GitHub Contents API
+    function renderPublishView() {
+      const diff = computeDiff();
+      const box = document.getElementById('diffSummaryBox');
+      if (!diff.totalDiff) {
+        box.innerHTML = `<div class="status-box status-ok">目前與線上基準 ${DEFAULT_SCHOOLS.length} 筆完全一致，尚無未發布的增刪或修改。</div>`;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="tag tag-hs">＋ 新增 ${diff.added.length} 筆</span>
+            <span class="tag tag-warn">✎ 修改 ${diff.modified.length} 筆</span>
+            <span class="tag tag-neutral">− 刪除 ${diff.deleted.length} 筆</span>
+          </div>
+          <div style="font-size:0.84rem;color:var(--ink-2);line-height:1.6;">
+            ${diff.added.length ? `<div><strong>新增：</strong>${diff.added.map(s => escapeHtml(`${s.school} ${s.dept}`)).join('、')}</div>` : ''}
+            ${diff.modified.length ? `<div><strong>修改：</strong>${diff.modified.map(s => escapeHtml(`${s.school} ${s.dept}`)).join('、')}</div>` : ''}
+            ${diff.deleted.length ? `<div><strong>刪除：</strong>${diff.deleted.map(s => escapeHtml(`${s.school} ${s.dept}`)).join('、')}</div>` : ''}
+          </div>
+        `;
+      }
+
+      document.getElementById('ghMessage').value =
+        `Update schools.json (+${diff.added.length} added, ~${diff.modified.length} edited, -${diff.deleted.length} deleted)`;
+      document.getElementById('jsExportPreview').value =
+        `const schools = ${JSON.stringify(adminState.schools, null, 2)};`;
+    }
+
+    document.getElementById('copyJsCodeBtn').addEventListener('click', () => {
+      const code = document.getElementById('jsExportPreview').value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(
+          () => showToast('已複製 const schools = [...] 程式碼'),
+          () => showToast('請手動全選上方文字框複製')
+        );
+      } else {
+        showToast('請手動全選上方文字框複製');
+      }
+    });
+
+    // GitHub PAT Helpers
+    const ghTokenInput = document.getElementById('ghToken');
+    const rememberCb = document.getElementById('rememberSessionToken');
+    try {
+      const savedPat = sessionStorage.getItem(TOKEN_SESSION_KEY);
+      if (savedPat) {
+        ghTokenInput.value = savedPat;
+        rememberCb.checked = true;
+      }
+    } catch (e) {}
+
+    function syncSessionToken() {
+      try {
+        if (rememberCb.checked && ghTokenInput.value.trim()) {
+          sessionStorage.setItem(TOKEN_SESSION_KEY, ghTokenInput.value.trim());
+        } else {
+          sessionStorage.removeItem(TOKEN_SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+    ghTokenInput.addEventListener('input', syncSessionToken);
+    rememberCb.addEventListener('change', syncSessionToken);
+
+    document.getElementById('toggleTokenVisBtn').addEventListener('click', (e) => {
+      const show = ghTokenInput.type === 'password';
+      ghTokenInput.type = show ? 'text' : 'password';
+      e.target.textContent = show ? '隱藏' : '顯示';
+    });
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    document.getElementById('testGhBtn').addEventListener('click', async () => {
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const token = ghTokenInput.value.trim();
+      const out = document.getElementById('ghPublishStatus');
+      if (!owner || !repo || !token) {
+        out.innerHTML = `<div class="status-box status-warn">請填入 Owner、Repo 與 GitHub PAT 權杖後再測試連線。</div>`;
+        return;
+      }
+      out.innerHTML = `<div class="status-box status-warn">連線測試中...</div>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        out.innerHTML = `<div class="status-box status-ok">✓ 連線成功：${escapeHtml(data.full_name)}（推播權限：${data.permissions && data.permissions.push ? '允許寫入' : '僅唯讀'}）</div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="status-box status-err">連線失敗：${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    document.getElementById('publishGhBtn').addEventListener('click', async () => {
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const path = document.getElementById('ghPath').value.trim() || 'schools.json';
+      const message = document.getElementById('ghMessage').value.trim() || 'Update schools.json';
+      const token = ghTokenInput.value.trim();
+      const out = document.getElementById('ghPublishStatus');
+
+      if (!owner || !repo || !token) {
+        out.innerHTML = `<div class="status-box status-warn">請先貼上具有「${escapeHtml(repo || 'yitu')}」Contents 寫入權限的 GitHub PAT。</div>`;
+        return;
+      }
+
+      out.innerHTML = `<div class="status-box status-warn">正在檢查既有檔案並推送至 GitHub...</div>`;
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+      try {
+        let existingSha = undefined;
+        const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          existingSha = existing.sha;
+        }
+
+        const payload = {
+          message,
+          branch,
+          content: utf8ToBase64(exportJsonString())
+        };
+        if (existingSha) payload.sha = existingSha;
+
+        const putRes = await fetch(apiBase, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        const putData = await putRes.json();
+        if (!putRes.ok) throw new Error(putData.message || `HTTP ${putRes.status}`);
+
+        DEFAULT_SCHOOLS.splice(0, DEFAULT_SCHOOLS.length, ...cloneList(adminState.schools));
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        refreshAllBadgesAndViews();
+        renderPublishView();
+
+        out.innerHTML = `<div class="status-box status-ok">✓ 已成功發布至 GitHub（Commit: ${escapeHtml((putData.commit && putData.commit.sha || '').slice(0, 7))}）！GitHub Pages 約 30 秒內完成部署並自動同步至前台網站。</div>`;
+        showToast('已成功推送至 GitHub');
+      } catch (err) {
+        out.innerHTML = `<div class="status-box status-err">發布失敗：${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    document.getElementById('topPublishBtn').addEventListener('click', () => switchView('publish'));
+
+    // Badges & Autocomplete Sync
+    function refreshAllBadgesAndViews() {
+      const total = adminState.schools.length;
+      const diff = computeDiff();
+      const issues = computeHealthIssues();
+
+      document.getElementById('railCatalogCount').textContent = String(total);
+      document.getElementById('mobileTotalBadge').textContent = String(total);
+      document.getElementById('editorTotalTag').textContent = `目前資料庫：${total} 所校系`;
+      document.getElementById('railDiffCount').textContent = String(diff.totalDiff);
+      document.getElementById('topDiffBadge').textContent = `(${diff.totalDiff})`;
+      document.getElementById('railHealthCount').textContent = String(issues.length);
+
+      document.getElementById('railDraftSummary').textContent = diff.totalDiff
+        ? `暫存異動：＋${diff.added.length} / ✎${diff.modified.length} / −${diff.deleted.length}`
+        : `目前與線上基準 ${DEFAULT_SCHOOLS.length} 筆一致`;
+
+      const restoreBtn = document.getElementById('restoreDefaultBtn');
+      if (restoreBtn) restoreBtn.textContent = `還原為線上基準 (${DEFAULT_SCHOOLS.length} 筆)`;
+
+      const distinctNames = Array.from(new Set(adminState.schools.map(s => s.school)));
+      document.getElementById('schoolNameList').innerHTML = distinctNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+    }
+
+    // =========================================================
+    // Independent Password Auth Gate & Security Management
+    // =========================================================
+    const BUILTIN_AUTH_CONFIG = null;
+    const AUTH_STORAGE_KEY = 'yitu_admin_auth_v1';
+    const AUTH_SESSION_KEY = 'yitu_admin_session_v1';
+    const AUTH_AUDIT_KEY = 'yitu_admin_audit_v1';
+    const AUTH_COOLDOWN_KEY = 'yitu_admin_cooldown_v1';
+    const MAX_AUTH_ATTEMPTS = 5;
+    const COOLDOWN_MS = 30000;
+
+    const SHA256_K = new Uint32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]);
+
+    function rotr32(v, n) {
+      return (v >>> n) | (v << (32 - n));
+    }
+
+    function sha256FallbackHex(str) {
+      const bytes = new TextEncoder().encode(String(str));
+      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+      const padded = new Uint8Array(paddedLen);
+      padded.set(bytes);
+      padded[bytes.length] = 0x80;
+      const view = new DataView(padded.buffer);
+      const bitLen = bytes.length * 8;
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Uint32Array(64);
+
+      for (let offset = 0; offset < paddedLen; offset += 64) {
+        for (let i = 0; i < 16; i++) {
+          w[i] = view.getUint32(offset + i * 4, false);
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = (rotr32(w[i - 15], 7) ^ rotr32(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+          const s1 = (rotr32(w[i - 2], 17) ^ rotr32(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let i = 0; i < 64; i++) {
+          const S1 = (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) >>> 0;
+          const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+          const S0 = (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) >>> 0;
+          const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          const temp2 = (S0 + maj) >>> 0;
+
+          h = g; g = f; f = e;
+          e = (d + temp1) >>> 0;
+          d = c; c = b; b = a;
+          a = (temp1 + temp2) >>> 0;
+        }
+
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+
+      return [h0, h1, h2, h3, h4, h5, h6, h7]
+        .map(v => (v >>> 0).toString(16).padStart(8, '0'))
+        .join('');
+    }
+    window.__yituSha256FallbackHex = sha256FallbackHex;
+
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+          const bytes = new TextEncoder().encode(String(str));
+          const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return sha256FallbackHex(str);
+    }
+
+    function generateSaltHex(byteLen = 16) {
+      const arr = new Uint8Array(byteLen);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < byteLen; i++) {
+          arr[i] = Math.floor(Math.random() * 256);
+        }
+      }
+      return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashPasswordWithSalt(salt, password) {
+      return sha256Hex(`${salt}:${password}`);
+    }
+
+    function constantTimeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) {
+        diff |= (a.charCodeAt(i) ^ b.charCodeAt(i));
+      }
+      return diff === 0;
+    }
+
+    async function verifyPasswordWithConfig(password, cfg) {
+      if (!cfg || !cfg.salt || !cfg.hash) return false;
+      const candidate = await hashPasswordWithSalt(cfg.salt, password);
+      return constantTimeEqual(candidate, cfg.hash);
+    }
+
+    function getLocalAuthConfig() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function getActiveAuthConfig() {
+      const local = getLocalAuthConfig();
+      if (local) return { ...local, source: 'local' };
+      if (BUILTIN_AUTH_CONFIG && typeof BUILTIN_AUTH_CONFIG.salt === 'string' && typeof BUILTIN_AUTH_CONFIG.hash === 'string') {
+        return { ...BUILTIN_AUTH_CONFIG, source: 'builtin' };
+      }
+      return null;
+    }
+
+    function saveLocalAuthConfig(cfg) {
+      const payload = {
+        salt: cfg.salt,
+        hash: cfg.hash,
+        hint: String(cfg.hint || '').trim(),
+        idleMinutes: Number.isFinite(Number(cfg.idleMinutes)) ? Number(cfg.idleMinutes) : 30,
+        updatedAt: cfg.updatedAt || new Date().toISOString()
+      };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(payload));
+      return payload;
+    }
+
+    function getAuthSession() {
+      try {
+        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.unlockedAt) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function setAuthSessionUnlocked() {
+      const now = Date.now();
+      const payload = { unlockedAt: new Date(now).toISOString(), lastActiveAt: now };
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      return payload;
+    }
+
+    function touchAuthActivity() {
+      if (document.body.classList.contains('is-locked')) return;
+      const sess = getAuthSession();
+      if (!sess) return;
+      const now = Date.now();
+      if (now - Number(sess.lastActiveAt || 0) < 2000) return;
+      sess.lastActiveAt = now;
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sess));
+      } catch (e) {}
+    }
+
+    function getAuditLog() {
+      try {
+        const raw = localStorage.getItem(AUTH_AUDIT_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function appendAuditLog(type, detail) {
+      try {
+        const list = getAuditLog();
+        list.unshift({
+          type,
+          detail,
+          ts: new Date().toISOString()
+        });
+        localStorage.setItem(AUTH_AUDIT_KEY, JSON.stringify(list.slice(0, 12)));
+      } catch (e) {}
+    }
+
+    function formatDisplayTime(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('zh-TW', { hour12: false });
+    }
+
+    function evaluatePasswordStrength(pw) {
+      if (!pw) return { pct: 0, label: '未輸入', cls: '' };
+      if (pw.length < 8) return { pct: 25, label: '需至少 8 碼', cls: 'weak' };
+      let score = 1;
+      if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 1;
+      if (/\d/.test(pw)) score += 1;
+      if (/[^A-Za-z0-9]/.test(pw) || pw.length >= 12) score += 1;
+      if (score <= 1) return { pct: 38, label: '偏弱', cls: 'weak' };
+      if (score === 2) return { pct: 68, label: '中等', cls: 'medium' };
+      return { pct: 100, label: '強度良好', cls: 'strong' };
+    }
+
+    function updateStrengthUI(inputEl, barEl, labelEl) {
+      const res = evaluatePasswordStrength(inputEl.value);
+      barEl.style.width = `${res.pct}%`;
+      barEl.className = `strength-fill${res.cls ? ' ' + res.cls : ''}`;
+      labelEl.textContent = res.label;
+    }
+
+    function bindPwToggle(btnId, inputId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      if (!btn || !input) return;
+      btn.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? '隱藏' : '顯示';
+      });
+    }
+
+    let cooldownTicker = null;
+    function getCooldownState() {
+      try {
+        const raw = sessionStorage.getItem(AUTH_COOLDOWN_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            failCount: Number(parsed.failCount || 0),
+            lockedUntil: Number(parsed.lockedUntil || 0)
+          };
+        }
+      } catch (e) {}
+      return { failCount: 0, lockedUntil: 0 };
+    }
+
+    function saveCooldownState(state) {
+      try {
+        sessionStorage.setItem(AUTH_COOLDOWN_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function clearCooldownState() {
+      clearInterval(cooldownTicker);
+      cooldownTicker = null;
+      try {
+        sessionStorage.removeItem(AUTH_COOLDOWN_KEY);
+      } catch (e) {}
+      const btn = document.getElementById('loginSubmitBtn');
+      if (btn) btn.disabled = false;
+    }
+
+    function renderCooldownBannerIfNeeded() {
+      const state = getCooldownState();
+      const loginErr = document.getElementById('loginError');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const now = Date.now();
+      if (state.lockedUntil > now) {
+        const updateMsg = () => {
+          const rem = Math.ceil((state.lockedUntil - Date.now()) / 1000);
+          if (rem <= 0) {
+            clearCooldownState();
+            loginErr.classList.remove('show');
+            loginErr.textContent = '';
+            return;
+          }
+          submitBtn.disabled = true;
+          loginErr.textContent = `連續輸錯 ${MAX_AUTH_ATTEMPTS} 次，請等待 ${rem} 秒後再試。`;
+          loginErr.classList.add('show');
+        };
+        updateMsg();
+        clearInterval(cooldownTicker);
+        cooldownTicker = setInterval(updateMsg, 500);
+        return true;
+      }
+      if (state.lockedUntil > 0 && state.lockedUntil <= now) {
+        clearCooldownState();
+      }
+      return false;
+    }
+
+    function showAuthError(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!msg) {
+        el.textContent = '';
+        el.classList.remove('show');
+      } else {
+        el.textContent = msg;
+        el.classList.add('show');
+      }
+    }
+
+    function renderAuthGate() {
+      const cfg = getActiveAuthConfig();
+      const setupPanel = document.getElementById('authSetupPanel');
+      const loginPanel = document.getElementById('authLoginPanel');
+      const hintBanner = document.getElementById('authHintBanner');
+      const sourceBadge = document.getElementById('authSourceBadge');
+      const forgotBtn = document.getElementById('forgotLocalPwBtn');
+
+      showAuthError('setupError', '');
+      showAuthError('loginError', '');
+
+      if (!cfg) {
+        setupPanel.style.display = 'block';
+        loginPanel.style.display = 'none';
+        updateStrengthUI(
+          document.getElementById('setupPw'),
+          document.getElementById('setupStrengthBar'),
+          document.getElementById('setupStrengthLabel')
+        );
+      } else {
+        setupPanel.style.display = 'none';
+        loginPanel.style.display = 'block';
+        sourceBadge.textContent = cfg.source === 'builtin'
+          ? '已鎖定 · 使用內建固定設定驗證'
+          : '已鎖定 · 請輸入本機管理密碼';
+        if (cfg.hint) {
+          hintBanner.style.display = 'block';
+          hintBanner.textContent = `密碼提示：${cfg.hint}`;
+        } else {
+          hintBanner.style.display = 'none';
+          hintBanner.textContent = '';
+        }
+        forgotBtn.style.display = getLocalAuthConfig() ? 'inline-flex' : 'none';
+        renderCooldownBannerIfNeeded();
+      }
+    }
+
+    function unlockAdminPortal(auditType, auditDetail, toastMsg) {
+      clearCooldownState();
+      setAuthSessionUnlocked();
+      if (auditType) appendAuditLog(auditType, auditDetail);
+      document.body.classList.remove('is-locked');
+
+      // Clear sensitive inputs in auth & change-pw forms
+      ['setupPw', 'setupPwConfirm', 'loginPw', 'currPw', 'newPw', 'newPwConfirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = '';
+          el.type = 'password';
+        }
+      });
+      ['toggleSetupPwBtn', 'toggleSetupPwConfirmBtn', 'toggleLoginPwBtn', 'toggleCurrPwBtn', 'toggleNewPwBtn', 'toggleNewPwConfirmBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.textContent = '顯示';
+      });
+
+      refreshAllBadgesAndViews();
+      updateEditorModeUI();
+      renderCatalog();
+      renderHealth();
+      renderPublishView();
+      renderSecurityView();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function lockAdminPortal(toastMsg = '已鎖定後台，需重新輸入密碼進入', auditType = 'LOCK') {
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (e) {}
+      appendAuditLog(auditType, toastMsg);
+      document.body.classList.add('is-locked');
+      ['loginPw', 'currPw', 'newPw', 'newPwConfirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = '';
+          el.type = 'password';
+        }
+      });
+      renderAuthGate();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function renderSecurityView() {
+      const cfg = getActiveAuthConfig();
+      const sess = getAuthSession();
+      const localCfg = getLocalAuthConfig();
+
+      document.getElementById('secAuthSourceText').textContent = !cfg
+        ? '尚未設定'
+        : (cfg.source === 'builtin' ? 'BUILTIN_AUTH_CONFIG（靜態內建設定）' : '本機瀏覽器 localStorage（已加鹽 SHA-256）');
+      document.getElementById('secUpdatedAtText').textContent = cfg ? formatDisplayTime(cfg.updatedAt) : '-';
+      document.getElementById('secUnlockedAtText').textContent = sess ? formatDisplayTime(sess.unlockedAt) : '-';
+      document.getElementById('secHintPreviewText').textContent = (cfg && cfg.hint) ? cfg.hint : '無設定';
+      document.getElementById('newHint').value = (cfg && cfg.hint) ? cfg.hint : '';
+
+      const idleVal = cfg && Number.isFinite(Number(cfg.idleMinutes)) ? String(cfg.idleMinutes) : '30';
+      const idleSel = document.getElementById('secIdleSelect');
+      if ([...idleSel.options].some(o => o.value === idleVal)) {
+        idleSel.value = idleVal;
+      }
+
+      document.getElementById('secResetLocalPwBtn').style.display = localCfg ? 'inline-flex' : 'none';
+      document.getElementById('railSecurityStatus').textContent = cfg ? '已防護' : '未設';
+
+      const exportEl = document.getElementById('builtinConfigExport');
+      if (cfg) {
+        const exportObj = {
+          salt: cfg.salt,
+          hash: cfg.hash,
+          hint: cfg.hint || '',
+          idleMinutes: Number.isFinite(Number(cfg.idleMinutes)) ? Number(cfg.idleMinutes) : 30,
+          updatedAt: cfg.updatedAt || new Date().toISOString()
+        };
+        exportEl.value = `const BUILTIN_AUTH_CONFIG = ${JSON.stringify(exportObj, null, 2)};`;
+      } else {
+        exportEl.value = 'const BUILTIN_AUTH_CONFIG = null;';
+      }
+
+      // Render audit list
+      const auditListEl = document.getElementById('auditLogList');
+      const logs = getAuditLog();
+      if (!logs.length) {
+        auditListEl.innerHTML = `<div class="field-hint">目前尚無安全操作紀錄。</div>`;
+      } else {
+        const badgeMeta = {
+          SET_PW: { label: '首次設密', cls: 'tag-tvet' },
+          UNLOCK: { label: '解鎖成功', cls: 'tag-tvet' },
+          CHG_PW: { label: '變更密碼', cls: 'tag-tvet' },
+          LOCK: { label: '手動鎖定', cls: 'tag-hs' },
+          AUTO_LOCK: { label: '閒置鎖定', cls: 'tag-hs' },
+          POLICY: { label: '策略更新', cls: 'tag-both' },
+          FAIL: { label: '密碼錯誤', cls: 'tag-warn' },
+          RESET: { label: '重設密碼', cls: 'tag-neutral' }
+        };
+        auditListEl.innerHTML = logs.map(item => {
+          const meta = badgeMeta[item.type] || { label: item.type || '紀錄', cls: 'tag-neutral' };
+          return `
+            <div class="audit-item">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                <span class="tag ${meta.cls}">${escapeHtml(meta.label)}</span>
+                <span style="color:var(--ink);font-weight:600;overflow-wrap:anywhere;">${escapeHtml(item.detail || '')}</span>
+              </div>
+              <span class="audit-meta tabular">${escapeHtml(formatDisplayTime(item.ts))}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function requestResetLocalPassword() {
+      const hasBuiltin = Boolean(BUILTIN_AUTH_CONFIG && BUILTIN_AUTH_CONFIG.salt && BUILTIN_AUTH_CONFIG.hash);
+      const msg = hasBuiltin
+        ? '此操作將清除本機的自訂管理密碼，並改回使用內建 BUILTIN_AUTH_CONFIG 設定。已編輯儲存的校系草稿（yitu_admin_draft_v1）會完整保留，不會遺失。'
+        : '此操作將移除本機管理密碼設定並返回「首次設定密碼」畫面。您已編輯儲存的校系草稿（yitu_admin_draft_v1）會完整保留，不會遺失。';
+      openConfirm('確定要重設本機管理密碼？', msg, () => {
+        try {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        } catch (e) {}
+        clearCooldownState();
+        appendAuditLog('RESET', '重設本機密碼設定（保留校系草稿）');
+        document.body.classList.add('is-locked');
+        renderAuthGate();
+        showToast('已重設本機密碼（校系草稿已完整保留）');
+      });
+    }
+
+    // Bind auth form & security handlers
+    bindPwToggle('toggleSetupPwBtn', 'setupPw');
+    bindPwToggle('toggleSetupPwConfirmBtn', 'setupPwConfirm');
+    bindPwToggle('toggleLoginPwBtn', 'loginPw');
+    bindPwToggle('toggleCurrPwBtn', 'currPw');
+    bindPwToggle('toggleNewPwBtn', 'newPw');
+    bindPwToggle('toggleNewPwConfirmBtn', 'newPwConfirm');
+
+    document.getElementById('setupPw').addEventListener('input', () => {
+      updateStrengthUI(
+        document.getElementById('setupPw'),
+        document.getElementById('setupStrengthBar'),
+        document.getElementById('setupStrengthLabel')
+      );
+    });
+    document.getElementById('newPw').addEventListener('input', () => {
+      updateStrengthUI(
+        document.getElementById('newPw'),
+        document.getElementById('newStrengthBar'),
+        document.getElementById('newStrengthLabel')
+      );
+    });
+
+    document.getElementById('authSetupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('setupPw').value;
+      const pwConfirm = document.getElementById('setupPwConfirm').value;
+      const hint = document.getElementById('setupHint').value.trim();
+      const idleMinutes = Number(document.getElementById('setupIdleMinutes').value);
+
+      if (pw.length < 8) {
+        showAuthError('setupError', '管理密碼至少需要 8 個字元。');
+        return;
+      }
+      if (pw !== pwConfirm) {
+        showAuthError('setupError', '兩次輸入的密碼不一致，請重新確認。');
+        return;
+      }
+      showAuthError('setupError', '');
+      const salt = generateSaltHex(16);
+      const hash = await hashPasswordWithSalt(salt, pw);
+      saveLocalAuthConfig({ salt, hash, hint, idleMinutes, updatedAt: new Date().toISOString() });
+      unlockAdminPortal('SET_PW', '首次設定本機管理密碼並解鎖後台', '已設定管理密碼並解鎖進入後台');
+    });
+
+    document.getElementById('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (renderCooldownBannerIfNeeded()) return;
+
+      const cfg = getActiveAuthConfig();
+      if (!cfg) {
+        renderAuthGate();
+        return;
+      }
+      const pw = document.getElementById('loginPw').value;
+      if (!pw) {
+        showAuthError('loginError', '請輸入管理密碼。');
+        return;
+      }
+
+      const ok = await verifyPasswordWithConfig(pw, cfg);
+      if (ok) {
+        showAuthError('loginError', '');
+        unlockAdminPortal('UNLOCK', '密碼驗證成功進入後台', '驗證成功，歡迎回到校系管理後台');
+        return;
+      }
+
+      const state = getCooldownState();
+      const nextFail = state.failCount + 1;
+      if (nextFail >= MAX_AUTH_ATTEMPTS) {
+        const until = Date.now() + COOLDOWN_MS;
+        saveCooldownState({ failCount: nextFail, lockedUntil: until });
+        appendAuditLog('FAIL', `連續密碼錯誤達 ${MAX_AUTH_ATTEMPTS} 次，觸發 30 秒鎖定冷卻`);
+        renderCooldownBannerIfNeeded();
+      } else {
+        saveCooldownState({ failCount: nextFail, lockedUntil: 0 });
+        appendAuditLog('FAIL', `輸入密碼錯誤（第 ${nextFail} / ${MAX_AUTH_ATTEMPTS} 次）`);
+        showAuthError('loginError', `密碼不正確（第 ${nextFail} / ${MAX_AUTH_ATTEMPTS} 次），請確認後重試。`);
+      }
+    });
+
+    document.getElementById('forgotLocalPwBtn').addEventListener('click', requestResetLocalPassword);
+    document.getElementById('secResetLocalPwBtn').addEventListener('click', requestResetLocalPassword);
+
+    ['railLockBtn', 'topLockBtn', 'mobileLockBtn', 'secQuickLockBtn', 'secCardLockBtn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => lockAdminPortal());
+    });
+
+    document.getElementById('changePwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cfg = getActiveAuthConfig();
+      if (!cfg) return;
+
+      const currPw = document.getElementById('currPw').value;
+      const newPw = document.getElementById('newPw').value;
+      const newPwConfirm = document.getElementById('newPwConfirm').value;
+      const newHint = document.getElementById('newHint').value.trim();
+
+      if (!currPw) {
+        showAuthError('changePwError', '請先輸入目前的管理密碼以驗證身分。');
+        return;
+      }
+      const currValid = await verifyPasswordWithConfig(currPw, cfg);
+      if (!currValid) {
+        showAuthError('changePwError', '目前的管理密碼不正確。');
+        appendAuditLog('FAIL', '變更密碼時目前密碼驗證失敗');
+        renderSecurityView();
+        return;
+      }
+      if (newPw.length < 8) {
+        showAuthError('changePwError', '新管理密碼至少需要 8 個字元。');
+        return;
+      }
+      if (newPw !== newPwConfirm) {
+        showAuthError('changePwError', '兩次輸入的新密碼不一致。');
+        return;
+      }
+
+      showAuthError('changePwError', '');
+      const salt = generateSaltHex(16);
+      const hash = await hashPasswordWithSalt(salt, newPw);
+      saveLocalAuthConfig({
+        salt,
+        hash,
+        hint: newHint,
+        idleMinutes: Number.isFinite(Number(cfg.idleMinutes)) ? Number(cfg.idleMinutes) : 30,
+        updatedAt: new Date().toISOString()
+      });
+
+      ['currPw', 'newPw', 'newPwConfirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.value = ''; el.type = 'password'; }
+      });
+      ['toggleCurrPwBtn', 'toggleNewPwBtn', 'toggleNewPwConfirmBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.textContent = '顯示';
+      });
+      updateStrengthUI(
+        document.getElementById('newPw'),
+        document.getElementById('newStrengthBar'),
+        document.getElementById('newStrengthLabel')
+      );
+
+      appendAuditLog('CHG_PW', '已成功更新管理密碼與隨機鹽值雜湊');
+      renderSecurityView();
+      showToast('管理密碼已更新（原密碼已立即失效）');
+    });
+
+    document.getElementById('saveIdleBtn').addEventListener('click', () => {
+      const cfg = getActiveAuthConfig();
+      if (!cfg) return;
+      const idleMinutes = Number(document.getElementById('secIdleSelect').value);
+      saveLocalAuthConfig({
+        salt: cfg.salt,
+        hash: cfg.hash,
+        hint: cfg.hint || '',
+        idleMinutes,
+        updatedAt: cfg.updatedAt || new Date().toISOString()
+      });
+      touchAuthActivity();
+      const label = idleMinutes > 0 ? `${idleMinutes} 分鐘無操作自動鎖定` : '不自動鎖定';
+      appendAuditLog('POLICY', `更新閒置自動鎖定設定為：${label}`);
+      renderSecurityView();
+      showToast(`已套用鎖定設定：${label}`);
+    });
+
+    document.getElementById('copyBuiltinConfigBtn').addEventListener('click', async () => {
+      const box = document.getElementById('builtinConfigExport');
+      const text = box.value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('已複製 BUILTIN_AUTH_CONFIG 雜湊設定程式碼');
+      } catch (e) {
+        box.select();
+        document.execCommand('copy');
+        showToast('已複製 BUILTIN_AUTH_CONFIG 雜湊設定程式碼');
+      }
+    });
+
+    document.getElementById('clearAuditBtn').addEventListener('click', () => {
+      openConfirm('清除最近安全紀錄', '確定要清除本機保存的安全操作紀錄嗎？（不影響目前管理密碼與校系草稿）', () => {
+        try {
+          localStorage.removeItem(AUTH_AUDIT_KEY);
+        } catch (e) {}
+        renderSecurityView();
+        showToast('已清除安全操作紀錄');
+      });
+    });
+
+    ['mousedown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, touchAuthActivity, { passive: true });
+    });
+
+    setInterval(() => {
+      if (document.body.classList.contains('is-locked')) return;
+      const cfg = getActiveAuthConfig();
+      const sess = getAuthSession();
+      if (!cfg || !sess) {
+        lockAdminPortal('工作階段已過期，請重新輸入密碼', 'AUTO_LOCK');
+        return;
+      }
+      const idleMin = Number(cfg.idleMinutes || 0);
+      if (idleMin > 0 && (Date.now() - Number(sess.lastActiveAt || 0)) >= idleMin * 60 * 1000) {
+        lockAdminPortal(`已閒置超過 ${idleMin} 分鐘，後台已自動鎖定`, 'AUTO_LOCK');
+      }
+    }, 5000);
+
+    function initAuthGate() {
+      const cfg = getActiveAuthConfig();
+      const sess = getAuthSession();
+      if (cfg && sess) {
+        const idleMin = Number(cfg.idleMinutes || 0);
+        const expired = idleMin > 0 && (Date.now() - Number(sess.lastActiveAt || 0)) >= idleMin * 60 * 1000;
+        if (!expired) {
+          touchAuthActivity();
+          document.body.classList.remove('is-locked');
+          refreshAllBadgesAndViews();
+          updateEditorModeUI();
+          renderCatalog();
+          renderHealth();
+          renderPublishView();
+          renderSecurityView();
+          return;
+        }
+        try {
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        } catch (e) {}
+      }
+      document.body.classList.add('is-locked');
+      renderAuthGate();
+    }
+
+    async function syncAdminBaselineFromLive() {
+      try {
+        if (window.location && window.location.protocol === 'file:') return;
+        const res = await fetch('./schools.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const cleaned = normalizeImportedSchools(data);
+        let hasLocalDraft = false;
+        try {
+          hasLocalDraft = Boolean(localStorage.getItem(STORAGE_KEY));
+        } catch (e) {}
+
+        DEFAULT_SCHOOLS.splice(0, DEFAULT_SCHOOLS.length, ...cleaned);
+        if (!hasLocalDraft) {
+          adminState.schools = cloneList(DEFAULT_SCHOOLS);
+        }
+        const restoreBtn = document.getElementById('restoreDefaultBtn');
+        if (restoreBtn) restoreBtn.textContent = `還原為線上基準 (${DEFAULT_SCHOOLS.length} 筆)`;
+
+        if (!document.body.classList.contains('is-locked')) {
+          refreshAllBadgesAndViews();
+          renderCatalog();
+          renderHealth();
+          renderPublishView();
+        }
+      } catch (e) {}
+    }
+
+    // Init
+    initAuthGate();
+    syncAdminBaselineFromLive();
+  </script>
+</body>
+</html>
