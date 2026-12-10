@@ -1234,7 +1234,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             <span>校系資料庫管理</span>
           </span>
-          <span class="rail-count tabular" id="railCatalogCount">184</span>
+          <span class="rail-count tabular" id="railCatalogCount">186</span>
         </button>
         <button type="button" class="rail-item" data-view="health">
           <span class="rail-item-left">
@@ -1261,7 +1261,7 @@
 
       <div class="draft-status-card" id="railDraftCard">
         <div style="font-weight:800;color:var(--ink);">草稿暫存狀態</div>
-        <div id="railDraftSummary" style="color:var(--ink-2);">目前與線上基準 184 筆一致</div>
+        <div id="railDraftSummary" style="color:var(--ink-2);">目前與線上基準 186 筆一致</div>
         <a href="https://tom77777tw-dotcom.github.io/yitu/" target="_blank" rel="noopener noreferrer" style="font-weight:700;margin-top:2px;">查看正式前台網站 ↗</a>
         <button type="button" class="btn sm danger" id="railLockBtn" style="margin-top:8px;width:100%;justify-content:center;">🔒 鎖定後台</button>
       </div>
@@ -1303,7 +1303,7 @@
           </div>
         </div>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="btn sm" onclick="switchView('catalog')">校系庫 (<span id="mobileTotalBadge">184</span>)</button>
+          <button type="button" class="btn sm" onclick="switchView('catalog')">校系庫 (<span id="mobileTotalBadge">186</span>)</button>
           <button type="button" class="btn sm primary" onclick="switchView('publish')">發布</button>
           <button type="button" class="btn sm danger" id="mobileLockBtn" aria-label="鎖定後台" title="鎖定後台">🔒</button>
         </div>
@@ -1314,11 +1314,11 @@
         <section id="view-editor" class="panel active" aria-labelledby="editorHeading">
           <div class="sec-head">
             <h1 id="editorHeading">手動新增與編輯校系資訊</h1>
-            <span class="tag tag-neutral" id="editorTotalTag">目前資料庫：184 所校系</span>
+            <span class="tag tag-neutral" id="editorTotalTag">目前資料庫：186 所校系</span>
           </div>
 
           <div class="mode-banner is-create" id="editorModeBanner">
-            <span id="editorModeText">＋ 新增校系模式（將自動配發新編號 #185）</span>
+            <span id="editorModeText">＋ 新增校系模式（將自動配發新編號 #187）</span>
             <button type="button" class="btn sm" id="cancelEditBtn" style="display:none;">取消編輯，切回新增模式</button>
           </div>
 
@@ -1368,6 +1368,7 @@
                     <option value="中部">中部（中彰雲苗投）</option>
                     <option value="南部">南部（嘉南高屏）</option>
                     <option value="東部">東部（宜花東）</option>
+                    <option value="離島">離島（金門／澎湖／馬祖）</option>
                   </select>
                 </div>
               </div>
@@ -1465,7 +1466,7 @@
         <section id="view-catalog" class="panel" aria-labelledby="catalogHeading">
           <div class="sec-head">
             <h2 id="catalogHeading">校系資料庫管理</h2>
-            <span class="tag tag-tvet tabular" id="catalogResultCount">顯示 184 / 184 筆</span>
+            <span class="tag tag-tvet tabular" id="catalogResultCount">顯示 186 / 186 筆</span>
           </div>
 
           <div class="card" style="margin-bottom:16px;">
@@ -1486,6 +1487,7 @@
                 <option value="中部">中部</option>
                 <option value="南部">南部</option>
                 <option value="東部">東部</option>
+                <option value="離島">離島</option>
               </select>
               <select id="catPub" class="select" aria-label="篩選公私立">
                 <option value="all">全部屬性</option>
@@ -1538,7 +1540,7 @@
             <span class="kpi-note">所有編輯草稿皆自動暫存在瀏覽器本機（<code>yitu_admin_draft_v1</code>），確認無誤後可至「發布與匯入匯出」同步至線上。</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn sm" id="catExportCsvBtn">匯出全部校系 CSV</button>
-              <button type="button" class="btn sm danger" id="restoreDefaultBtn">還原為線上基準 (184 筆)</button>
+              <button type="button" class="btn sm danger" id="restoreDefaultBtn">還原為線上基準 (186 筆)</button>
             </div>
           </div>
         </section>
@@ -2016,13 +2018,15 @@
       { id: 181, school: '正修科技大學', dept: '視覺傳達設計系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市鳥松區', track: '統測／學測雙軌', trackGroup: 'both', domain: '視覺商業', feature: '整合應用設計組與設計行銷組訓練，涵蓋商業平面設計、品牌包裝、文創設計與品牌數位視覺推廣', career: '商業平面視覺設計師、包裝開發設計、文創品牌視覺行銷、企業 CI 美術編排', note: '整合全校藝術文物保存與文創資源，實務作品與南部產學需求緊密對接', url: 'https://vcd.csu.edu.tw/', urlLabel: '系所官網 ↗' },
       { id: 182, school: '文藻外語大學', dept: '數位內容應用與管理系', system: '科技大學', pub: '私立', region: '南部', city: '高雄市三民區', track: '統測／學測雙軌', trackGroup: 'both', domain: '互動新媒', feature: '結合文藻外語特色與多媒體互動科技、UI/UX 網頁開發、2D/3D 動畫數位內容設計與國際跨境數位行銷管理', career: '雙語數位視覺與互動設計師、UI/UX 設計師、跨境數位媒體行銷與專案經理', note: '外語溝通＋數位設計整合具高度差異化，適合欲發展跨國品牌設計同學', url: 'https://c028.wzu.edu.tw/', urlLabel: '系所官網 ↗' },
       { id: 183, school: '佛光大學', dept: '產品與媒體設計學系', system: '一般大學', pub: '私立', region: '東部', city: '宜蘭縣礁溪鄉', track: '獨招／學測', trackGroup: 'hs', domain: '文創跨域', feature: '整合創意生活產品設計、文化媒體視覺與數位文創影像應用，依託蘭陽平原生活工藝與海外姐妹校交流資源', career: '創意生活商品設計、文創平面與包裝設計師、地方創生品牌企劃、數位影音設計', note: '採公立收費基準並設多項海外學習與入學獎助學金，校園自然視野極佳', url: 'https://pmd.fgu.edu.tw/', urlLabel: '系所官網 ↗' },
-      { id: 184, school: '國立臺東大學', dept: '數位媒體與文教產業學系', system: '一般大學', pub: '國立', region: '東部', city: '臺東縣臺東市', track: '學測為主', trackGroup: 'hs', domain: '動畫數媒', feature: '深耕數位動畫、互動遊戲與多媒體教學內容設計，融合花東在地人文自然生態進行數位媒體說故事開發', career: '數位媒體與動畫設計、互動遊戲與教材開發、AR/VR 展館數位內容製作', note: '國立東部知本校區環境開闊，兼融設計科技實作與數位敘事應用', url: 'https://eidm.nttu.edu.tw/', urlLabel: '系所官網 ↗' }
+      { id: 184, school: '國立臺東大學', dept: '數位媒體與文教產業學系', system: '一般大學', pub: '國立', region: '東部', city: '臺東縣臺東市', track: '學測為主', trackGroup: 'hs', domain: '動畫數媒', feature: '深耕數位動畫、互動遊戲與多媒體教學內容設計，融合花東在地人文自然生態進行數位媒體說故事開發', career: '數位媒體與動畫設計、互動遊戲與教材開發、AR/VR 展館數位內容製作', note: '國立東部知本校區環境開闊，兼融設計科技實作與數位敘事應用', url: 'https://eidm.nttu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 185, school: '國立金門大學', dept: '建築學系', system: '一般大學', pub: '國立', region: '離島', city: '金門縣金寧鄉', track: '學測為主', trackGroup: 'hs', domain: '空間時尚', feature: '五年制建築專業學士班（前身為建築與文化資產保存系），結合閩南傳統聚落、洋樓古蹟、戰地遺址現地教學、建築空間設計、歷史建築保存修護與淨零永續建築實作', career: '執業建築師、古蹟與歷史建築修護師、室內與空間設計師、文化資產保存顧問', note: '離島代表性國立建築專業學系，五年制畢業可直考建築師專技高考，並享有金門在地多元獎助資源', url: 'https://arch-nqu.nqu.edu.tw/', urlLabel: '系所官網 ↗' },
+      { id: 186, school: '國立金門大學', dept: '都市計畫與景觀學系', system: '一般大學', pub: '國立', region: '離島', city: '金門縣金寧鄉', track: '學測為主', trackGroup: 'hs', domain: '空間時尚', feature: '分設環境永續組與智慧規劃組，融合島嶼生態基盤、聚落空間營造、城鄉規劃、景觀建築設計與 GIS 智慧空間資訊模擬，並結合造園景觀證照輔導', career: '景觀設計師、都市計畫技師、環境生態與空間規劃師、智慧城市 GIS 空間分析專員', note: '緊密連結金門島嶼聚落與地方創生實作基地，116 學年度分組參採科目請以最新官方簡章為準', url: 'https://upl.nqu.edu.tw/', urlLabel: '系所官網 ↗' }
     ];
 
     const STORAGE_KEY = 'yitu_admin_draft_v1';
     const TOKEN_SESSION_KEY = 'yitu_admin_gh_pat_v1';
     const DOMAINS = ['美術創作', '視覺商業', '動畫數媒', '互動新媒', '工業工藝', '空間時尚', '文創跨域'];
-    const REGIONS = ['北部', '中部', '南部', '東部'];
+    const REGIONS = ['北部', '中部', '南部', '東部', '離島'];
 
     function cloneList(arr) {
       return arr.map(x => ({ ...x }));
@@ -2164,6 +2168,7 @@
       if (/^(臺中|台中|苗栗|彰化|南投|雲林)/.test(c)) return '中部';
       if (/^(嘉義|臺南|台南|高雄|屏東)/.test(c)) return '南部';
       if (/^(宜蘭|花蓮|臺東|台東)/.test(c)) return '東部';
+      if (/^(金門|澎湖|連江|馬祖)/.test(c)) return '離島';
       return null;
     }
 
