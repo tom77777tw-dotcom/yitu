@@ -466,20 +466,46 @@
       flex: 1;
       min-width: 0;
     }
-    .notice-toggle-btn {
-      flex-shrink: 0;
-      border: 1px solid var(--ochre-border);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ochre-ink);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+    .notice-banner.is-dismissed {
       display: none;
     }
-    .notice-banner.is-compact .notice-full-extra {
+    .notice-close-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      margin: -3px -4px 0 4px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ochre-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .notice-close-btn:hover {
+      background: rgba(124, 77, 11, 0.12);
+      border-color: var(--ochre-border);
+      color: var(--hs-ink);
+    }
+    .notice-reopen-btn {
       display: none;
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--tvet-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .notice-reopen-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* Panels */
@@ -1711,9 +1737,6 @@
       .filter-grid.open {
         display: grid;
       }
-      .notice-toggle-btn {
-        display: inline-flex;
-      }
       .saved-table thead {
         display: none;
       }
@@ -1742,7 +1765,7 @@
     /* Clean Print Layout for Teacher-Student / Parent-Child Review */
     @media print {
       .side-rail, .top-utility, .mobile-header, .mobile-bottom-nav,
-      .compare-tray, .no-print, .notice-toggle-btn, .toast, .drawer, .modal, .more-sheet {
+      .compare-tray, .no-print, .notice-close-btn, .notice-reopen-btn, .toast, .drawer, .modal, .more-sheet {
         display: none !important;
       }
       body, .app-shell, .workspace, .main-wrap {
@@ -1836,6 +1859,7 @@
         <div><strong>116 學年度參考版</strong></div>
         <div>站長聯繫信箱：</div>
         <div><a href="mailto:tom77777tw@gmail.com">tom77777tw@gmail.com</a></div>
+        <button type="button" class="notice-reopen-btn no-print" data-reopen-notice style="margin-top:4px;">重新顯示資料時效聲明</button>
       </div>
     </aside>
 
@@ -1908,9 +1932,14 @@
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
           <div class="notice-body">
-            <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。<span class="notice-full-extra">另外尚有許多優質學校，會不定時更新，或是因為相關性，未能及時列入，升學方向寬廣，如同學有自己喜歡的科系與學校，也可透過官方資源，前往參考，也歡迎來函提供資訊，我們將再安排更新收錄。</span>
+            <strong>資料時效與分析用途聲明：</strong>本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向<strong>僅供參考與升學分析方向使用</strong>。因各校系更名整併、招生名額、倍率篩選與採計科目具有<strong>時效性</strong>，正式報考與選填志願前，<strong>請務必再次進入相關學校官網與各官方招考中心更新確認</strong>。另外尚有許多優質學校，會不定時更新，或是因為相關性，未能及時列入，升學方向寬廣，如同學有自己喜歡的科系與學校，也可透過官方資源，前往參考，也歡迎來函提供資訊，我們將再安排更新收錄。
           </div>
-          <button type="button" class="notice-toggle-btn no-print" id="noticeToggleBtn" aria-expanded="true">收合</button>
+          <button type="button" class="notice-close-btn no-print" id="noticeCloseBtn" aria-label="關閉資料時效與分析用途聲明" title="關閉聲明（可於側欄或頁尾重新查看）">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
 
         <!-- 1. Overview Panel -->
@@ -2399,6 +2428,9 @@
             <p style="margin:0;color:var(--ink-muted);font-size:0.8rem;">
               免責與時效聲明：本網站所有校系特色、考試日程、選考分析及職涯資訊<strong>僅供參考與升學分析方向使用</strong>。正式報考前務必自行進入各校系官網與各官方招考中心更新確認。本頁為無後端之純前端單檔應用。
             </p>
+            <div style="margin-top:8px;">
+              <button type="button" class="notice-reopen-btn no-print" data-reopen-notice>重新顯示上方資料時效聲明</button>
+            </div>
           </div>
           <div>
             <strong style="color:var(--ink);font-size:0.88rem;">主要官方查核連結</strong>
@@ -2453,6 +2485,9 @@
       <button type="button" class="btn" data-tab="resources">官方資源入口</button>
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
       <a class="btn" href="mailto:tom77777tw@gmail.com">聯繫站長 ↗</a>
+    </div>
+    <div style="text-align:center;margin-bottom:8px;">
+      <button type="button" class="notice-reopen-btn no-print" data-reopen-notice>重新顯示資料時效聲明</button>
     </div>
     <p class="kpi-note" style="text-align:center;">藝途大展｜Designed by TOM CHEN</p>
   </div>
@@ -2920,14 +2955,48 @@
       btn.addEventListener('click', () => setRole(btn.dataset.role));
     });
 
-    // Notice Banner Compact Toggle
+    // Notice Banner Dismiss & Restore
     const noticeBanner = document.getElementById('noticeBanner');
-    const noticeToggleBtn = document.getElementById('noticeToggleBtn');
-    noticeToggleBtn.addEventListener('click', () => {
-      state.noticeCollapsed = !state.noticeCollapsed;
-      noticeBanner.classList.toggle('is-compact', state.noticeCollapsed);
-      noticeToggleBtn.setAttribute('aria-expanded', String(!state.noticeCollapsed));
-      noticeToggleBtn.textContent = state.noticeCollapsed ? '展開完整聲明' : '收合';
+    const noticeCloseBtn = document.getElementById('noticeCloseBtn');
+    const noticeReopenBtns = document.querySelectorAll('[data-reopen-notice]');
+
+    function applyNoticeDismissed(dismissed) {
+      if (noticeBanner) {
+        noticeBanner.classList.toggle('is-dismissed', dismissed);
+      }
+      noticeReopenBtns.forEach(btn => {
+        btn.classList.toggle('visible', dismissed);
+      });
+    }
+
+    function initNoticeBanner() {
+      let dismissed = false;
+      try {
+        dismissed = sessionStorage.getItem('yitu_notice_dismissed_v1') === '1';
+      } catch (e) {}
+      applyNoticeDismissed(dismissed);
+    }
+
+    if (noticeCloseBtn) {
+      noticeCloseBtn.addEventListener('click', () => {
+        try {
+          sessionStorage.setItem('yitu_notice_dismissed_v1', '1');
+        } catch (e) {}
+        applyNoticeDismissed(true);
+        showToast('已關閉資料時效聲明，可由左側欄或頁尾重新查看');
+      });
+    }
+
+    noticeReopenBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        try {
+          sessionStorage.removeItem('yitu_notice_dismissed_v1');
+        } catch (e) {}
+        applyNoticeDismissed(false);
+        if (typeof closeMoreSheet === 'function') closeMoreSheet();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('已重新顯示資料時效與分析用途聲明');
+      });
     });
 
     // Tab Navigation
@@ -4020,6 +4089,7 @@
     document.getElementById('kpiTotalSchools').textContent = `${schools.length} 所`;
     document.getElementById('railSchoolCount').textContent = String(schools.length);
     applyFontMode();
+    initNoticeBanner();
     setRole(state.role);
     setViewMode(state.viewMode);
     updateSavedBadge();
