@@ -210,10 +210,12 @@ html,body{overflow-x:clip;}
 .share-label{font-size:13px;font-weight:700;color:var(--ink);margin-right:4px;}
 .share-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;font-family:inherit;}
 .share-btn:hover{transform:translateY(-1px);}
-.share-btn.line{background:#06C755;border-color:#06C755;color:#fff;}
-.share-btn.fb{background:#1877F2;border-color:#1877F2;color:#fff;}
-.share-btn.threads{background:#111;border-color:#111;color:#fff;}
-.share-btn.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);border-color:transparent;color:#fff;}
+.share-btn.fb,.share-btn.fb:visited{background:#1877F2;border-color:#1877F2;color:#fff;text-decoration:none;}
+.share-btn.fb:hover{background:#1463CC;border-color:#1463CC;color:#fff;text-decoration:none;}
+.share-btn.line,.share-btn.line:visited{background:#06C755;border-color:#06C755;color:#fff;text-decoration:none;}
+.share-btn.line:hover{background:#05A948;border-color:#05A948;color:#fff;text-decoration:none;}
+.share-btn.ig,.share-btn.ig:visited{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 55%,#8134AF 100%);border-color:transparent;color:#fff;text-decoration:none;}
+.share-btn.ig:hover{filter:brightness(.94);color:#fff;text-decoration:none;}
 .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .research-note{margin-top:24px;padding:16px 20px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.75;}
 .research-note ul{margin:8px 0 0;padding-left:20px;}
@@ -297,12 +299,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   
 <div class="share-bar" aria-label="分享本篇文章">
-  <span class="share-label">📤 分享分析圖表：</span>
+  <span class="share-label">分享文章：</span>
+  <button type="button" class="share-btn fb" onclick="shareFb()">FB 分享</button>
   <button type="button" class="share-btn line" onclick="shareLine()">LINE 分享</button>
-  <button type="button" class="share-btn fb" onclick="shareFb()">Facebook</button>
-  <button type="button" class="share-btn threads" onclick="shareThreads()">Threads</button>
-  <button type="button" class="share-btn ig" onclick="openIgModal()">IG 限動／貼文圖卡</button>
-  <button type="button" class="share-btn" onclick="copyShareUrl()">🔗 複製網址</button>
+  <button type="button" class="share-btn ig" onclick="openIgModal()">IG</button>
+  <button type="button" class="share-btn" onclick="copyShareUrl()">複製網址</button>
 </div>
 
 

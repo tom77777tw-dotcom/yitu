@@ -2594,13 +2594,13 @@
       flex-wrap: wrap;
     }
 
-    /* Social Share Buttons */
-    .btn.social-fb { background: #1877F2; border-color: #1877F2; color: #FFFFFF; }
-    .btn.social-fb:hover { background: #1463CC; }
-    .btn.social-line { background: #06C755; border-color: #06C755; color: #FFFFFF; }
-    .btn.social-line:hover { background: #05A948; }
-    .btn.social-ig { background: linear-gradient(135deg, #D64E1B 0%, #B8326A 100%); border-color: transparent; color: #FFFFFF; }
-    .btn.social-ig:hover { filter: brightness(0.95); }
+    /* Social Share Buttons (Unified Brand Colors) */
+    .btn.social-fb, a.btn.social-fb, a.btn.social-fb:visited { background: #1877F2; border-color: #1877F2; color: #FFFFFF; text-decoration: none; }
+    .btn.social-fb:hover, a.btn.social-fb:hover { background: #1463CC; border-color: #1463CC; color: #FFFFFF; text-decoration: none; }
+    .btn.social-line, a.btn.social-line, a.btn.social-line:visited { background: #06C755; border-color: #06C755; color: #FFFFFF; text-decoration: none; }
+    .btn.social-line:hover, a.btn.social-line:hover { background: #05A948; border-color: #05A948; color: #FFFFFF; text-decoration: none; }
+    .btn.social-ig, a.btn.social-ig, a.btn.social-ig:visited { background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); border-color: transparent; color: #FFFFFF; text-decoration: none; }
+    .btn.social-ig:hover, a.btn.social-ig:hover { filter: brightness(0.94); color: #FFFFFF; text-decoration: none; }
 
     /* About Site Owner Panel */
     .about-hero-card {
@@ -9361,16 +9361,14 @@
               </div>
               <h3 class="ov-ins-title">${escapeInsightHtml(a.title)}</h3>
               <p class="ov-ins-excerpt">${escapeInsightHtml(a.excerpt || '')}</p>
-              <div style="margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div style="margin-top:auto;padding-top:8px;display:flex;justify-content:flex-start;align-items:center;">
                 <button type="button" class="btn sm forest" data-open-insight="${escapeInsightHtml(a.slug)}">閱讀全文</button>
-                <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(a.slug)}">IG 圖卡</button>
               </div>
             </div>
           </article>
         `;
       }).join('');
       grid.querySelectorAll('[data-open-insight]').forEach(b => b.addEventListener('click', () => openInsightReader(b.dataset.openInsight)));
-      grid.querySelectorAll('[data-open-ig]').forEach(b => b.addEventListener('click', () => openIgShareModal(b.dataset.openIg)));
     }
 
     function renderInsightsPanel() {
@@ -9435,7 +9433,6 @@
       if (insightUi.category === 'all' && !q && list[0] && list[0].pinned) {
         const top = list[0];
         rest = list.slice(1);
-        const sh = getInsightShareData(top);
         pinnedSlot.innerHTML = `
           <article class="ins-pinned-card">
             <div class="ins-pinned-media"><img src="${escapeInsightHtml(resolveMediaSrc(top.coverImage))}" alt="${escapeInsightHtml(top.title)}"></div>
@@ -9455,10 +9452,6 @@
                 </div>
                 <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn sm primary" data-open-insight="${escapeInsightHtml(top.slug)}">閱讀全文 →</button>
-                  <a class="btn sm social-fb" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer">FB 分享</a>
-                  <a class="btn sm social-line" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer">LINE 分享</a>
-                  <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(top.slug)}">IG 圖卡</button>
-                  <button type="button" class="btn sm subtle" data-copy-insight="${escapeInsightHtml(top.slug)}">複製連結</button>
                 </div>
               </div>
             </div>
@@ -9469,7 +9462,6 @@
       }
 
       gridSlot.innerHTML = rest.map(a => {
-        const sh = getInsightShareData(a);
         return `
           <article class="ins-card">
             <div class="ins-thumb"><img src="${escapeInsightHtml(resolveMediaSrc(a.coverImage))}" alt="${escapeInsightHtml(a.title)}"></div>
@@ -9485,11 +9477,6 @@
               <p style="margin:0;font-size:0.86rem;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${escapeInsightHtml(a.excerpt)}</p>
               <div class="ins-card-actions">
                 <button type="button" class="btn sm forest" data-open-insight="${escapeInsightHtml(a.slug)}">閱讀全文</button>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <a class="btn sm subtle" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer" title="分享到 Facebook">FB</a>
-                  <a class="btn sm subtle" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer" title="分享到 LINE">LINE</a>
-                  <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(a.slug)}">IG 圖卡</button>
-                </div>
               </div>
             </div>
           </article>
@@ -9497,14 +9484,6 @@
       }).join('');
 
       document.querySelectorAll('#insights [data-open-insight]').forEach(b => b.addEventListener('click', () => openInsightReader(b.dataset.openInsight)));
-      document.querySelectorAll('#insights [data-open-ig]').forEach(b => b.addEventListener('click', () => openIgShareModal(b.dataset.openIg)));
-      document.querySelectorAll('#insights [data-copy-insight]').forEach(b => b.addEventListener('click', () => {
-        const art = liveArticles.find(x => x.slug === b.dataset.copyInsight);
-        if (art) {
-          copyInsightText(getInsightShareData(art).url, '已複製文章專屬網址（含獨立 FB / LINE 預覽卡片）');
-          trackEvent('insight_share', { platform: 'copy_link', slug: art.slug });
-        }
-      }));
     }
 
     function renderAboutPanel() {
@@ -9658,8 +9637,8 @@
       document.getElementById('insightReaderShareBar').innerHTML = `
         <a class="btn sm social-fb" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer">FB 分享</a>
         <a class="btn sm social-line" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer">LINE 分享</a>
-        <button type="button" class="btn sm social-ig" id="readerIgShareBtn">IG 圖卡產生器</button>
-        <button type="button" class="btn sm subtle" id="readerCopyLinkBtn">複製分享網址</button>
+        <button type="button" class="btn sm social-ig" id="readerIgShareBtn">IG</button>
+        <button type="button" class="btn sm subtle" id="readerCopyLinkBtn">複製網址</button>
         <a class="btn sm subtle" href="${escapeInsightHtml(staticHref)}" target="_blank" rel="noopener noreferrer">獨立閱讀頁 ↗</a>
       `;
 

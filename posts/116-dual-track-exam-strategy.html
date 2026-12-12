@@ -88,9 +88,12 @@
     .btn:hover { background: var(--surface-2); text-decoration: none; }
     .btn.primary { background: var(--hs); border-color: var(--hs); color: #FFF; }
     .btn.forest { background: var(--tvet); border-color: var(--tvet); color: #FFF; }
-    .btn.fb { background: #1877F2; border-color: #1877F2; color: #FFF; }
-    .btn.line { background: #06C755; border-color: #06C755; color: #FFF; }
-    .btn.ig { background: linear-gradient(135deg, #D64E1B 0%, #B8326A 100%); border-color: transparent; color: #FFF; }
+    .btn.fb, a.btn.fb, a.btn.fb:visited { background: #1877F2; border-color: #1877F2; color: #FFFFFF; text-decoration: none; }
+    .btn.fb:hover, a.btn.fb:hover { background: #1463CC; border-color: #1463CC; color: #FFFFFF; text-decoration: none; }
+    .btn.line, a.btn.line, a.btn.line:visited { background: #06C755; border-color: #06C755; color: #FFFFFF; text-decoration: none; }
+    .btn.line:hover, a.btn.line:hover { background: #05A948; border-color: #05A948; color: #FFFFFF; text-decoration: none; }
+    .btn.ig, a.btn.ig, a.btn.ig:visited { background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); border-color: transparent; color: #FFFFFF; text-decoration: none; }
+    .btn.ig:hover, a.btn.ig:hover { filter: brightness(0.94); color: #FFFFFF; text-decoration: none; }
     .wrap { max-width: 860px; margin: 0 auto; padding: 24px 18px 56px; }
     .article-shell {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
@@ -240,10 +243,10 @@
       <section class="share-panel" aria-label="社群分享與轉傳">
         <strong style="font-size:0.98rem;display:block;">覺得這篇有幫助嗎？立即分享給同學、老師或家長群組</strong>
         <div class="share-row">
-          <a class="btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftom77777tw-dotcom.github.io%2Fyitu%2Fposts%2F116-dual-track-exam-strategy.html" target="_blank" rel="noopener noreferrer">Facebook 分享 ↗</a>
-          <a class="btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftom77777tw-dotcom.github.io%2Fyitu%2Fposts%2F116-dual-track-exam-strategy.html&text=%E7%B5%B1%E6%B8%AC%E8%87%AA%E4%B8%BB%E9%81%B8%E8%80%83%20%C3%97%20%E5%AD%B8%E6%B8%AC%E8%A1%93%E7%A7%91%E9%9B%99%E8%BB%8C%E6%80%8E%E9%BA%BC%E9%85%8D%EF%BC%9F%E9%AB%98%E4%B8%89%E7%BE%8E%E8%A1%93%E8%A8%AD%E8%A8%88%E7%94%9F%E5%BF%97%E9%A1%98%E4%BD%88%E5%B1%80%E5%85%A8%E8%A7%A3%E6%9E%90" target="_blank" rel="noopener noreferrer">LINE 分享 ↗</a>
-          <button type="button" class="btn ig" id="openIgBtn">IG 限動／貼文圖卡</button>
-          <button type="button" class="btn" id="copyUrlBtn">複製文章網址</button>
+          <a class="btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftom77777tw-dotcom.github.io%2Fyitu%2Fposts%2F116-dual-track-exam-strategy.html" target="_blank" rel="noopener noreferrer">FB 分享</a>
+          <a class="btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftom77777tw-dotcom.github.io%2Fyitu%2Fposts%2F116-dual-track-exam-strategy.html&text=%E7%B5%B1%E6%B8%AC%E8%87%AA%E4%B8%BB%E9%81%B8%E8%80%83%20%C3%97%20%E5%AD%B8%E6%B8%AC%E8%A1%93%E7%A7%91%E9%9B%99%E8%BB%8C%E6%80%8E%E9%BA%BC%E9%85%8D%EF%BC%9F%E9%AB%98%E4%B8%89%E7%BE%8E%E8%A1%93%E8%A8%AD%E8%A8%88%E7%94%9F%E5%BF%97%E9%A1%98%E4%BD%88%E5%B1%80%E5%85%A8%E8%A7%A3%E6%9E%90" target="_blank" rel="noopener noreferrer">LINE 分享</a>
+          <button type="button" class="btn ig" id="openIgBtn">IG</button>
+          <button type="button" class="btn" id="copyUrlBtn">複製網址</button>
           <button type="button" class="btn" id="nativeShareBtn" style="display:none;">系統分享 ↗</button>
         </div>
       </section>
