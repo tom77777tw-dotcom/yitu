@@ -18,13 +18,13 @@
 - **116 雙軌考科模擬器與準備進度**：支援設計群統測自主選考（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考）與高中學測＋大學美術術科選科檢核，並含高三升學任務清單。
 - **我的志願討論表與隱私保存機制**：分類整理夢想、主攻、穩健志願與簡章筆記，支援匯出 CSV、複製純文字與友善列印版面；所有志願與備註僅儲存於使用者目前瀏覽器本機（`localStorage`），不會上傳至伺服器，換裝置或清除瀏覽資料前請務必先匯出或列印備份。
 - **完整台灣官方考招與公開平臺查核入口**：
-  - **高中升大學與術科**：[大考中心 CEEC](https://www.ceec.edu.tw/)、[大學美術術科考試委員會 CAPE](https://www.cape.edu.tw/)、[大學甄選入學委員會 CAC](https://www.cac.edu.tw/)、[大學考試入學分發委員會 UAC](https://www.uac.edu.tw/)、[大學招生委員會聯合會](https://www.jbcrc.edu.tw/)、[北藝大招生資訊網](https://admissionex.tnua.edu.tw/)。
-  - **高職升技專／跨考四技**：[技專入學測驗中心 TCTE](https://www.tcte.edu.tw/)、[116 統測自主選考專區](https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject)、[技專校院招生策略委員會](https://www.techadmi.edu.tw/)、[技專各校系招生資訊查詢](https://www.techadmi.edu.tw/search.php)、[技專招生委員會聯合會](https://www.jctv.ntut.edu.tw/)、[116 四技二專甄選聯合會](https://www.jctv.ntut.edu.tw/enter42/apply/)、[四技申請入學](https://www.jctv.ntut.edu.tw/caac/)。
+  - **高中升大學與術科**：[大學入學考試中心（CEEC）](https://www.ceec.edu.tw/)、[大學術科考試委員會聯合會（CAPE）](https://www.cape.edu.tw/)、[大學甄選入學委員會（CAC）](https://www.cac.edu.tw/)、[大學考試入學分發委員會（UAC）](https://www.uac.edu.tw/)、[大學招生委員會聯合會](https://www.jbcrc.edu.tw/)、[北藝大招生資訊網](https://admissionex.tnua.edu.tw/)。
+  - **高職升技專／跨考四技**：[技專校院入學測驗中心（TCTE）](https://www.tcte.edu.tw/)、[116 統測自主選考專區](https://www.tcte.edu.tw/index.php?mod=TVETest/SelfSelectSubject)、[技專校院招生策略委員會](https://www.techadmi.edu.tw/)、[技專校院各校系招生資訊查詢](https://www.techadmi.edu.tw/search.php)、[技專校院招生委員會聯合會](https://www.jctv.ntut.edu.tw/)、[116 四技二專甄選聯合會](https://www.jctv.ntut.edu.tw/enter42/apply/)、[四技申請入學](https://www.jctv.ntut.edu.tw/caac/)。
   - **公開校務與生涯探索**：[大學多元入學升學網](https://nsdua.moe.edu.tw/)、[ColleGo! 選才育才平臺](https://collego.edu.tw/)、[大專校院校務資訊公開平臺](https://udb.moe.edu.tw/)。
 
 ## 資料更新日期與免責聲明
 
-- **資料更新日期**：`2026-12-10`
+- **資料更新日期**：`2026-12-12`
 - **隱私與技術說明**：本網站為純靜態前端網站（GitHub Pages），不設後端會員資料庫，個人收藏志願、層級與筆記僅存於瀏覽器本機；頁面另載入 Google Tag Manager（`GTM-NKZTHRZ7`）以統計匿名瀏覽人次。
 - 本網站整理之台灣美術設計相關大學校系、外連網址、考科規範、時程與職涯方向**僅供參考與升學分析方向使用**。因各校系更名整併、招生名額、倍率篩選與採計科目具有時效性，正式報考與選填志願前，請務必再次進入相關學校官網與各官方招考中心更新確認。
 ## 站長觀點專區與關於站長（V2 擴充）
