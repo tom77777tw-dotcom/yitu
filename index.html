@@ -365,6 +365,41 @@
       margin-top: 2px;
       color: var(--tvet-ink);
     }
+    .rail-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .feedback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--hs-ink);
+      vertical-align: middle;
+    }
+    .rail-footer a.feedback-link {
+      display: inline-flex;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--hs-ink);
+    }
+    .rail-footer-links a.contact-mail-link {
+      margin-top: 0;
+    }
+    .btn.feedback-btn-sheet {
+      background: var(--hs-soft);
+      border-color: var(--hs-border);
+      color: var(--hs-ink);
+    }
+    .btn.feedback-btn-sheet:hover {
+      background: var(--hs);
+      border-color: var(--hs);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
 
     /* Workspace Column */
     .workspace {
@@ -2425,7 +2460,10 @@
 
       <div class="rail-footer">
         <div><strong>116 學年度參考版</strong></div>
-        <div><a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a></div>
+        <div class="rail-footer-links">
+          <a class="feedback-link" href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer" aria-label="填寫使用回饋表單（開啟 Google 表單，另開新分頁）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>使用回饋</span></a>
+          <a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
+        </div>
         <button type="button" class="notice-reopen-btn no-print" data-reopen-notice aria-expanded="false" aria-controls="noticeBanner" style="margin-top:4px;">顯示資料時效聲明</button>
       </div>
     </aside>
@@ -2513,7 +2551,10 @@
                 </div>
                 <div class="designer-line" style="margin-top:14px;">
                   <span>網站名稱：<strong>藝途大展</strong> ｜ 網站設計者：<strong>TOM CHEN</strong></span>
-                  <span><a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a></span>
+                  <span style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <a class="feedback-link" href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer" aria-label="填寫使用回饋表單（開啟 Google 表單，另開新分頁）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>使用回饋</span></a>
+                    <a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
+                  </span>
                 </div>
               </div>
             </div>
@@ -2937,10 +2978,11 @@
 
           <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-color:var(--tvet-border);background:var(--surface-rail);">
             <div>
-              <h3 style="margin-bottom:4px;">聯絡我們與資料勘誤／新增回報</h3>
-              <p style="margin:0;font-size:0.9rem;">如發現校系網址異動、簡章更新或欲推薦收錄優質校系，歡迎點擊右側「聯絡我們」來信與站長 <strong>TOM CHEN</strong> 聯繫。</p>
+              <h3 style="margin-bottom:4px;">使用回饋與資料勘誤／新增回報</h3>
+              <p style="margin:0;font-size:0.9rem;">歡迎花 1～2 分鐘填寫匿名「使用回饋表單」幫助我們持續優化；如發現校系網址異動、簡章更新或欲推薦收錄優質校系，也歡迎點擊「聯絡我們」來信與站長 <strong>TOM CHEN</strong> 聯繫。</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn sm forest" href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer" aria-label="填寫使用回饋表單（開啟 Google 表單，另開新分頁）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>填寫使用回饋 ↗</span></a>
               <a class="btn sm primary" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
               <button type="button" class="btn sm" id="copyEmailBtn">複製聯絡信箱</button>
             </div>
@@ -3002,7 +3044,7 @@
           <div>
             <div class="footer-brand">藝途大展 — 台灣美術設計升學導航</div>
             <p style="margin:4px 0 8px;font-size:0.86rem;color:var(--ink-2);">
-              <strong>網站設計者：TOM CHEN</strong> ｜ 適用對象：對美術設計領域方向有興趣之高中與技職學生、師長與家長 ｜ <a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
+              <strong>網站設計者：TOM CHEN</strong> ｜ 適用對象：對美術設計領域方向有興趣之高中與技職學生、師長與家長 ｜ <a class="contact-mail-link" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a> ｜ <a class="feedback-link" href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer" aria-label="填寫使用回饋表單（開啟 Google 表單，另開新分頁）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>填寫使用回饋</span></a>
             </p>
             <p style="margin:0 0 6px;color:var(--ink-2);font-size:0.81rem;">
               <strong>資料更新日期：</strong><span class="tabular">2026-12-10</span>（116 學年度雙軌參考版，收錄全台 75 所大專校院・185 個美術與設計相關校系，計數以科系／招生組別為單位）
@@ -3076,6 +3118,7 @@
       <button type="button" class="btn" data-tab="resources">官方資源入口</button>
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
       <a class="btn" href="mailto:tom77777tw@gmail.com" aria-label="聯絡我們（寄信至 tom77777tw@gmail.com）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>聯絡我們</span></a>
+      <a class="btn feedback-btn-sheet" href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer" style="grid-column:1 / -1;" aria-label="填寫使用回饋表單（開啟 Google 表單，另開新分頁）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>填寫使用回饋（1–2 分鐘匿名問卷）↗</span></a>
     </div>
     <div style="margin-bottom:8px;">
       <button type="button" class="btn sm subtle more-sheet-notice-toggle no-print" id="moreSheetNoticeToggle" aria-expanded="false" aria-controls="moreSheetNotice">
