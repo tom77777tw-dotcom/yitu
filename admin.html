@@ -1504,7 +1504,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>文章列表管理</span>
           </span>
-          <span class="rail-count tabular" id="railArticlesCount">3</span>
+          <span class="rail-count tabular" id="railArticlesCount">4</span>
         </button>
         <button type="button" class="rail-item" data-view="author">
           <span class="rail-item-left">
@@ -1570,7 +1570,7 @@
 
       <div class="mobile-v2-strip" aria-label="站長專欄後台捷徑">
         <button type="button" class="btn sm forest" onclick="switchView('article-editor')">＋ 寫文章</button>
-        <button type="button" class="btn sm" onclick="switchView('articles')">文章清單 (<span id="mobArticlesCount">3</span>)</button>
+        <button type="button" class="btn sm" onclick="switchView('articles')">文章清單 (<span id="mobArticlesCount">4</span>)</button>
         <button type="button" class="btn sm" onclick="switchView('author')">關於站長</button>
         <button type="button" class="btn sm primary" onclick="switchView('content-publish')">預覽＆上架</button>
       </div>
@@ -2065,7 +2065,7 @@
         <section id="view-article-editor" class="panel" aria-labelledby="artEditorHeading">
           <div class="sec-head">
             <h2 id="artEditorHeading">新增與編輯「站長觀點」文章</h2>
-            <span class="tag tag-tvet tabular" id="artEditorTotalTag">目前文章：3 篇</span>
+            <span class="tag tag-tvet tabular" id="artEditorTotalTag">目前文章：4 篇</span>
           </div>
 
           <div class="mode-banner is-create" id="artModeBanner">
@@ -2222,7 +2222,7 @@
         <section id="view-articles" class="panel" aria-labelledby="articlesListHeading">
           <div class="sec-head">
             <h2 id="articlesListHeading">文章列表管理（新增／編輯／置頂／刪除）</h2>
-            <span class="tag tag-tvet tabular" id="articlesResultTag">共 3 篇文章</span>
+            <span class="tag tag-tvet tabular" id="articlesResultTag">共 4 篇文章</span>
           </div>
 
           <div class="card" style="margin-bottom:14px;">
@@ -7353,8 +7353,8 @@
     const DELETED_SLUGS_KEY = 'yitu_admin_deleted_slugs_v1';
     const PREVIEW_ASSETS_MAP = {};
 
-    let DEFAULT_ARTICLES = [{"id": "art-20261212-01", "slug": "116-portfolio-three-principles", "title": "116 設計升學作品集怎麼準備？站長給高中職生的 3 個關鍵心法", "subtitle": "比起堆砌 30 件作品，教授更想看見你的思考脈絡與問題解決過程", "excerpt": "許多同學高三下才急著把歷年作業拼成一本作品集，卻忽略審查委員平均只花 2 至 3 分鐘翻閱。這篇整理站長最常提醒學生與家長的 3 個排版與選件核心原則。", "category": "作品集與備審", "tags": ["作品集", "備審資料", "116升學", "統測甄選", "個人申請"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": true, "publishedAt": "2026-12-12", "updatedAt": "2026-12-12", "readingMinutes": 4, "coverImage": "assets/posts/116-portfolio-three-principles-cover.jpg", "coverAlt": "設計系學生整理作品集草圖與色票的工作桌面", "coverCaption": "把設計演進的草圖與色票收斂脈絡整理清楚，比只擺成品照更有說服力。", "igQuote": "作品集不是「畫得多好看」的比賽，而是讓教授 3 分鐘看懂你如何思考設計問題。", "body": "每年 3 到 5 月備審資料送件前，最多同學跟家長焦慮的問題都是：「我的作品夠不夠多？是不是要把高一到高三的素描、水彩、電繪全部塞進去？」\n\n## 一、先決定「主軸定位」，再精選 5–7 件代表作\n\n教授在複試與書審時段，平均一份電子檔案只看 2 到 3 分鐘。如果前面 5 頁沒有讓評審看見你對**某個設計領域的好奇心與實作能力**，後面第 28 頁其實很難被看到。\n\n- **主攻視覺傳達／平面設計**：放 1 個完整品牌或專題識別、1 組字體或海報實驗，再搭配手繪分鏡與排版修正脈絡。\n\n- **主攻工業產品／建築與空間**：一定要保留最初的草圖（Thumbnails）、尺寸比例修改理由與立體模型試作紀錄。\n\n## 二、每一件作品都要回答「為什麼這樣改」\n\n\u003e 重點提醒：不要只放最後完稿美圖！把你遇到瓶頸、老師給建議、自己做第二次修改的對照放上去，最能展現跨入大學後的可塑性。\n\n## 三、字級、留白與檔案體積就是你的第一張名片\n\n很多同學內容很棒，卻在排版時讓文字密密麻麻壓在圖片上，或匯出超過招生系統上傳上限的 80MB PDF。把這三點做好，審查委員第一眼就會覺得你有基本設計素養：\n\n- 內文版面維持清楚網格與適度留白，重點字級在平板與筆電上不須放大即可閱讀。\n\n- 每件作品加上 60–90 字的「創作緣起、限制條件、最終解法」短說明。\n\n[!TIP] 送件前檢核：用手機與電腦各開一次最終匯出檔，確認頁碼順序、超連結、圖說與簡章規定的檔案格式及容量限制完全吻合。", "images": ["assets/posts/116-portfolio-three-principles-cover.jpg"], "relatedSchoolIds": [6, 20, 13]}, {"id": "art-20261210-02", "slug": "116-dual-track-exam-strategy", "title": "統測自主選考 × 學測術科雙軌怎麼配？高三美術設計生志願佈局全解析", "subtitle": "看懂設計群專一／專二核心考點與普大四技雙棲策略，不再為選組焦慮", "excerpt": "116 學年度起統測全面推動自主選考，同時許多普大與科大都開放雙軌申請。站長教你用「夢想・主攻・穩健」三層配置找出最適合自己的進攻路線。", "category": "考科與志願策略", "tags": ["116統測自主選考", "學測術科", "四技申請", "志願配置"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-10", "updatedAt": "2026-12-10", "readingMinutes": 5, "coverImage": "assets/posts/116-dual-track-exam-strategy-cover.jpg", "coverAlt": "象徵雙軌升學架構與幾何積木的設計桌面", "coverCaption": "同時理解學測術科與統測設計群制度，能為高三多留一倍選擇空間。", "igQuote": "雙軌不是增加兩倍壓力，而是替自己的天賦多留一條不後悔的賽道。", "body": "不少高職設計群同學考慮跨考一般大學，而普通高中生也有越來越多人在「四技個人申請」填選臺科大、北科大、雲科大或實踐大學等設計名校。\n\n## 看懂「雙軌交集校系」的真實意義\n\n在**藝途大展**收錄的全台 75 所大專校院、185 個美術設計相關校系中，超過半數同時接受不同升學管道進入同一所系所。建議先到站內「考科模擬」勾選你目前最有把握的科目，再回頭比對目標科系的參採重點。\n\n- **普通高中生跨投四技**：留意學測國文、英文與數學的採計倍率，不須另考統測也能透過「四技申請入學」跨足優質設計科技大學。\n\n- **高職設計群同學**：雖然 116 統測開放自主選考（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考），但若鎖定國立設計科大甄選或聯登，**國英數與專一、專二完整應試依然最穩健**。\n\n## 用三層結構排出「可進可退」的志願討論表\n\n\u003e 志願配置口訣：把「我的志願」整理成 2 個夢想校系、3 個主攻校系、2 個穩健保底校系，先求安全上岸再追求極限突破。\n\n[!TIP] 親子與師生會議時，可直接在本網站匯出 CSV 或列印討論表，逐項核對各校系當年度最新簡章倍率與二階面試／實作日期是否撞期。", "images": ["assets/posts/116-dual-track-exam-strategy-cover.jpg"], "relatedSchoolIds": [11, 34, 22]}, {"id": "art-20261208-03", "slug": "ai-era-design-career-parents-guide", "title": "給高中職師長與家長：AI 時代讀美術設計還有前途嗎？看懂 7 大領域真實出路", "subtitle": "從品牌視覺、互動 UI/UX 到空間時尚，會定義問題與審美整合的人才反而更搶手", "excerpt": "生成式 AI 讓畫圖變快了，但也讓家長更擔心孩子未來出路。站長從台灣設計產業第一線視角拆解 7 大領域真實工作樣貌與家長陪跑指南。", "category": "師長與家長專欄", "tags": ["親子溝通", "AI設計趨勢", "設計職涯", "7大領域"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-08", "updatedAt": "2026-12-08", "readingMinutes": 5, "coverImage": "assets/posts/ai-era-design-career-parents-guide-cover.jpg", "coverAlt": "明亮現代台灣創意設計工作室空間與打樣模型", "coverCaption": "現代設計早就不只是單純手繪，而是跨媒介與跨團隊的問題解決能力。", "igQuote": "AI 能在一秒生出 10 張圖，但只有懂人性與文化脈絡的設計師，知道哪一張能解決真實問題。", "body": "每次跟家長談到孩子想唸美術或設計科系，最常聽見的第一句關心就是：「現在 AI 這麼厲害，以後學設計會不會找不到工作？」\n\n## AI 取代的是「純代工製圖」，放大的是「企劃與整合力」\n\n如果大學四年的訓練只停在重複臨摹技法，確實容易被生成工具追上；但台灣目前無論**互動新媒（UI/UX）**、**工業工藝**、**空間時尚策展**或**商業品牌視覺**，企業真正搶手的核心能力在於：**理解使用者的痛點、整合商業與工程限制、做出負責任的審美判斷。**\n\n\u003e 給家長的一句話：支持孩子學設計，同時提醒他多看展覽、多觀察生活細節，並練習把設計想法用清楚的口語講給非設計背景的人聽——這會是他一輩子的職場護城河。\n\n## 建議家長陪跑時可以做的 3 件小事\n\n- 一起打開站內「領域與職涯」，分清楚孩子興趣偏重「純藝術創作」還是「商業／互動應用」。\n\n- 共同檢視「國立／市立／私立」與北中南各地區生活費差異，提早盤點家庭支持資源。\n\n- 讀簡章與陪伴選填志願時，可開啟右上角「**A+ 舒適大字**」，用輕鬆不施壓的方式跟孩子一起核對重要考試日程。", "images": ["assets/posts/ai-era-design-career-parents-guide-cover.jpg"], "relatedSchoolIds": [3, 16, 23]}];
-    let DEFAULT_AUTHOR = {"name": "TOM CHEN", "roleTitle": "藝途大展站長 · 美術設計升學觀察與平台建置者", "tagline": "幫每一位想走美術與設計的孩子，和陪伴他們的師長家長，先把路看清楚再勇敢出發。", "location": "台灣", "avatarImage": "", "avatarAlt": "TOM CHEN 站長與藝途大展品牌識別", "bioParagraphs": ["大家好，我是「藝途大展」的發起與維護站長 TOM CHEN。製作這個平台的起心動念很單純：每年看到對繪畫、視覺、動畫、空間或產品設計懷抱熱情的高中職同學，常在「普通高中學測術科」與「高職統測設計群自主選考」交錯的規則裡感到迷惘，而老師與家長也常得翻找十幾個不同網站才能拼湊出完整輪廓。", "我希望把冷冰冰、四散各地的校系簡章與制度資訊，整理成高中職學生滑手機就看得懂、師長輔導能一秒並排比較、家長能用舒適大字安心陪跑的公開免費導航工具。", "除了持續更新全台大專校院美術與設計相關校系資料庫與 116 雙軌時程，我也會在「站長觀點」專區不定期分享作品集準備盲點、雙軌選組邏輯與設計產業第一線的觀察筆記。"], "expertise": ["116 雙軌考招資訊整合", "高中職美術設計升學引導", "作品集與備審架構檢視", "UX 資訊設計與互動工具建置"], "philosophy": [{"badge": "公開透明", "title": "資料查核有憑有據", "desc": "所有校系、時程與考科規則皆清楚標注時效與官方來源，讓師生與家長在做重大升學決定前，永遠知道該回哪一個官方單位複核。"}, {"badge": "雙軌並重", "title": "高中高職同樣被看見", "desc": "不偏廢普通高中或技術型高中任何一方，完整並列普大、藝大與科技大學的 7 大美術設計領域，打破體系資訊落差。"}, {"badge": "親子共議", "title": "從焦慮轉為具體對話", "desc": "透過「夢想・主攻・穩健」志願配置與舒適大字模式，讓孩子與師長、父母能坐下來討論具體且安心的升學清單。"}], "milestones": [{"period": "第 1 階段", "title": "整合全台美術設計雙軌校系資料庫", "desc": "收錄跨台灣北、中、南、東與離島 75 所大專校院、185 個美術與設計相關科系組別，並建立 7 大創作／設計領域分類。"}, {"period": "第 2 階段", "title": "推出 116 自主選考模擬器與角色引導", "desc": "針對 116 學年度統測設計群自主選考與學測術科推出模擬檢核，加入學生／老師／家長三視角切換、新手教學與無障礙大字體驗。"}, {"period": "第 3 階段", "title": "開設「站長觀點」與社群分享知識庫", "desc": "新增原創長文專欄、FB／LINE 獨立圖文預覽頁與 IG 限動／貼文圖卡產生器，讓優質升學觀點能輕鬆分享到親師生社群。"}], "contactEmail": "tom77777tw@gmail.com", "socialLinks": {"facebook": "", "instagram": "", "line": "", "threads": "", "website": "https://tom77777tw-dotcom.github.io/yitu/"}, "collaborationNote": "若您是高中職輔導室教師、設計群科老師、大學端系所夥伴或熱心家長，發現校系更名或新資訊、或有希望站長深入解析的主題，都歡迎隨時來信告訴我。", "updatedAt": "2026-12-12"};
+    let DEFAULT_ARTICLES = [{"id": "art-20261212-04", "slug": "design-art-paths-career-benchmark", "title": "高中想走設計藝術：普通高中與技職怎麼選？114–115 年官方統計與就業薪資完整對標", "subtitle": "純藝術與應用設計兩條路差在哪？從統測與學測數據、雙軌報考管道到 104 / 主計總處實證薪資一次看懂", "excerpt": "藝術學門僅佔全台畢業生約 2%，115 學年四技商管名額 7,686 人、藝術群僅 772 人相差近 10 倍，設計群名額則逾 3,800 人。整理教育部、統測中心、104 與主計總處最新對標數據與 3 張互動圖表。", "category": "升學趨勢", "tags": ["普高vs技職", "升學統計", "就業薪資", "雙軌選考", "數據圖表"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": true, "customStaticHtml": true, "publishedAt": "2026-12-12", "updatedAt": "2026-12-12", "readingMinutes": 12, "coverImage": "assets/posts/design-art-paths-career-benchmark-cover.jpg", "coverAlt": "左手素描水彩與右手建築工業設計製圖工具俯拍對照桌面", "coverCaption": "純藝術創作與應用設計製圖在訓練媒材、考招管道與產業落點上有著截然不同的光譜。", "igQuote": "115 四技商管名額 7,686 人 vs 藝術群 772 人，設計群卻穩居 3,800+ 名額。先分清「純藝術」還是「應用設計」，再決定選組與作品集方向。", "body": "這是一份針對**想走「設計」與「藝術」的高中職生、家長與老師**整理的最新官方統計與職場薪資對標報告。很多同學在高一選組時容易把「純藝術」和「應用設計」混為一談，其實兩者的報考管道、名額規模與畢業後的薪資分布差異相當大。\n\n## 核心數據結論先看（114–115 學年度）\n\n- **藝術學門畢業生比例**：全國僅約 **2%**（與多數人以為滿街都是美術系的直覺相反）。\n- **技職商管 vs 藝術群名額落差**：115 學年四技二專日間部商管群（不含資管）名額達 **7,686 人**，藝術群僅 **772 人**，相差近 **10 倍**。\n- **技職設計群規模穩定**：114 學年大專設計學群約 **105 校**，技職四技二專設計群名額超過 **3,800 人**。\n- **藝術＆設計大學畢業起薪**：114 年教育部／主計總處／104 對標顯示，設計相關科系初任薪資中位數約 **3.4–3.8 萬元**；UI/UX 與數位產品設計師第 3 年起可達 **4.5–6.5 萬元以上**。\n\n## 兩條路到底差在哪？\n\n1. **純藝術創作路徑（美術／書畫／雕塑／新媒體／音樂表演）**：強調個人創作語彙、作品集與術科聯招分數（素描、水彩、創意表現、彩繪技法、水墨書畫），主要走**普大個人申請／繁星／分發**，代表校系如臺藝大美術系、北藝大美術系。\n2. **應用設計路徑（視傳／工設／建築空間／數位媒體／互動設計）**：強調使用者需求、商業溝通、品牌或產品實作能力；**技職統測設計群**與**普大申請／四技申請**皆是核心管道，代表校系如臺科大設計系、北科大工業設計系、雲科大視傳系、臺藝大視傳系。\n\n## 給高一～高三生的 4 項行動檢核表\n\n1. **先做作品集基礎件（6–8 件有主題脈絡的原創作品）**：比單純考前衝刺一張靜物素描更有說服力。\n2. **高一／高二先試水溫**：高職生務必運用「116 統測自主選考＋普大四技申請」雙軌；普高生若喜歡視覺設計、動畫或產品，也可以評估**四技申請（採學測 4 科，不必加考統測專二）**。\n3. **跨領域搭配 AI 與數位工具**：能把生成式 AI 當作草圖探索與提案加速工具，並懂得使用者測試與視覺系統設計的人，職場議價力明顯高於純繪圖代工。\n4. **填志願前逐校核對簡章**：務必確認採計的是學測國英、統測專一／專二（基本設計＋圖學／麥克筆／造形），或是大學術科聯招項目。\n\n\u003e 📊 **完整數據圖表與 20+ 筆官方來源對照**：請點擊上方綠色「開啟完整互動圖表與表格專頁」按鈕，即可瀏覽包含 **3 張動態 SVG 統計圖表（純藝術歷年趨勢、設計群雙軌名額、藝術與設計薪資落差）**、完整升學時間軸與詳細來源摺疊清單的完整專題頁。", "images": ["assets/posts/design-art-paths-career-benchmark-cover.jpg"], "relatedSchoolIds": [5, 6, 11, 13, 34, 1]}, {"id": "art-20261212-01", "slug": "116-portfolio-three-principles", "title": "116 設計升學作品集怎麼準備？站長給高中職生的 3 個關鍵心法", "subtitle": "比起堆砌 30 件作品，教授更想看見你的思考脈絡與問題解決過程", "excerpt": "許多同學高三下才急著把歷年作業拼成一本作品集，卻忽略審查委員平均只花 2 至 3 分鐘翻閱。這篇整理站長最常提醒學生與家長的 3 個排版與選件核心原則。", "category": "作品集與備審", "tags": ["作品集", "備審資料", "116升學", "統測甄選", "個人申請"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-12", "updatedAt": "2026-12-12", "readingMinutes": 4, "coverImage": "assets/posts/116-portfolio-three-principles-cover.jpg", "coverAlt": "設計系學生整理作品集草圖與色票的工作桌面", "coverCaption": "把設計演進的草圖與色票收斂脈絡整理清楚，比只擺成品照更有說服力。", "igQuote": "作品集不是「畫得多好看」的比賽，而是讓教授 3 分鐘看懂你如何思考設計問題。", "body": "每年 3 到 5 月備審資料送件前，最多同學跟家長焦慮的問題都是：「我的作品夠不夠多？是不是要把高一到高三的素描、水彩、電繪全部塞進去？」\n\n## 一、先決定「主軸定位」，再精選 5–7 件代表作\n\n教授在複試與書審時段，平均一份電子檔案只看 2 到 3 分鐘。如果前面 5 頁沒有讓評審看見你對**某個設計領域的好奇心與實作能力**，後面第 28 頁其實很難被看到。\n\n- **主攻視覺傳達／平面設計**：放 1 個完整品牌或專題識別、1 組字體或海報實驗，再搭配手繪分鏡與排版修正脈絡。\n\n- **主攻工業產品／建築與空間**：一定要保留最初的草圖（Thumbnails）、尺寸比例修改理由與立體模型試作紀錄。\n\n## 二、每一件作品都要回答「為什麼這樣改」\n\n\u003e 重點提醒：不要只放最後完稿美圖！把你遇到瓶頸、老師給建議、自己做第二次修改的對照放上去，最能展現跨入大學後的可塑性。\n\n## 三、字級、留白與檔案體積就是你的第一張名片\n\n很多同學內容很棒，卻在排版時讓文字密密麻麻壓在圖片上，或匯出超過招生系統上傳上限的 80MB PDF。把這三點做好，審查委員第一眼就會覺得你有基本設計素養：\n\n- 內文版面維持清楚網格與適度留白，重點字級在平板與筆電上不須放大即可閱讀。\n\n- 每件作品加上 60–90 字的「創作緣起、限制條件、最終解法」短說明。\n\n[!TIP] 送件前檢核：用手機與電腦各開一次最終匯出檔，確認頁碼順序、超連結、圖說與簡章規定的檔案格式及容量限制完全吻合。", "images": ["assets/posts/116-portfolio-three-principles-cover.jpg"], "relatedSchoolIds": [6, 20, 13]}, {"id": "art-20261210-02", "slug": "116-dual-track-exam-strategy", "title": "統測自主選考 × 學測術科雙軌怎麼配？高三美術設計生志願佈局全解析", "subtitle": "看懂設計群專一／專二核心考點與普大四技雙棲策略，不再為選組焦慮", "excerpt": "116 學年度起統測全面推動自主選考，同時許多普大與科大都開放雙軌申請。站長教你用「夢想・主攻・穩健」三層配置找出最適合自己的進攻路線。", "category": "考科與志願策略", "tags": ["116統測自主選考", "學測術科", "四技申請", "志願配置"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-10", "updatedAt": "2026-12-10", "readingMinutes": 5, "coverImage": "assets/posts/116-dual-track-exam-strategy-cover.jpg", "coverAlt": "象徵雙軌升學架構與幾何積木的設計桌面", "coverCaption": "同時理解學測術科與統測設計群制度，能為高三多留一倍選擇空間。", "igQuote": "雙軌不是增加兩倍壓力，而是替自己的天賦多留一條不後悔的賽道。", "body": "不少高職設計群同學考慮跨考一般大學，而普通高中生也有越來越多人在「四技個人申請」填選臺科大、北科大、雲科大或實踐大學等設計名校。\n\n## 看懂「雙軌交集校系」的真實意義\n\n在**藝途大展**收錄的全台 75 所大專校院、185 個美術設計相關校系中，超過半數同時接受不同升學管道進入同一所系所。建議先到站內「考科模擬」勾選你目前最有把握的科目，再回頭比對目標科系的參採重點。\n\n- **普通高中生跨投四技**：留意學測國文、英文與數學的採計倍率，不須另考統測也能透過「四技申請入學」跨足優質設計科技大學。\n\n- **高職設計群同學**：雖然 116 統測開放自主選考（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考），但若鎖定國立設計科大甄選或聯登，**國英數與專一、專二完整應試依然最穩健**。\n\n## 用三層結構排出「可進可退」的志願討論表\n\n\u003e 志願配置口訣：把「我的志願」整理成 2 個夢想校系、3 個主攻校系、2 個穩健保底校系，先求安全上岸再追求極限突破。\n\n[!TIP] 親子與師生會議時，可直接在本網站匯出 CSV 或列印討論表，逐項核對各校系當年度最新簡章倍率與二階面試／實作日期是否撞期。", "images": ["assets/posts/116-dual-track-exam-strategy-cover.jpg"], "relatedSchoolIds": [11, 34, 22]}, {"id": "art-20261208-03", "slug": "ai-era-design-career-parents-guide", "title": "給高中職師長與家長：AI 時代讀美術設計還有前途嗎？看懂 7 大領域真實出路", "subtitle": "從品牌視覺、互動 UI/UX 到空間時尚，會定義問題與審美整合的人才反而更搶手", "excerpt": "生成式 AI 讓畫圖變快了，但也讓家長更擔心孩子未來出路。站長從台灣設計產業第一線視角拆解 7 大領域真實工作樣貌與家長陪跑指南。", "category": "師長與家長專欄", "tags": ["親子溝通", "AI設計趨勢", "設計職涯", "7大領域"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-08", "updatedAt": "2026-12-08", "readingMinutes": 5, "coverImage": "assets/posts/ai-era-design-career-parents-guide-cover.jpg", "coverAlt": "明亮現代台灣創意設計工作室空間與打樣模型", "coverCaption": "現代設計早就不只是單純手繪，而是跨媒介與跨團隊的問題解決能力。", "igQuote": "AI 能在一秒生出 10 張圖，但只有懂人性與文化脈絡的設計師，知道哪一張能解決真實問題。", "body": "每次跟家長談到孩子想唸美術或設計科系，最常聽見的第一句關心就是：「現在 AI 這麼厲害，以後學設計會不會找不到工作？」\n\n## AI 取代的是「純代工製圖」，放大的是「企劃與整合力」\n\n如果大學四年的訓練只停在重複臨摹技法，確實容易被生成工具追上；但台灣目前無論**互動新媒（UI/UX）**、**工業工藝**、**空間時尚策展**或**商業品牌視覺**，企業真正搶手的核心能力在於：**理解使用者的痛點、整合商業與工程限制、做出負責任的審美判斷。**\n\n\u003e 給家長的一句話：支持孩子學設計，同時提醒他多看展覽、多觀察生活細節，並練習把設計想法用清楚的口語講給非設計背景的人聽——這會是他一輩子的職場護城河。\n\n## 建議家長陪跑時可以做的 3 件小事\n\n- 一起打開站內「領域與職涯」，分清楚孩子興趣偏重「純藝術創作」還是「商業／互動應用」。\n\n- 共同檢視「國立／市立／私立」與北中南各地區生活費差異，提早盤點家庭支持資源。\n\n- 讀簡章與陪伴選填志願時，可開啟右上角「**A+ 舒適大字**」，用輕鬆不施壓的方式跟孩子一起核對重要考試日程。", "images": ["assets/posts/ai-era-design-career-parents-guide-cover.jpg"], "relatedSchoolIds": [3, 16, 23]}];
+    let DEFAULT_AUTHOR = {"name": "TOM CHEN", "roleTitle": "藝途大展站長 · 數位教育務實工作者", "tagline": "幫每一位想走美術與設計的孩子，和陪伴他們的師長家長，先把路看清楚再勇敢出發。", "location": "台灣", "avatarImage": "", "avatarAlt": "TOM CHEN 站長照片", "bioParagraphs": ["大家好，我是「藝途大展」的發起與維護站長 TOM CHEN。", "製作這個平台的起心動念很單純：每年看到對繪畫、視覺、動畫、空間或產品設計懷抱熱情的高中職同學，對於未來感到迷惘，而老師與家長也常得翻找十幾個不同網站才能拼湊出完整輪廓。", "希望把四散各地的校系簡章與制度資訊，整理成高中職學生滑手機就看得懂、師長輔導能一秒並排比較、家長能用舒適大字安心陪跑的公開免費導航工具。", "一方面身為家長、自己一路經過設計，廣告學校畢業，開過設計公司，網路業，食衣住行，也在教育科技領域耕耘多年，做了「藝途大展」，是因為在孩子準備升學、選擇科系的關鍵時刻，我們需要一個可以坐下來一起看、一起討論的工具。", "網站以公開資料為基礎，整理美術與設計相關校系、考科、升學時程與職涯方向，目前沒有營利。孩子可以先找出自己感興趣的科系，再和家長、老師一起比較，聊聊各校系在學什麼、需要做哪些準備，以及自己想往哪個方向走。", "如果孩子想往其他更多不同大學與科系，更是祝福。\n相關學校資料還在持續更新中，許多學校也有資訊更新問題，資源有限，還請見諒。但大家可以透過相關的官方網站去查詢。這個時代愛畫畫，喜歡設計的孩子通常很有想法。", "我期待這個網站，能讓家長更聽得懂孩子的想法，也讓老師的建議更容易落到具體的選擇上。", "希望每個孩子在這個重要的時刻，都有人陪著，也能有信心說出自己想走的路。 很感恩，希望每個孩子都能踏上自己理想的人生路。", "對於家長在跟孩子討論時，也記得最重要讓孩子先說，先列。", "很重要，相信這是最重要的一步。", "藉著這個機會跟孩子討論，一個下午茶，一個放鬆的環境，輕鬆談。", "學什麼，做什麼，未來學校在哪，生活在哪，將來想做什麼，身為家長與老師們，都會支持他們。", "美術跟設計領域衍生出來的百工百業很多，有天賦是多麼幸運的事，", "願我們的孩子都能找到一個地方，追尋藝術美術的旅途 鴻圖大展。", "身為美術人，設計者，我們底子是美術跟設計，AI將再持續賦能，帶來破壞與創新，", "能想像，能手畫，親手建，再應用各種可能，讓自己與身邊的人過得好，厲害的還能影響世界，\n讓世界更好，是我們的硬底子，也是目標。", "為我們的孩子喝采，也不讓人看輕這是個貧窮的行當。", "以我們孩子的天賦為榮，感恩。", "未來除了持續更新相關資料外，我也會在「站長觀點」專區不定期分享對於教育與科技的變化與觀察研究，以及國內外的一些相關發展。"], "expertise": ["教育", "科技", "設計", "生涯與職業探索", "AI教學/應用", "PBL", "網站/APP規劃建置", "數位行銷"], "philosophy": [{"badge": "公開透明", "title": "資料查核有憑有據", "desc": "所有校系、時程與考科規則皆清楚標注時效與官方來源，讓師生與家長在做重大升學決定前，永遠知道該回哪一個官方單位複核。"}, {"badge": "雙軌並重", "title": "高中高職同樣被看見", "desc": "不偏廢普通高中或技術型高中任何一方，完整並列普大、藝大與科技大學的 7 大美術設計領域，打破體系資訊落差。"}, {"badge": "親子共議", "title": "從焦慮轉為具體對話", "desc": "透過「夢想・主攻・穩健」志願配置與舒適大字模式，讓孩子與師長、父母能坐下來討論具體且安心的升學清單。"}], "milestones": [{"period": "第 1 階段", "title": "整合全台美術設計雙軌校系資料庫", "desc": "收錄跨台灣北、中、南、東與離島 75 所大專校院、185 個美術與設計相關科系組別，並建立 7 大創作／設計領域分類。"}, {"period": "第 2 階段", "title": "推出 116 自主選考模擬器與角色引導", "desc": "針對 116 學年度統測設計群自主選考與學測術科推出模擬檢核，加入學生／老師／家長三視角切換、新手教學與無障礙大字體驗。"}, {"period": "第 3 階段", "title": "開設「站長觀點」與社群分享知識庫", "desc": "新增原創長文專欄、FB／LINE 獨立圖文預覽頁與 IG 限動／貼文圖卡產生器，讓優質升學觀點能輕鬆分享到親師生社群。"}], "contactEmail": "tom77777tw@gmail.com", "socialLinks": {"facebook": "", "instagram": "", "line": "", "threads": "", "website": "https://tom77777tw-dotcom.github.io/yitu/"}, "collaborationNote": "若您是高中職輔導室教師、設計群科老師、大學端系所夥伴或熱心家長，發現校系更名或新資訊、或有希望站長深入解析的主題，都歡迎隨時來信告訴我。", "updatedAt": "2026-12-12"};
 
     const contentState = {
       articles: [],
@@ -7811,7 +7811,9 @@
       const body = document.getElementById('artBody').value.trim() || '請於左側編輯器輸入文章內容...';
       const excerpt = document.getElementById('artExcerpt').value.trim() || body.replace(/[#>*!`\n\[\]()]/g, ' ').slice(0, 90).trim();
       const authorName = (contentState.author && contentState.author.name) || 'TOM CHEN';
+      const existingArt = (contentState.articles || []).find(a => a.id === contentState.editingArticleId);
       return {
+        customStaticHtml: Boolean(existingArt && existingArt.customStaticHtml),
         id: contentState.editingArticleId || `art-${Date.now()}`,
         slug,
         title,
@@ -8414,6 +8416,7 @@
       patMirrorEl.addEventListener('input', () => {
         const mainPat = document.getElementById('ghToken');
         if (mainPat) mainPat.value = patMirrorEl.value;
+        if (typeof syncSessionToken === 'function') syncSessionToken();
       });
     }
 
@@ -8560,33 +8563,208 @@
 
     function buildClientStaticArticleHtml(art, allPublished, au) {
       const slug = art.slug;
-      const pageUrl = CONTENT_SITE_BASE + 'posts/' + slug + '.html';
+      const pageUrl = CONTENT_SITE_BASE + 'posts/' + encodeURIComponent(slug) + '.html';
       const coverPath = art.coverImage && art.coverImage.startsWith('assets/') ? (CONTENT_SITE_BASE + art.coverImage) : (CONTENT_SITE_BASE + 'og-image.png');
       const coverSrc = art.coverImage && art.coverImage.startsWith('assets/') ? ('../' + art.coverImage) : '../og-image.png';
       const bodyResolved = renderAdminMarkdown(String(art.body || '').replace(/\]\(assets\//g, '](../assets/'));
+      const title = art.title || '藝途大展專文';
+      const sub = art.subtitle || '';
+      const excerpt = art.excerpt || sub;
+      const cat = art.category || '升學趨勢';
+      const pubDate = art.publishedAt || '2026-12-12';
+      const mins = Number(art.readingMinutes || 5);
+      const relatedIds = Array.isArray(art.relatedSchoolIds) ? art.relatedSchoolIds : [];
+      const allSchools = Array.isArray(typeof DEFAULT_SCHOOLS !== 'undefined' ? DEFAULT_SCHOOLS : []) ? DEFAULT_SCHOOLS : [];
+      const relPills = relatedIds.map(sid => {
+        const s = allSchools.find(x => Number(x.id) === Number(sid));
+        if (!s) return '';
+        return `<a class="school-pill" href="../index.html?tab=schools&q=${encodeURIComponent(s.school)}">🏫 ${escapeHtml(s.school)} · ${escapeHtml(s.dept)} →</a>`;
+      }).filter(Boolean).join('');
+      const relSection = relPills
+        ? `<div class="rel-box"><h3>相關代表校系（點擊直達校系庫）</h3><div class="school-pills">${relPills}</div></div>`
+        : '';
+      const others = (Array.isArray(allPublished) ? allPublished : []).filter(x => x && x.id !== art.id).slice(0, 3);
+      const moreCards = others.map(o => {
+        const oCov = (o.coverImage && o.coverImage.startsWith('assets/')) ? `../${o.coverImage}` : '../og-image.png';
+        return `<a class="more-card" href="./${encodeURIComponent(o.slug)}.html"><img src="${escapeHtml(oCov)}" alt="${escapeHtml(o.title)}" loading="lazy"><div class="mc-body"><span class="mc-cat">${escapeHtml(o.category || '升學趨勢')}</span><strong>${escapeHtml(o.title)}</strong><small>${escapeHtml(o.publishedAt || '')} · 約 ${Number(o.readingMinutes || 5)} 分鐘</small></div></a>`;
+      }).join('');
+      const moreSection = moreCards
+        ? `<section class="more-posts"><h2>延伸閱讀 · 更多站長觀點</h2><div class="more-grid">${moreCards}</div></section>`
+        : '';
+      const auName = (au && au.name) || 'TOM CHEN';
+      const auRole = (au && au.roleTitle) || '藝途大展站長';
+      const auBioRaw = (au && Array.isArray(au.bioParagraphs) ? au.bioParagraphs.slice(0, 2).join(' ') : '');
+      const auBio = auBioRaw.length > 180 ? `${auBioRaw.slice(0, 177)}…` : auBioRaw;
+      const auAvatar = (au && au.avatarImage)
+        ? `<img src="../${escapeHtml(au.avatarImage)}" alt="${escapeHtml(auName)}" style="width:76px;height:76px;border-radius:18px;object-fit:cover;">`
+        : `<div class="author-badge">${escapeHtml(auName.slice(0, 3))}</div>`;
       const jsonLd = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
-        headline: art.title,
-        description: art.excerpt || '',
+        headline: title,
+        description: excerpt,
         image: coverPath,
-        datePublished: art.publishedAt || '2026-12-12',
-        author: { '@type': 'Person', name: au.name || 'TOM CHEN' },
+        datePublished: pubDate,
+        author: { '@type': 'Person', name: auName },
         mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl }
       }).replace(/</g, '\\u003c');
       const clientObj = JSON.stringify({
-        slug, title: art.title, category: art.category || '站長觀點', publishedAt: art.publishedAt || '2026-12-12',
-        excerpt: art.excerpt || '', igQuote: art.igQuote || art.excerpt || '', tags: art.tags || [],
-        author: au.name || 'TOM CHEN', url: pageUrl, coverSrc, iconSrc: '../icon-192.png'
+        slug, title, subtitle: sub, category: cat, publishedAt: pubDate,
+        excerpt, igQuote: art.igQuote || excerpt, tags: art.tags || [],
+        author: auName, url: pageUrl, coverSrc, iconSrc: '../icon-192.png'
       }).replace(/</g, '\\u003c');
-      return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">` +
-        `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NKZTHRZ7');<\/script>` +
-        `<title>${escapeHtml(art.title)}｜藝途大展站長觀點</title><link rel="canonical" href="${escapeHtml(pageUrl)}"><meta name="description" content="${escapeHtml(art.excerpt || '')}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(art.title)}"><meta property="og:description" content="${escapeHtml(art.excerpt || '')}"><meta property="og:url" content="${escapeHtml(pageUrl)}"><meta property="og:image" content="${escapeHtml(coverPath)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${escapeHtml(coverPath)}"><link rel="icon" type="image/x-icon" href="../favicon.ico"><script type="application/ld+json">${jsonLd}<\/script>` +
-        `<style>body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#F6F4EF;color:#1A2822;line-height:1.78}a{color:#115643;text-decoration:none}.top{background:#FAF9F5;border-bottom:1px solid #E2DED5;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}.wrap{max-width:860px;margin:0 auto;padding:24px 16px}.box{background:#FFF;border:1px solid #E2DED5;border-radius:16px;padding:24px}figure{margin:0 0 18px;border-radius:12px;overflow:hidden;border:1px solid #E2DED5}figure img{width:100%;max-height:440px;object-fit:cover;display:block}figcaption{padding:8px;font-size:.82rem;color:#6C7B73;text-align:center}</style></head>` +
-        `<body><header class="top"><a href="../index.html"><img src="../brand-logo.png" alt="藝途大展" style="height:32px;"></a><div><a href="../index.html?tab=insights" style="margin-right:12px;font-weight:700;">← 更多站長觀點</a><a href="../index.html?tab=about" style="font-weight:700;">關於站長</a></div></header>` +
-        `<main class="wrap"><article class="box"><h1>${escapeHtml(art.title)}</h1><p style="color:#115643;font-weight:700;">${escapeHtml(art.subtitle || '')}</p><p style="color:#6C7B73;font-size:.88rem;">作者：${escapeHtml(au.name || 'TOM CHEN')} · ${escapeHtml(art.publishedAt || '')}</p>` +
-        `<figure><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(art.title)}">${art.coverCaption ? `<figcaption>${escapeHtml(art.coverCaption)}</figcaption>` : ''}</figure>` +
-        `<div>${bodyResolved}</div><hr style="border:none;border-top:1px solid #E2DED5;margin:20px 0;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener noreferrer">Facebook 分享 ↗</a> · <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(art.title)}" target="_blank" rel="noopener noreferrer">LINE 分享 ↗</a></div></article></main><script>window.__YITU_POST__=${clientObj};<\/script></body></html>`;
+      const closeScript = '</' + 'script>';
+      const closeHead = '</' + 'head>';
+      const closeBody = '</' + 'body>';
+      const closeHtml = '</' + 'html>';
+      return `<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${escapeHtml(title)}｜藝途大展 站長觀點</title>
+<meta name="description" content="${escapeHtml(excerpt)}">
+<link rel="canonical" href="${escapeHtml(pageUrl)}">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="藝途大展｜台灣美術設計升學導航">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(excerpt)}">
+<meta property="og:url" content="${escapeHtml(pageUrl)}">
+<meta property="og:image" content="${escapeHtml(coverPath)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(title)}">
+<meta name="twitter:description" content="${escapeHtml(excerpt)}">
+<meta name="twitter:image" content="${escapeHtml(coverPath)}">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NKZTHRZ7');${closeScript}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">${jsonLd}${closeScript}
+<style>
+:root{--bg:#F6F4EF;--surface:#FFFFFF;--surface2:#EFECE5;--ink:#1A2822;--muted:#46574F;--line:#E2DED5;--forest:#176B54;--forest-soft:#E9F5F0;--coral:#D64E1B;--sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Noto Serif TC",Georgia,serif;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,244,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:64px;}
+.topbar-in{max-width:960px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;}
+.brand img{height:38px;width:auto;}
+.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.navbtn{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);}
+.navbtn.primary{background:var(--forest);border-color:var(--forest);color:#fff;}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px;}
+.breadcrumb{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;}
+.breadcrumb a{color:var(--forest);text-decoration:none;font-weight:600;}
+.hero-cat{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--forest-soft);color:var(--forest);font-size:13px;font-weight:700;margin-bottom:10px;}
+h1{font-family:var(--serif);font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 12px;}
+.sub{font-size:18px;color:var(--muted);margin:0 0 14px;line-height:1.65;}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+.cover{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 20px;background:#EAE5DC;}
+.cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;}
+.cover figcaption{padding:10px 16px;font-size:12px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;margin:0 0 24px;border-radius:14px;background:#fff;border:1px solid var(--line);}
+.share-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.share-btn.line{background:#06C755;border-color:#06C755;color:#fff;}
+.share-btn.fb{background:#1877F2;border-color:#1877F2;color:#fff;}
+.share-btn.threads{background:#111;border-color:#111;color:#fff;}
+.share-btn.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);border-color:transparent;color:#fff;}
+.prose{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px;font-size:17px;line-height:1.9;}
+.prose h2{font-family:var(--serif);font-size:23px;margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--forest-soft);}
+.prose h3{font-size:19px;margin:20px 0 10px;}
+.prose blockquote{margin:18px 0;padding:14px 18px;background:var(--forest-soft);border-left:4px solid var(--forest);border-radius:0 12px 12px 0;}
+.rel-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:24px;}
+.rel-box h3{margin:0 0 10px;font-size:14px;color:var(--forest);}
+.school-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.school-pill{display:inline-flex;padding:6px 12px;border-radius:999px;background:var(--forest-soft);color:var(--forest);font-size:13px;font-weight:700;text-decoration:none;}
+.author-box{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:28px 0;}
+.author-badge{width:76px;height:76px;border-radius:18px;background:var(--forest);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.author-box h3{margin:0 0 6px;font-size:18px;}
+.author-box p{margin:0 0 10px;font-size:14px;color:var(--muted);}
+.more-posts{margin-top:32px;}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.more-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);}
+.more-card img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.more-card .mc-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.more-card .mc-cat{font-size:11px;font-weight:700;color:var(--coral);}
+.site-footer{border-top:1px solid var(--line);background:#EFECE5;padding:24px 20px;text-align:center;font-size:13px;color:var(--muted);}
+.site-footer a{color:var(--forest);font-weight:700;text-decoration:none;margin:0 8px;}
+.ig-modal{position:fixed;inset:0;z-index:100;background:rgba(18,28,24,.72);display:none;align-items:center;justify-content:center;padding:16px;}
+.ig-modal.open{display:flex;}
+.ig-dialog{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:18px;padding:18px 20px;}
+#igCanvas{width:100%;max-height:56vh;object-fit:contain;border-radius:12px;border:1px solid var(--line);}
+@media(max-width:720px){.prose{padding:20px 18px;}.more-grid{grid-template-columns:1fr;}.author-box{grid-template-columns:1fr;}}
+</style>
+${closeHead}
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NKZTHRZ7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><img src="../brand-logo.png" alt="藝途大展"><span>藝途大展 · 站長觀點</span></a>
+    <nav class="navlinks">
+      <a class="navbtn" href="../index.html?tab=insights">← 返回文章專區</a>
+      <a class="navbtn" href="../index.html?tab=about">認識站長</a>
+      <a class="navbtn primary" href="../index.html?tab=schools">探索全台校系</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="breadcrumb"><a href="../index.html">首頁</a><span>›</span><a href="../index.html?tab=insights">站長觀點</a><span>›</span><span>${escapeHtml(cat)}</span></div>
+  <span class="hero-cat">${escapeHtml(cat)}</span>
+  <h1>${escapeHtml(title)}</h1>
+  ${sub ? `<p class="sub">${escapeHtml(sub)}</p>` : ''}
+  <div class="meta"><span>✍ ${escapeHtml(auName)}</span><span>📅 ${escapeHtml(pubDate)}</span><span>⏱ 約 ${mins} 分鐘閱讀</span></div>
+  <figure class="cover"><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(art.coverAlt || title)}">${art.coverCaption ? `<figcaption>${escapeHtml(art.coverCaption)}</figcaption>` : ''}</figure>
+  <div class="share-bar">
+    <span style="font-size:13px;font-weight:700;">📤 分享文章：</span>
+    <button type="button" class="share-btn line" onclick="shareLine()">LINE</button>
+    <button type="button" class="share-btn fb" onclick="shareFb()">Facebook</button>
+    <button type="button" class="share-btn threads" onclick="shareThreads()">Threads</button>
+    <button type="button" class="share-btn ig" onclick="openIgModal()">IG 圖卡</button>
+    <button type="button" class="share-btn" onclick="copyShareUrl()">🔗 複製網址</button>
+  </div>
+  <article class="prose">${bodyResolved}</article>
+  ${relSection}
+  <section class="author-box">${auAvatar}<div><h3>${escapeHtml(auName)} · ${escapeHtml(auRole)}</h3><p>${escapeHtml(auBio)}</p><a class="navbtn" href="../index.html?tab=about">查看完整站長介紹 →</a></div></section>
+  ${moreSection}
+</main>
+<footer class="site-footer">
+  <div>© 2026 藝途大展｜台灣美術設計升學導航 · ${escapeHtml(auName)}</div>
+  <div style="margin-top:8px;"><a href="../index.html">首頁</a><a href="../index.html?tab=insights">站長觀點</a><a href="../index.html?tab=schools">校系庫</a><a href="https://forms.gle/HydWSkbAQyGvpzgY7" target="_blank" rel="noopener noreferrer">意見回饋</a></div>
+</footer>
+<div class="ig-modal" id="igModal"><div class="ig-dialog"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>IG 圖卡生成</strong><button type="button" class="share-btn" onclick="document.getElementById('igModal').classList.remove('open')">✕ 關閉</button></div><div style="display:flex;gap:8px;margin-bottom:10px;"><button type="button" class="share-btn" onclick="renderIgCard('story')">9:16 限動</button><button type="button" class="share-btn" onclick="renderIgCard('post')">4:5 貼文</button></div><canvas id="igCanvas" width="1080" height="1920"></canvas><div style="text-align:right;margin-top:10px;"><button type="button" class="share-btn ig" onclick="downloadIgCard()">⬇ 下載圖卡</button></div></div></div>
+<script>
+const POST_META = ${clientObj};
+window.__YITU_POST__ = POST_META;
+function shareLine(){window.open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(POST_META.url),'_blank','noopener,noreferrer');}
+function shareFb(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(POST_META.url),'_blank','noopener,noreferrer');}
+function shareThreads(){window.open('https://www.threads.net/intent/post?text='+encodeURIComponent(POST_META.title+' '+POST_META.url),'_blank','noopener,noreferrer');}
+function copyShareUrl(){navigator.clipboard?.writeText(POST_META.url).then(()=>alert('已複製文章連結！'));}
+let currentIgRatio='story';
+function openIgModal(){document.getElementById('igModal').classList.add('open');renderIgCard(currentIgRatio);}
+function renderIgCard(ratio){
+  currentIgRatio=ratio==='post'?'post':'story';
+  const c=document.getElementById('igCanvas');const w=1080;const h=currentIgRatio==='post'?1350:1920;
+  c.width=w;c.height=h;const ctx=c.getContext('2d');
+  ctx.fillStyle='#F6F4EF';ctx.fillRect(0,0,w,h);ctx.fillStyle='#176B54';ctx.fillRect(0,0,w,28);
+  ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#E2DED5';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(64,84,w-128,h-168,36);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#176B54';ctx.font='700 30px "Noto Sans TC",sans-serif';ctx.fillText('藝途大展 · '+POST_META.category,112,178);
+  ctx.fillStyle='#1A2822';ctx.font='800 52px "Noto Serif TC",sans-serif';
+  let y=276,line='';for(const ch of Array.from(POST_META.title)){const t=line+ch;if(ctx.measureText(t).width>w-224&&line){ctx.fillText(line,112,y);y+=76;line=ch;}else line=t;}
+  if(line)ctx.fillText(line,112,y);
+  ctx.fillStyle='#46574F';ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillText('✍ '+POST_META.author+' · '+POST_META.publishedAt,112,h-140);
+}
+function downloadIgCard(){const a=document.createElement('a');a.download='yitu-${escapeHtml(slug)}-'+currentIgRatio+'.png';a.href=document.getElementById('igCanvas').toDataURL('image/png');a.click();}
+${closeScript}
+${closeBody}
+${closeHtml}`;
     }
 
     /* ---- Atomic Commit via GitHub Git Data API ---- */
@@ -8697,6 +8875,7 @@
         treeItems.push({ path: 'sitemap.xml', mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(sitemapPayload)) });
 
         for (const art of published) {
+          if (art.customStaticHtml && existingPaths.has(`posts/${art.slug}.html`)) continue;
           const postHtml = buildClientStaticArticleHtml(art, published, finalAuthor);
           treeItems.push({ path: `posts/${art.slug}.html`, mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(postHtml)) });
         }
