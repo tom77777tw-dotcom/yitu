@@ -1116,6 +1116,241 @@
         padding: 22px 18px 18px;
       }
     }
+
+    /* =========================================================
+       V2: 站長觀點文章、圖片上傳、關於站長編輯與強制預覽上架閘道
+    ========================================================= */
+    .toast { z-index: 120; }
+    .backdrop { z-index: 115; }
+
+    .mobile-v2-strip {
+      display: none;
+    }
+
+    .dropzone-box {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-rail);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .dropzone-box:hover,
+    .dropzone-box.dragover {
+      border-color: var(--tvet);
+      background: var(--tvet-soft);
+    }
+
+    .md-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 7px 8px;
+      background: var(--surface-rail);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    .md-toolbar + .textarea {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    .admin-prose {
+      color: var(--ink);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .admin-prose h2 {
+      margin: 18px 0 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      padding-left: 10px;
+      border-left: 4px solid var(--tvet);
+    }
+    .admin-prose h3 {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--tvet-ink);
+    }
+    .admin-prose p { margin: 0 0 10px; }
+    .admin-prose ul { margin: 0 0 12px; padding-left: 20px; }
+    .admin-prose blockquote {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: var(--tvet-soft);
+      border-left: 4px solid var(--tvet);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 600;
+    }
+    .admin-prose .tip-box {
+      margin: 10px 0;
+      padding: 10px 13px;
+      background: var(--ochre-bg);
+      border: 1px solid var(--ochre-border);
+      border-radius: var(--radius-sm);
+      color: var(--ochre-ink);
+      font-size: 0.86rem;
+    }
+    .admin-prose figure {
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-rail);
+    }
+    .admin-prose figure img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .admin-prose figcaption {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .dynamic-row-card {
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .prepublish-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(26, 40, 34, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .prepublish-modal-backdrop.open {
+      display: flex;
+    }
+    .prepublish-dialog {
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .prepublish-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-rail);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prepublish-tabs {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .prepublish-body {
+      padding: 20px;
+      overflow-y: auto;
+      min-height: 0;
+      flex: 1;
+    }
+    .prepublish-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-rail);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fb-sim-card {
+      border: 1px solid #DADDE1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .fb-sim-card img {
+      width: 100%;
+      aspect-ratio: 1.91 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .line-sim-stage {
+      background: #8CABD9;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    .line-sim-bubble {
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 310px;
+      margin-left: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .line-sim-bubble img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .code-manifest-box {
+      width: 100%;
+      background: #1A2822;
+      color: #E9F5F0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    @media (max-width: 1023px) {
+      .mobile-v2-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 8px 14px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .prepublish-body { padding: 14px; }
+    }
+
   </style>
 </head>
 <body class="is-locked">
@@ -1255,6 +1490,37 @@
         </button>
       </nav>
 
+
+      <div class="rail-section-label">站長觀點與關於站長</div>
+      <nav class="rail-nav" aria-label="站長專欄與個人簡介管理">
+        <button type="button" class="rail-item" data-view="article-editor">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>新增／編輯文章</span>
+          </span>
+        </button>
+        <button type="button" class="rail-item" data-view="articles">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>文章列表管理</span>
+          </span>
+          <span class="rail-count tabular" id="railArticlesCount">3</span>
+        </button>
+        <button type="button" class="rail-item" data-view="author">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>編輯關於站長</span>
+          </span>
+        </button>
+        <button type="button" class="rail-item" data-view="content-publish">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>內容預覽與上架</span>
+          </span>
+          <span class="rail-count is-accent tabular" id="railContentDiffCount">0</span>
+        </button>
+      </nav>
+
       <div class="draft-status-card" id="railDraftCard">
         <div style="font-weight:800;color:var(--ink);">草稿暫存狀態</div>
         <div id="railDraftSummary" style="color:var(--ink-2);">目前與線上基準 185 筆一致</div>
@@ -1300,6 +1566,14 @@
           <button type="button" class="btn sm danger" id="mobileLockBtn" aria-label="鎖定後台" title="鎖定後台">🔒</button>
         </div>
       </header>
+
+
+      <div class="mobile-v2-strip" aria-label="站長專欄後台捷徑">
+        <button type="button" class="btn sm forest" onclick="switchView('article-editor')">＋ 寫文章</button>
+        <button type="button" class="btn sm" onclick="switchView('articles')">文章清單 (<span id="mobArticlesCount">3</span>)</button>
+        <button type="button" class="btn sm" onclick="switchView('author')">關於站長</button>
+        <button type="button" class="btn sm primary" onclick="switchView('content-publish')">預覽＆上架</button>
+      </div>
 
       <main class="main-wrap">
         <!-- 1. Editor View (Add / Edit School + Live Preview) -->
@@ -1786,6 +2060,387 @@
             </div>
           </div>
         </section>
+
+        <!-- PANEL 6: Article Editor (站長觀點文章編輯＋圖片壓縮上傳) -->
+        <section id="view-article-editor" class="panel" aria-labelledby="artEditorHeading">
+          <div class="sec-head">
+            <h2 id="artEditorHeading">新增與編輯「站長觀點」文章</h2>
+            <span class="tag tag-tvet tabular" id="artEditorTotalTag">目前文章：3 篇</span>
+          </div>
+
+          <div class="mode-banner is-create" id="artModeBanner">
+            <span id="artModeBannerText">＋ 新增文章模式（編輯完成後須經預覽確認才可正式上架）</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="artCancelEditBtn" style="display:none;">取消編輯，切回新增模式</button>
+              <button type="button" class="btn sm subtle" onclick="switchView('articles')">查看文章列表 →</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <form class="card" id="articleForm" novalidate>
+              <h3>1. 文章標題、分類與社群摘要</h3>
+              <div class="field">
+                <label for="artTitle"><span>文章標題 <span class="req-dot">*</span></span><span class="field-hint">建議 16–36 字，將用於網頁與 FB/LINE 卡片標題</span></label>
+                <input id="artTitle" class="input" type="text" placeholder="例：116 設計升學作品集怎麼準備？" required>
+              </div>
+              <div class="field">
+                <label for="artSubtitle"><span>副標題（選填）</span></label>
+                <input id="artSubtitle" class="input" type="text" placeholder="一句話點出這篇文章要解決的痛點...">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="artSlug"><span>網址代稱 Slug <span class="req-dot">*</span></span><span class="field-hint">僅小寫英文、數字與連字號</span></label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="artSlug" class="input" type="text" placeholder="2026-12-12-insight-01" required>
+                    <button type="button" class="btn sm" id="artGenSlugBtn">自動生成</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="artCategory"><span>文章分類 <span class="req-dot">*</span></span></label>
+                  <select id="artCategory" class="select">
+                    <option value="升學趨勢">升學趨勢</option>
+                    <option value="作品集與備審">作品集與備審</option>
+                    <option value="考科與志願策略">考科與志願策略</option>
+                    <option value="設計職涯觀察">設計職涯觀察</option>
+                    <option value="師長與家長專欄">師長與家長專欄</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="artPublishedAt"><span>發布日期</span></label>
+                  <input id="artPublishedAt" class="input" type="date">
+                </div>
+                <div class="field">
+                  <label for="artStatus"><span>發布狀態</span></label>
+                  <select id="artStatus" class="select">
+                    <option value="published">已發布（公開於前台與產出分享頁）</option>
+                    <option value="draft">草稿（僅後台保留，不公開）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="artTags"><span>標籤（以逗號分隔）</span></label>
+                  <input id="artTags" class="input" type="text" placeholder="作品集, 116升學, 統測甄選">
+                </div>
+                <div class="field" style="display:flex;align-items:flex-end;padding-bottom:6px;">
+                  <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+                    <input type="checkbox" id="artPinned" style="width:17px;height:17px;accent-color:var(--hs);">
+                    <span>設為精選置頂文章</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="artExcerpt"><span>FB / LINE 分享摘要（Meta Description / OG）</span><span class="field-hint tabular" id="artExcerptCount">0 字（建議 50–110 字）</span></label>
+                <textarea id="artExcerpt" class="textarea" style="min-height:74px;" placeholder="寫一段精簡摘要，貼到 Facebook 與 LINE 時會呈現於縮圖下方..."></textarea>
+              </div>
+              <div class="field">
+                <label for="artIgQuote"><span>Instagram 圖卡亮點金句</span></label>
+                <input id="artIgQuote" class="input" type="text" placeholder="將自動繪製進 9:16 限動與 4:5 貼文圖卡重點框內">
+              </div>
+
+              <h3 style="margin-top:16px;">2. 基本封面圖片上傳（瀏覽器端自動壓縮）</h3>
+              <div class="dropzone-box" id="artCoverDropzone" tabindex="0" role="button" aria-label="點擊或拖拉上傳文章封面圖片">
+                <input type="file" id="artCoverFileInput" accept="image/*" style="display:none;">
+                <strong style="display:block;font-size:0.9rem;color:var(--tvet-ink);">點擊選擇封面圖，或直接拖拉圖片至此</strong>
+                <span class="field-hint">自動等比縮放並壓縮為 ≤ 1200px JPEG（確保 FB / LINE 爬蟲穩定抓取），草稿安全暫存於瀏覽器 IndexedDB</span>
+              </div>
+              <div id="artCoverMetaPanel" style="display:none;margin-top:10px;background:var(--surface-rail);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span class="tag tag-tvet tabular" id="artCoverStatsBadge">封面圖已就緒</span>
+                  <button type="button" class="btn sm danger" id="artRemoveCoverBtn">移除封面圖</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="artCoverAlt"><span>替代文字（SEO / 無障礙）</span></label>
+                    <input id="artCoverAlt" class="input" type="text" placeholder="簡述封面圖片內容">
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="artCoverCaption"><span>圖片下方說明文字（圖說）</span></label>
+                    <input id="artCoverCaption" class="input" type="text" placeholder="選填圖說">
+                  </div>
+                </div>
+              </div>
+
+              <h3 style="margin-top:16px;">3. 文章內文編寫與基本圖片插入</h3>
+              <div class="field">
+                <label for="artBody"><span>正文內容（Markdown ＋ 圖片插入）</span></label>
+                <div class="md-toolbar" role="toolbar" aria-label="文章排版工具列">
+                  <button type="button" class="btn sm subtle" data-art-md="h2">H2 小標</button>
+                  <button type="button" class="btn sm subtle" data-art-md="h3">H3 次標</button>
+                  <button type="button" class="btn sm subtle" data-art-md="bold">粗體</button>
+                  <button type="button" class="btn sm subtle" data-art-md="quote">引言</button>
+                  <button type="button" class="btn sm subtle" data-art-md="list">清單</button>
+                  <button type="button" class="btn sm subtle" data-art-md="tip">提醒框</button>
+                  <button type="button" class="btn sm subtle" data-art-md="link">連結</button>
+                  <button type="button" class="btn sm forest" id="artInsertImgBtn">📷 上傳內文圖片</button>
+                  <input type="file" id="artInlineImgInput" accept="image/*" style="display:none;">
+                </div>
+                <textarea id="artBody" class="textarea" style="min-height:220px;" placeholder="輸入文章正文..."></textarea>
+              </div>
+
+              <div class="field">
+                <label for="artRelSearch"><span>關聯推薦校系（選填，可點選加入讓讀者文章內直開校系詳情）</span></label>
+                <div style="display:flex;gap:6px;margin-bottom:8px;">
+                  <input id="artRelSearch" class="input" type="search" placeholder="輸入校名或科系搜尋（例：臺藝大、實踐、北科）">
+                </div>
+                <div id="artRelResults" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
+                <div id="artRelSelected" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="artSubmitBtn">儲存文章至暫存庫</button>
+                <button type="button" class="btn forest" id="artSaveDraftBtn">存為草稿</button>
+                <button type="button" class="btn subtle" id="artResetBtn">清空重填</button>
+                <button type="button" class="btn" id="artSaveAndGoPreviewBtn">儲存並前往預覽上架 →</button>
+              </div>
+            </form>
+
+            <!-- Right Live Preview -->
+            <div class="preview-sticky">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <strong style="font-size:0.9rem;">文章編輯即時預覽</strong>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="btn sm forest" id="artPrevTabBody">全文樣貌</button>
+                    <button type="button" class="btn sm" id="artPrevTabSocial">FB / LINE</button>
+                    <button type="button" class="btn sm" id="artPrevTabIg">IG 圖卡</button>
+                  </div>
+                </div>
+                <div id="artLivePreviewSlot"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 7: Articles Management List -->
+        <section id="view-articles" class="panel" aria-labelledby="articlesListHeading">
+          <div class="sec-head">
+            <h2 id="articlesListHeading">文章列表管理（新增／編輯／置頂／刪除）</h2>
+            <span class="tag tag-tvet tabular" id="articlesResultTag">共 3 篇文章</span>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="articlesSearch" class="input" type="search" placeholder="搜尋文章標題、Slug 或標籤..." style="flex:1;min-width:210px;">
+              <select id="articlesStatusFilter" class="select" style="width:auto;min-width:130px;">
+                <option value="all">全部狀態</option>
+                <option value="published">已發布</option>
+                <option value="draft">草稿</option>
+              </select>
+              <select id="articlesCatFilter" class="select" style="width:auto;min-width:155px;">
+                <option value="all">全部分類</option>
+                <option value="升學趨勢">升學趨勢</option>
+                <option value="作品集與備審">作品集與備審</option>
+                <option value="考科與志願策略">考科與志願策略</option>
+                <option value="設計職涯觀察">設計職涯觀察</option>
+                <option value="師長與家長專欄">師長與家長專欄</option>
+              </select>
+              <button type="button" class="btn sm primary" id="articlesNewBtn">＋ 新增文章</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>文章與封面</th>
+                  <th>分類 / 狀態</th>
+                  <th>發布日 / 字數</th>
+                  <th style="text-align:right;">管理操作</th>
+                </tr>
+              </thead>
+              <tbody id="articlesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL 8: About Site Owner Editor (編輯關於站長) -->
+        <section id="view-author" class="panel" aria-labelledby="authorHeading">
+          <div class="sec-head">
+            <h2 id="authorHeading">編輯「關於站長」專屬頁面</h2>
+            <span class="tag tag-both" id="authorSavedBadge">資料同步中</span>
+          </div>
+          <p class="sec-desc">維護前台「關於站長」頁面呈現的站長簡介、頭像、核心建站理念、里程碑時間軸與聯絡／社群入口；儲存後同樣需經「預覽確認」才可正式上架。</p>
+
+          <div class="editor-split">
+            <form class="card" id="authorForm" novalidate>
+              <h3>1. 站長基本識別與頭像</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="auName"><span>站長名稱 <span class="req-dot">*</span></span></label>
+                  <input id="auName" class="input" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="auLocation"><span>所在地區</span></label>
+                  <input id="auLocation" class="input" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="auRoleTitle"><span>站長角色／職稱頭銜 <span class="req-dot">*</span></span></label>
+                <input id="auRoleTitle" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="auTagline"><span>代表標語（一句話理念）</span></label>
+                <input id="auTagline" class="input" type="text">
+              </div>
+
+              <div class="field">
+                <label><span>站長頭像／專屬圖片上傳</span><span class="field-hint">自動裁切壓縮為 480×480 JPEG；未上傳時顯示品牌標誌</span></label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <label class="btn sm forest" style="cursor:pointer;">
+                    上傳／更換站長頭像
+                    <input type="file" id="auAvatarInput" accept="image/*" style="display:none;">
+                  </label>
+                  <button type="button" class="btn sm subtle" id="auRemoveAvatarBtn">改回預設品牌標誌</button>
+                  <span class="kpi-note" id="auAvatarStatsText">目前使用預設品牌標誌</span>
+                </div>
+              </div>
+
+              <h3 style="margin-top:16px;">2. 創站初心與簡介段落</h3>
+              <div class="field">
+                <label for="auBioText"><span>自我介紹正文（空一行即可分段）</span></label>
+                <textarea id="auBioText" class="textarea" style="min-height:150px;"></textarea>
+              </div>
+              <div class="field">
+                <label for="auExpertise"><span>關注與專長領域標籤（逗號分隔）</span></label>
+                <input id="auExpertise" class="input" type="text">
+              </div>
+
+              <h3 style="margin-top:16px;">3. 核心理念卡片</h3>
+              <div id="auPhilList"></div>
+              <button type="button" class="btn sm subtle" id="auAddPhilBtn" style="margin-bottom:14px;">＋ 新增一張理念卡片</button>
+
+              <h3 style="margin-top:10px;">4. 平台歷程里程碑</h3>
+              <div id="auMileList"></div>
+              <button type="button" class="btn sm subtle" id="auAddMileBtn" style="margin-bottom:14px;">＋ 新增一筆歷程</button>
+
+              <h3 style="margin-top:10px;">5. 聯絡方式與外部社群連結（空白者前台自動隱藏）</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="auEmail"><span>聯絡信箱</span></label>
+                  <input id="auEmail" class="input" type="email">
+                </div>
+                <div class="field">
+                  <label for="auWebsite"><span>網站首頁網址</span></label>
+                  <input id="auWebsite" class="input" type="url">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="auFb"><span>Facebook 連結（選填）</span></label>
+                  <input id="auFb" class="input" type="url" placeholder="https://facebook.com/...">
+                </div>
+                <div class="field">
+                  <label for="auIg"><span>Instagram 連結（選填）</span></label>
+                  <input id="auIg" class="input" type="url" placeholder="https://instagram.com/...">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="auLine"><span>LINE 官方連結（選填）</span></label>
+                  <input id="auLine" class="input" type="url" placeholder="https://line.me/...">
+                </div>
+                <div class="field">
+                  <label for="auThreads"><span>Threads 連結（選填）</span></label>
+                  <input id="auThreads" class="input" type="url" placeholder="https://www.threads.net/...">
+                </div>
+              </div>
+              <div class="field">
+                <label for="auCollabNote"><span>教育合作與回饋邀請文字</span></label>
+                <textarea id="auCollabNote" class="textarea" style="min-height:70px;"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="auSaveBtn">儲存「關於站長」草稿變更</button>
+                <button type="button" class="btn" id="auSaveAndGoPreviewBtn">儲存並前往預覽上架 →</button>
+                <button type="button" class="btn subtle" id="auResetBtn">恢復為線上版本</button>
+              </div>
+            </form>
+
+            <!-- Right Sticky Preview -->
+            <div class="preview-sticky">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong style="font-size:0.9rem;">前台「關於站長」即時預覽</strong>
+                  <span class="tag tag-tvet">即時連動</span>
+                </div>
+                <div id="auLivePreviewSlot"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 9: Content Preview Gate & Atomic Publish (預覽確認後才可上架) -->
+        <section id="view-content-publish" class="panel" aria-labelledby="contentPublishHeading">
+          <div class="sec-head">
+            <h2 id="contentPublishHeading">站長觀點與關於站長｜預覽確認與上架發布</h2>
+          </div>
+
+          <!-- Mandatory Preview Confirmation Gate -->
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0 0 4px;">步驟一：上架前完整預覽確認（強制檢核閘道）</h3>
+                <p class="sec-desc" style="margin:0;">為避免錯字、破圖或社群分享卡顯示錯誤，「正式上架」按鈕預設鎖定。請先開啟預覽確認實景與檔案清單；確認後若再做任何修改，系統會自動重鎖要求再次預覽。</p>
+              </div>
+              <button type="button" class="btn forest" id="openPrePublishPreviewBtn">👁 開啟上架前完整預覽（4 視角檢核）</button>
+            </div>
+            <div id="previewGateBanner" class="status-box status-warn">
+              🔒 上架按鈕鎖定中：尚未完成本次草稿內容（指紋：<code id="currentSnapshotCode"></code>）之預覽確認。
+            </div>
+          </div>
+
+          <!-- Diff & File Manifest Summary -->
+          <div class="card" style="margin-bottom:16px;">
+            <h3>本次內容異動與 Atomic Commit 檔案清單</h3>
+            <div id="contentDiffSummaryBox"></div>
+          </div>
+
+          <div class="two-col">
+            <!-- Atomic Commit GitHub Publish -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">步驟二：單一 Atomic Commit 正式上架</h3>
+                <span class="tag tag-both">Git Trees API</span>
+              </div>
+              <p class="sec-desc" style="margin-bottom:12px;">
+                沿用「發布與匯入匯出」中填寫的 GitHub 帳號、Repo 與 Fine-grained PAT（亦可在此補充填寫），一次將 <code>articles.json</code>、<code>author.json</code>、各篇獨立 <code>posts/&lt;slug&gt;.html</code>、壓縮圖片與 <code>sitemap.xml</code> 提交上線（並自動清理已刪除文章檔案）。
+              </p>
+              <div class="field">
+                <label for="contentGhTokenMirror"><span>GitHub PAT 權杖（與校系發布頁同步共用）</span></label>
+                <input id="contentGhTokenMirror" class="input" type="password" placeholder="貼上 github_pat_...（與左側校系發布權杖連動）">
+              </div>
+              <div class="field">
+                <label for="contentGhMessage"><span>Commit 說明</span></label>
+                <input id="contentGhMessage" class="input" type="text" value="Publish Yitu insights & author update via admin panel">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn primary" id="publishContentGhBtn" disabled>確認預覽後解鎖正式上架</button>
+              </div>
+              <div id="contentGhStatusBox"></div>
+            </div>
+
+            <!-- Offline Export Fallback -->
+            <div class="card">
+              <h3>本機備份與離線匯出檔案</h3>
+              <p class="sec-desc" style="margin-bottom:12px;">若暫不使用 GitHub PAT 自動推送，亦可直接下載最新 JSON、Sitemap 與單篇靜態分享頁進行手動備份。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button type="button" class="btn sm forest" id="dlArticlesJsonBtn">下載 articles.json</button>
+                <button type="button" class="btn sm forest" id="dlAuthorJsonBtn">下載 author.json</button>
+                <button type="button" class="btn sm" id="dlSitemapXmlBtn">下載 sitemap.xml</button>
+                <button type="button" class="btn sm danger" id="restoreContentBaselineBtn">還原為線上基準資料</button>
+              </div>
+              <div class="kpi-note" id="dlStaticPostsHint">也可至「文章列表管理」或預覽視窗下載個別文章之靜態分享頁 <code>posts/&lt;slug&gt;.html</code>。</div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -1822,6 +2477,37 @@
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" class="btn sm" id="confirmCancelBtn">取消</button>
         <button type="button" class="btn sm danger" id="confirmOkBtn">確認執行</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Mandatory Pre-Publish 4-Tab Preview Modal -->
+  <div class="prepublish-modal-backdrop" id="prePublishPreviewModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="prePublishHeading">
+    <div class="prepublish-dialog">
+      <div class="prepublish-head">
+        <div>
+          <strong id="prePublishHeading" style="font-size:1.05rem;">上架前完整預覽檢核視窗</strong>
+          <div class="field-hint">請檢視前台「站長觀點」、「關於站長」、社群圖文卡片與同步檔案清單</div>
+        </div>
+        <button type="button" class="btn sm subtle" id="closePrePublishBtn">關閉 ✕</button>
+      </div>
+      <div class="prepublish-tabs" role="tablist" aria-label="預覽頁籤">
+        <button type="button" class="btn sm forest" data-pp-tab="insights">1. 站長觀點前台實景</button>
+        <button type="button" class="btn sm" data-pp-tab="about">2. 關於站長前台實景</button>
+        <button type="button" class="btn sm" data-pp-tab="social">3. FB・LINE・IG 社群檢核</button>
+        <button type="button" class="btn sm" data-pp-tab="manifest">4. Atomic Commit 檔案清單</button>
+      </div>
+      <div class="prepublish-body" id="prePublishBody"></div>
+      <div class="prepublish-foot">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="previewConfirmCheck" style="width:17px;height:17px;accent-color:var(--tvet);">
+          <span>我已完整檢視本次文章、圖片、關於站長頁面與社群預覽，確認內容無誤可以上架</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm subtle" id="cancelPrePublishBtn">返回繼續修改</button>
+          <button type="button" class="btn primary" id="confirmPreviewBtn" disabled>確認預覽無誤，解鎖正式上架</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5058,6 +5744,9 @@
       if (viewId === 'health') renderHealth();
       if (viewId === 'publish') renderPublishView();
       if (viewId === 'security') renderSecurityView();
+      if (viewId === 'articles' && typeof renderArticlesList === 'function') renderArticlesList();
+      if (viewId === 'author' && typeof renderAuthorLivePreview === 'function') renderAuthorLivePreview();
+      if (viewId === 'content-publish' && typeof renderContentPublishView === 'function') renderContentPublishView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('[data-view]').forEach(btn => {
@@ -6654,6 +7343,1470 @@
     // Init
     initAuthGate();
     syncAdminBaselineFromLive();
+
+    // =========================================================
+    // V2 Admin: 站長觀點文章、圖片壓縮(IndexedDB)、關於站長編修與預覽確認閘道
+    // =========================================================
+    const CONTENT_SITE_BASE = "https://tom77777tw-dotcom.github.io/yitu/";
+    const ARTICLES_DRAFT_KEY = 'yitu_admin_articles_v1';
+    const AUTHOR_DRAFT_KEY = 'yitu_admin_author_v1';
+    const DELETED_SLUGS_KEY = 'yitu_admin_deleted_slugs_v1';
+    const PREVIEW_ASSETS_MAP = {};
+
+    let DEFAULT_ARTICLES = [{"id": "art-20261212-01", "slug": "116-portfolio-three-principles", "title": "116 設計升學作品集怎麼準備？站長給高中職生的 3 個關鍵心法", "subtitle": "比起堆砌 30 件作品，教授更想看見你的思考脈絡與問題解決過程", "excerpt": "許多同學高三下才急著把歷年作業拼成一本作品集，卻忽略審查委員平均只花 2 至 3 分鐘翻閱。這篇整理站長最常提醒學生與家長的 3 個排版與選件核心原則。", "category": "作品集與備審", "tags": ["作品集", "備審資料", "116升學", "統測甄選", "個人申請"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": true, "publishedAt": "2026-12-12", "updatedAt": "2026-12-12", "readingMinutes": 4, "coverImage": "assets/posts/116-portfolio-three-principles-cover.jpg", "coverAlt": "設計系學生整理作品集草圖與色票的工作桌面", "coverCaption": "把設計演進的草圖與色票收斂脈絡整理清楚，比只擺成品照更有說服力。", "igQuote": "作品集不是「畫得多好看」的比賽，而是讓教授 3 分鐘看懂你如何思考設計問題。", "body": "每年 3 到 5 月備審資料送件前，最多同學跟家長焦慮的問題都是：「我的作品夠不夠多？是不是要把高一到高三的素描、水彩、電繪全部塞進去？」\n\n## 一、先決定「主軸定位」，再精選 5–7 件代表作\n\n教授在複試與書審時段，平均一份電子檔案只看 2 到 3 分鐘。如果前面 5 頁沒有讓評審看見你對**某個設計領域的好奇心與實作能力**，後面第 28 頁其實很難被看到。\n\n- **主攻視覺傳達／平面設計**：放 1 個完整品牌或專題識別、1 組字體或海報實驗，再搭配手繪分鏡與排版修正脈絡。\n\n- **主攻工業產品／建築與空間**：一定要保留最初的草圖（Thumbnails）、尺寸比例修改理由與立體模型試作紀錄。\n\n## 二、每一件作品都要回答「為什麼這樣改」\n\n\u003e 重點提醒：不要只放最後完稿美圖！把你遇到瓶頸、老師給建議、自己做第二次修改的對照放上去，最能展現跨入大學後的可塑性。\n\n## 三、字級、留白與檔案體積就是你的第一張名片\n\n很多同學內容很棒，卻在排版時讓文字密密麻麻壓在圖片上，或匯出超過招生系統上傳上限的 80MB PDF。把這三點做好，審查委員第一眼就會覺得你有基本設計素養：\n\n- 內文版面維持清楚網格與適度留白，重點字級在平板與筆電上不須放大即可閱讀。\n\n- 每件作品加上 60–90 字的「創作緣起、限制條件、最終解法」短說明。\n\n[!TIP] 送件前檢核：用手機與電腦各開一次最終匯出檔，確認頁碼順序、超連結、圖說與簡章規定的檔案格式及容量限制完全吻合。", "images": ["assets/posts/116-portfolio-three-principles-cover.jpg"], "relatedSchoolIds": [6, 20, 13]}, {"id": "art-20261210-02", "slug": "116-dual-track-exam-strategy", "title": "統測自主選考 × 學測術科雙軌怎麼配？高三美術設計生志願佈局全解析", "subtitle": "看懂設計群專一／專二核心考點與普大四技雙棲策略，不再為選組焦慮", "excerpt": "116 學年度起統測全面推動自主選考，同時許多普大與科大都開放雙軌申請。站長教你用「夢想・主攻・穩健」三層配置找出最適合自己的進攻路線。", "category": "考科與志願策略", "tags": ["116統測自主選考", "學測術科", "四技申請", "志願配置"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-10", "updatedAt": "2026-12-10", "readingMinutes": 5, "coverImage": "assets/posts/116-dual-track-exam-strategy-cover.jpg", "coverAlt": "象徵雙軌升學架構與幾何積木的設計桌面", "coverCaption": "同時理解學測術科與統測設計群制度，能為高三多留一倍選擇空間。", "igQuote": "雙軌不是增加兩倍壓力，而是替自己的天賦多留一條不後悔的賽道。", "body": "不少高職設計群同學考慮跨考一般大學，而普通高中生也有越來越多人在「四技個人申請」填選臺科大、北科大、雲科大或實踐大學等設計名校。\n\n## 看懂「雙軌交集校系」的真實意義\n\n在**藝途大展**收錄的全台 75 所大專校院、185 個美術設計相關校系中，超過半數同時接受不同升學管道進入同一所系所。建議先到站內「考科模擬」勾選你目前最有把握的科目，再回頭比對目標科系的參採重點。\n\n- **普通高中生跨投四技**：留意學測國文、英文與數學的採計倍率，不須另考統測也能透過「四技申請入學」跨足優質設計科技大學。\n\n- **高職設計群同學**：雖然 116 統測開放自主選考（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考），但若鎖定國立設計科大甄選或聯登，**國英數與專一、專二完整應試依然最穩健**。\n\n## 用三層結構排出「可進可退」的志願討論表\n\n\u003e 志願配置口訣：把「我的志願」整理成 2 個夢想校系、3 個主攻校系、2 個穩健保底校系，先求安全上岸再追求極限突破。\n\n[!TIP] 親子與師生會議時，可直接在本網站匯出 CSV 或列印討論表，逐項核對各校系當年度最新簡章倍率與二階面試／實作日期是否撞期。", "images": ["assets/posts/116-dual-track-exam-strategy-cover.jpg"], "relatedSchoolIds": [11, 34, 22]}, {"id": "art-20261208-03", "slug": "ai-era-design-career-parents-guide", "title": "給高中職師長與家長：AI 時代讀美術設計還有前途嗎？看懂 7 大領域真實出路", "subtitle": "從品牌視覺、互動 UI/UX 到空間時尚，會定義問題與審美整合的人才反而更搶手", "excerpt": "生成式 AI 讓畫圖變快了，但也讓家長更擔心孩子未來出路。站長從台灣設計產業第一線視角拆解 7 大領域真實工作樣貌與家長陪跑指南。", "category": "師長與家長專欄", "tags": ["親子溝通", "AI設計趨勢", "設計職涯", "7大領域"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-08", "updatedAt": "2026-12-08", "readingMinutes": 5, "coverImage": "assets/posts/ai-era-design-career-parents-guide-cover.jpg", "coverAlt": "明亮現代台灣創意設計工作室空間與打樣模型", "coverCaption": "現代設計早就不只是單純手繪，而是跨媒介與跨團隊的問題解決能力。", "igQuote": "AI 能在一秒生出 10 張圖，但只有懂人性與文化脈絡的設計師，知道哪一張能解決真實問題。", "body": "每次跟家長談到孩子想唸美術或設計科系，最常聽見的第一句關心就是：「現在 AI 這麼厲害，以後學設計會不會找不到工作？」\n\n## AI 取代的是「純代工製圖」，放大的是「企劃與整合力」\n\n如果大學四年的訓練只停在重複臨摹技法，確實容易被生成工具追上；但台灣目前無論**互動新媒（UI/UX）**、**工業工藝**、**空間時尚策展**或**商業品牌視覺**，企業真正搶手的核心能力在於：**理解使用者的痛點、整合商業與工程限制、做出負責任的審美判斷。**\n\n\u003e 給家長的一句話：支持孩子學設計，同時提醒他多看展覽、多觀察生活細節，並練習把設計想法用清楚的口語講給非設計背景的人聽——這會是他一輩子的職場護城河。\n\n## 建議家長陪跑時可以做的 3 件小事\n\n- 一起打開站內「領域與職涯」，分清楚孩子興趣偏重「純藝術創作」還是「商業／互動應用」。\n\n- 共同檢視「國立／市立／私立」與北中南各地區生活費差異，提早盤點家庭支持資源。\n\n- 讀簡章與陪伴選填志願時，可開啟右上角「**A+ 舒適大字**」，用輕鬆不施壓的方式跟孩子一起核對重要考試日程。", "images": ["assets/posts/ai-era-design-career-parents-guide-cover.jpg"], "relatedSchoolIds": [3, 16, 23]}];
+    let DEFAULT_AUTHOR = {"name": "TOM CHEN", "roleTitle": "藝途大展站長 · 美術設計升學觀察與平台建置者", "tagline": "幫每一位想走美術與設計的孩子，和陪伴他們的師長家長，先把路看清楚再勇敢出發。", "location": "台灣", "avatarImage": "", "avatarAlt": "TOM CHEN 站長與藝途大展品牌識別", "bioParagraphs": ["大家好，我是「藝途大展」的發起與維護站長 TOM CHEN。製作這個平台的起心動念很單純：每年看到對繪畫、視覺、動畫、空間或產品設計懷抱熱情的高中職同學，常在「普通高中學測術科」與「高職統測設計群自主選考」交錯的規則裡感到迷惘，而老師與家長也常得翻找十幾個不同網站才能拼湊出完整輪廓。", "我希望把冷冰冰、四散各地的校系簡章與制度資訊，整理成高中職學生滑手機就看得懂、師長輔導能一秒並排比較、家長能用舒適大字安心陪跑的公開免費導航工具。", "除了持續更新全台大專校院美術與設計相關校系資料庫與 116 雙軌時程，我也會在「站長觀點」專區不定期分享作品集準備盲點、雙軌選組邏輯與設計產業第一線的觀察筆記。"], "expertise": ["116 雙軌考招資訊整合", "高中職美術設計升學引導", "作品集與備審架構檢視", "UX 資訊設計與互動工具建置"], "philosophy": [{"badge": "公開透明", "title": "資料查核有憑有據", "desc": "所有校系、時程與考科規則皆清楚標注時效與官方來源，讓師生與家長在做重大升學決定前，永遠知道該回哪一個官方單位複核。"}, {"badge": "雙軌並重", "title": "高中高職同樣被看見", "desc": "不偏廢普通高中或技術型高中任何一方，完整並列普大、藝大與科技大學的 7 大美術設計領域，打破體系資訊落差。"}, {"badge": "親子共議", "title": "從焦慮轉為具體對話", "desc": "透過「夢想・主攻・穩健」志願配置與舒適大字模式，讓孩子與師長、父母能坐下來討論具體且安心的升學清單。"}], "milestones": [{"period": "第 1 階段", "title": "整合全台美術設計雙軌校系資料庫", "desc": "收錄跨台灣北、中、南、東與離島 75 所大專校院、185 個美術與設計相關科系組別，並建立 7 大創作／設計領域分類。"}, {"period": "第 2 階段", "title": "推出 116 自主選考模擬器與角色引導", "desc": "針對 116 學年度統測設計群自主選考與學測術科推出模擬檢核，加入學生／老師／家長三視角切換、新手教學與無障礙大字體驗。"}, {"period": "第 3 階段", "title": "開設「站長觀點」與社群分享知識庫", "desc": "新增原創長文專欄、FB／LINE 獨立圖文預覽頁與 IG 限動／貼文圖卡產生器，讓優質升學觀點能輕鬆分享到親師生社群。"}], "contactEmail": "tom77777tw@gmail.com", "socialLinks": {"facebook": "", "instagram": "", "line": "", "threads": "", "website": "https://tom77777tw-dotcom.github.io/yitu/"}, "collaborationNote": "若您是高中職輔導室教師、設計群科老師、大學端系所夥伴或熱心家長，發現校系更名或新資訊、或有希望站長深入解析的主題，都歡迎隨時來信告訴我。", "updatedAt": "2026-12-12"};
+
+    const contentState = {
+      articles: [],
+      author: null,
+      deletedSlugs: [],
+      editingArticleId: null,
+      draftCoverPath: '',
+      draftCoverStats: '',
+      artPreviewTab: 'body',
+      mediaCache: {},
+      confirmedSnapshotHash: null,
+      ppActiveTab: 'insights',
+      ppSocialId: null,
+      ppIgRatio: '9:16',
+      igEditorRatio: '9:16'
+    };
+
+    /* ---- IndexedDB Local Media Cache ---- */
+    const MEDIA_DB_NAME = 'yitu_admin_media_v1';
+    const MEDIA_STORE = 'media';
+
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE)) db.createObjectStore(MEDIA_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveMediaToIdb(key, dataUri) {
+      contentState.mediaCache[key] = dataUri;
+      try {
+        const db = await openMediaDb();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).put(dataUri, key);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function loadAllMediaFromIdb() {
+      try {
+        const db = await openMediaDb();
+        await new Promise((res) => {
+          const tx = db.transaction(MEDIA_STORE, 'readonly');
+          const store = tx.objectStore(MEDIA_STORE);
+          const req = store.openCursor();
+          req.onsuccess = ev => {
+            const cur = ev.target.result;
+            if (cur) {
+              contentState.mediaCache[cur.key] = cur.value;
+              cur.continue();
+            } else res();
+          };
+          req.onerror = () => res();
+        });
+      } catch (e) {}
+    }
+
+    async function deleteMediaKeysFromIdb(keys) {
+      (keys || []).forEach(k => delete contentState.mediaCache[k]);
+      try {
+        const db = await openMediaDb();
+        await new Promise(res => {
+          const tx = db.transaction(MEDIA_STORE, 'readwrite');
+          const st = tx.objectStore(MEDIA_STORE);
+          (keys || []).forEach(k => st.delete(k));
+          tx.oncomplete = () => res();
+          tx.onerror = () => res();
+        });
+      } catch (e) {}
+    }
+
+    function resolveAdminImg(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return PREVIEW_ASSETS_MAP['og_default'] || './og-image.png';
+      if (contentState.mediaCache[s]) return contentState.mediaCache[s];
+      if (PREVIEW_ASSETS_MAP[s]) return PREVIEW_ASSETS_MAP[s];
+      if (/^data:image\//i.test(s) || /^https?:\/\//i.test(s) || /^\.?\.?\//.test(s)) return s;
+      if (s.startsWith('assets/')) return './' + s;
+      return PREVIEW_ASSETS_MAP['og_default'] || './og-image.png';
+    }
+
+    function resolveAdminAvatar(authorObj) {
+      const s = authorObj && authorObj.avatarImage ? String(authorObj.avatarImage).trim() : '';
+      if (!s) return PREVIEW_ASSETS_MAP['icon'] || './icon-192.png';
+      if (contentState.mediaCache[s]) return contentState.mediaCache[s];
+      if (PREVIEW_ASSETS_MAP[s]) return PREVIEW_ASSETS_MAP[s];
+      if (/^data:image\//i.test(s) || /^https?:\/\//i.test(s) || /^\.?\.?\//.test(s)) return s;
+      if (s.startsWith('assets/')) return './' + s;
+      return PREVIEW_ASSETS_MAP['icon'] || './icon-192.png';
+    }
+
+    /* ---- Safe Markdown & Helpers ---- */
+    function sanitizeAdminUrl(raw, allowDataImg) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (s.startsWith('media://') && contentState.mediaCache[s]) return contentState.mediaCache[s];
+      if (allowDataImg && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)) return s;
+      if (/^https?:\/\//i.test(s) || /^\.?\.?\//.test(s) || s.startsWith('assets/')) return resolveAdminImg(s);
+      return '';
+    }
+
+    function renderAdminInlineMd(text) {
+      let rest = String(text || '');
+      let out = '';
+      const re = /(`[^`]+`|\*\*[^*]+\*\*|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\))/;
+      while (rest.length) {
+        const m = re.exec(rest);
+        if (!m) { out += escapeHtml(rest); break; }
+        if (m.index > 0) out += escapeHtml(rest.slice(0, m.index));
+        const tok = m[0];
+        if (tok.startsWith('`') && tok.endsWith('`')) {
+          out += '<code>' + escapeHtml(tok.slice(1, -1)) + '</code>';
+        } else if (tok.startsWith('**') && tok.endsWith('**')) {
+          out += '<strong>' + escapeHtml(tok.slice(2, -2)) + '</strong>';
+        } else if (tok.startsWith('![')) {
+          const im = /^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/.exec(tok);
+          if (im) {
+            const src = sanitizeAdminUrl(im[2], true);
+            const alt = escapeHtml(im[1] || '文章插圖');
+            const cap = im[3] ? escapeHtml(im[3]) : '';
+            out += src ? '<figure><img src="' + escapeHtml(src) + '" alt="' + alt + '">' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>' : escapeHtml(tok);
+          } else out += escapeHtml(tok);
+        } else if (tok.startsWith('[')) {
+          const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
+          if (lm) {
+            const href = sanitizeAdminUrl(lm[2], false);
+            out += href ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lm[1]) + ' ↗</a>' : escapeHtml(lm[1]);
+          } else out += escapeHtml(tok);
+        }
+        rest = rest.slice(m.index + tok.length);
+      }
+      return out;
+    }
+
+    function renderAdminMarkdown(md) {
+      const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+      const out = [];
+      let inList = false;
+      const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) { closeList(); continue; }
+        if (/^!\[[^\]]*\]\([^)]+\)$/.test(line)) { closeList(); out.push(renderAdminInlineMd(line)); continue; }
+        if (line.startsWith('## ')) { closeList(); out.push('<h2>' + renderAdminInlineMd(line.slice(3)) + '</h2>'); continue; }
+        if (line.startsWith('### ')) { closeList(); out.push('<h3>' + renderAdminInlineMd(line.slice(4)) + '</h3>'); continue; }
+        if (line.startsWith('[!TIP]')) { closeList(); out.push('<div class="tip-box">' + renderAdminInlineMd(line.slice(6).trim()) + '</div>'); continue; }
+        if (line.startsWith('> ')) { closeList(); out.push('<blockquote>' + renderAdminInlineMd(line.slice(2)) + '</blockquote>'); continue; }
+        if (line.startsWith('- ') || line.startsWith('* ')) {
+          if (!inList) { out.push('<ul>'); inList = true; }
+          out.push('<li>' + renderAdminInlineMd(line.slice(2)) + '</li>');
+          continue;
+        }
+        closeList();
+        out.push('<p>' + renderAdminInlineMd(line) + '</p>');
+      }
+      closeList();
+      return out.join('');
+    }
+
+    function cloneDeep(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadContentDrafts() {
+      try {
+        const aRaw = localStorage.getItem(ARTICLES_DRAFT_KEY);
+        const auRaw = localStorage.getItem(AUTHOR_DRAFT_KEY);
+        const delRaw = localStorage.getItem(DELETED_SLUGS_KEY);
+        contentState.articles = aRaw ? JSON.parse(aRaw) : cloneDeep(DEFAULT_ARTICLES);
+        contentState.author = auRaw ? JSON.parse(auRaw) : cloneDeep(DEFAULT_AUTHOR);
+        contentState.deletedSlugs = delRaw ? JSON.parse(delRaw) : [];
+      } catch (e) {
+        contentState.articles = cloneDeep(DEFAULT_ARTICLES);
+        contentState.author = cloneDeep(DEFAULT_AUTHOR);
+        contentState.deletedSlugs = [];
+      }
+    }
+
+    function persistContentDrafts() {
+      try {
+        localStorage.setItem(ARTICLES_DRAFT_KEY, JSON.stringify(contentState.articles));
+        localStorage.setItem(AUTHOR_DRAFT_KEY, JSON.stringify(contentState.author));
+        localStorage.setItem(DELETED_SLUGS_KEY, JSON.stringify(contentState.deletedSlugs));
+      } catch (e) {}
+    }
+
+    function formatKb(bytes) {
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function compressImageViaCanvas(file, maxW = 1200, quality = 0.85, squareSize = 0) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('圖片讀取失敗'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('不支援的圖片格式'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            if (squareSize > 0) {
+              w = h = squareSize;
+              canvas.width = w; canvas.height = h;
+              const side = Math.min(img.width, img.height);
+              const sx = Math.round((img.width - side) / 2);
+              const sy = Math.round((img.height - side) / 2);
+              ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, w, h);
+            } else {
+              const scale = img.width > maxW ? (maxW / img.width) : 1;
+              w = Math.max(1, Math.round(img.width * scale));
+              h = Math.max(1, Math.round(img.height * scale));
+              canvas.width = w; canvas.height = h;
+              ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+            }
+            const dataUri = canvas.toDataURL('image/jpeg', quality);
+            const approxBytes = Math.round((dataUri.length - 23) * 0.75);
+            resolve({ dataUri, width: w, height: h, origBytes: file.size, compBytes: approxBytes });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ---- Snapshot Fingerprinting & Mandatory Preview Gate ---- */
+    function computeContentSnapshotHash() {
+      const payload = JSON.stringify({
+        articles: contentState.articles,
+        author: contentState.author,
+        deletedSlugs: contentState.deletedSlugs
+      });
+      let h1 = 0x811c9dc5;
+      for (let i = 0; i < payload.length; i++) {
+        h1 ^= payload.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + '-' + payload.length.toString(36);
+    }
+
+    function isPreviewConfirmedForCurrentState() {
+      return Boolean(contentState.confirmedSnapshotHash && contentState.confirmedSnapshotHash === computeContentSnapshotHash());
+    }
+
+    function invalidateContentPreviewGate() {
+      contentState.confirmedSnapshotHash = null;
+      updatePreviewGateUI();
+      syncContentBadges();
+    }
+
+    function computeContentDiffSummary() {
+      const defArtMap = new Map(DEFAULT_ARTICLES.map(a => [a.id, a]));
+      const curArtMap = new Map(contentState.articles.map(a => [a.id, a]));
+      const addedArticles = contentState.articles.filter(a => !defArtMap.has(a.id));
+      const modifiedArticles = contentState.articles.filter(a => {
+        const orig = defArtMap.get(a.id);
+        return orig && JSON.stringify(orig) !== JSON.stringify(a);
+      });
+      const deletedArticles = DEFAULT_ARTICLES.filter(a => !curArtMap.has(a.id));
+      const authorChanged = JSON.stringify(DEFAULT_AUTHOR) !== JSON.stringify(contentState.author);
+      const totalChanges = addedArticles.length + modifiedArticles.length + deletedArticles.length + (authorChanged ? 1 : 0);
+      return { addedArticles, modifiedArticles, deletedArticles, authorChanged, totalChanges };
+    }
+
+    function syncContentBadges() {
+      const diff = computeContentDiffSummary();
+      const rc = document.getElementById('railArticlesCount');
+      const mc = document.getElementById('mobArticlesCount');
+      const et = document.getElementById('artEditorTotalTag');
+      const dc = document.getElementById('railContentDiffCount');
+      if (rc) rc.textContent = String(contentState.articles.length);
+      if (mc) mc.textContent = String(contentState.articles.length);
+      if (et) et.textContent = `目前文章：${contentState.articles.length} 篇`;
+      if (dc) dc.textContent = String(diff.totalChanges);
+    }
+
+    function updatePreviewGateUI() {
+      const hash = computeContentSnapshotHash();
+      const confirmed = isPreviewConfirmedForCurrentState();
+      const banner = document.getElementById('previewGateBanner');
+      const pubBtn = document.getElementById('publishContentGhBtn');
+      if (banner) {
+        if (confirmed) {
+          banner.className = 'status-box status-ok';
+          banner.innerHTML = `✓ 已完成本次預覽確認（快照指紋：<code>${escapeHtml(hash)}</code>），現在可按下方按鈕正式上架。若再修改文章、圖片或關於站長資料，將自動重鎖要求再次預覽。`;
+        } else {
+          banner.className = 'status-box status-warn';
+          banner.innerHTML = `🔒 上架按鈕鎖定中：尚未確認最新內容（指紋：<code>${escapeHtml(hash)}</code>）。請先點擊「開啟上架前完整預覽」檢視並確認。`;
+        }
+      }
+      if (pubBtn) {
+        pubBtn.disabled = !confirmed;
+        pubBtn.textContent = confirmed ? '正式上架至 GitHub（Atomic Commit）' : '確認預覽後解鎖正式上架';
+      }
+    }
+
+    /* ---- Canvas IG Preview Helper ---- */
+    function drawAdmRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapAdmCanvasText(ctx, text, maxW, maxLines) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let line = '';
+      for (const ch of chars) {
+        if (ch === '\n') { lines.push(line); line = ''; if (lines.length >= maxLines) break; continue; }
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxW && line.length > 0) {
+          lines.push(line); line = ch; if (lines.length >= maxLines) break;
+        } else line = test;
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (lines.length === maxLines && chars.join('').length > lines.join('').length) {
+        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+      }
+      return lines;
+    }
+
+    function loadAdmImg(src) {
+      return new Promise(res => {
+        if (!src) return res(null);
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = src;
+      });
+    }
+
+    async function drawAdminIgCanvas(canvas, art, ratio) {
+      if (!canvas || !art) return;
+      const isStory = ratio === '9:16';
+      const W = 1080, H = isStory ? 1920 : 1350;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#F6F4EF'; ctx.fillRect(0, 0, W, H);
+      const pad = 64, cardY = isStory ? 96 : 56, cardW = W - pad * 2, cardH = H - cardY * 2;
+      drawAdmRoundRect(ctx, pad, cardY, cardW, cardH, 34);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.strokeStyle = '#E2DED5'; ctx.lineWidth = 3; ctx.stroke();
+
+      const ix = pad + 52, iw = cardW - 104;
+      let y = cardY + 56;
+      ctx.font = '700 28px "Noto Sans TC", sans-serif';
+      const catText = (art.category || '站長觀點') + ' · 站長筆記';
+      const pw = Math.min(iw, ctx.measureText(catText).width + 52);
+      drawAdmRoundRect(ctx, ix, y, pw, 52, 26);
+      ctx.fillStyle = '#E9F5F0'; ctx.fill();
+      ctx.fillStyle = '#115643';
+      ctx.fillText(catText, ix + 24, y + 36);
+      y += 84;
+
+      const imgH = isStory ? 470 : 380;
+      const cImg = await loadAdmImg(resolveAdminImg(art.coverImage));
+      ctx.save();
+      drawAdmRoundRect(ctx, ix, y, iw, imgH, 24); ctx.clip();
+      if (cImg) {
+        const ir = cImg.width / cImg.height, tr = iw / imgH;
+        let dw = iw, dh = imgH, dx = ix, dy = y;
+        if (ir > tr) { dw = imgH * ir; dx = ix - (dw - iw) / 2; }
+        else { dh = iw / ir; dy = y - (dh - imgH) / 2; }
+        ctx.drawImage(cImg, dx, dy, dw, dh);
+      } else {
+        ctx.fillStyle = '#EFECE5'; ctx.fillRect(ix, y, iw, imgH);
+      }
+      ctx.restore();
+      y += imgH + 54;
+
+      ctx.fillStyle = '#1A2822';
+      ctx.font = '800 ' + (isStory ? 48 : 42) + 'px "Noto Sans TC", sans-serif';
+      for (const ln of wrapAdmCanvasText(ctx, art.title, iw, 3)) {
+        ctx.fillText(ln, ix, y);
+        y += (isStory ? 68 : 58);
+      }
+      y += 16;
+
+      const q = art.igQuote || art.excerpt || '';
+      ctx.font = '600 ' + (isStory ? 31 : 27) + 'px "Noto Sans TC", sans-serif';
+      const qls = wrapAdmCanvasText(ctx, q, iw - 54, isStory ? 5 : 3);
+      const qh = Math.max(115, qls.length * (isStory ? 46 : 40) + 48);
+      drawAdmRoundRect(ctx, ix, y, iw, qh, 18);
+      ctx.fillStyle = '#FDF0EA'; ctx.fill();
+      ctx.fillStyle = '#D64E1B'; ctx.fillRect(ix, y, 12, qh);
+      ctx.fillStyle = '#1A2822';
+      let qy = y + 54;
+      for (const ql of qls) { ctx.fillText(ql, ix + 32, qy); qy += (isStory ? 46 : 40); }
+
+      const fy = cardY + cardH - 126;
+      const ic = await loadAdmImg(resolveAdminAvatar(contentState.author));
+      if (ic) ctx.drawImage(ic, ix, fy, 80, 80);
+      ctx.fillStyle = '#1A2822'; ctx.font = '800 30px "Noto Sans TC", sans-serif';
+      ctx.fillText('藝途大展｜台灣美術設計升學導航', ix + 98, fy + 32);
+      ctx.fillStyle = '#46574F'; ctx.font = '600 23px "Noto Sans TC", sans-serif';
+      ctx.fillText('站長 ' + ((contentState.author && contentState.author.name) || 'TOM CHEN'), ix + 98, fy + 68);
+    }
+
+    /* ---- Panel 6: Article Editor ---- */
+    let selectedRelIds = [];
+
+    function renderRelSchoolChips() {
+      const selBox = document.getElementById('artRelSelected');
+      const resBox = document.getElementById('artRelResults');
+      if (selBox) {
+        selBox.innerHTML = selectedRelIds.map(id => {
+          const s = adminState.schools.find(x => Number(x.id) === Number(id));
+          if (!s) return '';
+          return `<span class="tag tag-both">${escapeHtml(s.school + ' · ' + s.dept)} <button type="button" data-rm-rel="${s.id}" style="border:none;background:none;color:inherit;cursor:pointer;font-weight:800;">✕</button></span>`;
+        }).join('');
+        selBox.querySelectorAll('[data-rm-rel]').forEach(b => b.addEventListener('click', () => {
+          selectedRelIds = selectedRelIds.filter(x => Number(x) !== Number(b.dataset.rmRel));
+          renderRelSchoolChips();
+        }));
+      }
+      const qEl = document.getElementById('artRelSearch');
+      const q = qEl ? qEl.value.trim().toLowerCase() : '';
+      if (resBox) {
+        if (!q) { resBox.innerHTML = ''; return; }
+        const matches = adminState.schools.filter(s => (s.school + s.dept).toLowerCase().includes(q) && !selectedRelIds.includes(s.id)).slice(0, 6);
+        resBox.innerHTML = matches.map(s => `<button type="button" class="btn sm subtle" data-add-rel="${s.id}">＋ ${escapeHtml(s.school + ' ' + s.dept)}</button>`).join('');
+        resBox.querySelectorAll('[data-add-rel]').forEach(b => b.addEventListener('click', () => {
+          const sid = Number(b.dataset.addRel);
+          if (!selectedRelIds.includes(sid) && selectedRelIds.length < 5) {
+            selectedRelIds.push(sid);
+            renderRelSchoolChips();
+          }
+        }));
+      }
+    }
+
+    const relSearchInput = document.getElementById('artRelSearch');
+    if (relSearchInput) relSearchInput.addEventListener('input', renderRelSchoolChips);
+
+    function collectArticleFormObj() {
+      const title = document.getElementById('artTitle').value.trim() || '（尚未輸入標題）';
+      const rawSlug = document.getElementById('artSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      const slug = rawSlug || `2026-12-12-insight-${String(contentState.articles.length + 1).padStart(2, '0')}`;
+      const body = document.getElementById('artBody').value.trim() || '請於左側編輯器輸入文章內容...';
+      const excerpt = document.getElementById('artExcerpt').value.trim() || body.replace(/[#>*!`\n\[\]()]/g, ' ').slice(0, 90).trim();
+      const authorName = (contentState.author && contentState.author.name) || 'TOM CHEN';
+      return {
+        id: contentState.editingArticleId || `art-${Date.now()}`,
+        slug,
+        title,
+        subtitle: document.getElementById('artSubtitle').value.trim(),
+        excerpt,
+        category: document.getElementById('artCategory').value,
+        tags: document.getElementById('artTags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+        author: authorName,
+        authorRole: '藝途大展站長',
+        status: document.getElementById('artStatus').value,
+        pinned: document.getElementById('artPinned').checked,
+        publishedAt: document.getElementById('artPublishedAt').value || '2026-12-12',
+        updatedAt: '2026-12-12',
+        readingMinutes: Math.max(2, Math.ceil(body.length / 320)),
+        coverImage: contentState.draftCoverPath || '',
+        coverAlt: document.getElementById('artCoverAlt').value.trim() || title,
+        coverCaption: document.getElementById('artCoverCaption').value.trim(),
+        igQuote: document.getElementById('artIgQuote').value.trim(),
+        body,
+        images: collectReferencedImages(contentState.draftCoverPath, body),
+        relatedSchoolIds: selectedRelIds.slice()
+      };
+    }
+
+    function collectReferencedImages(cover, body) {
+      const set = new Set();
+      if (cover) set.add(cover);
+      const re = /!\[[^\]]*\]\(([^\s)]+)/g;
+      let m;
+      while ((m = re.exec(String(body || ''))) !== null) {
+        set.add(m[1]);
+      }
+      return Array.from(set);
+    }
+
+    function renderArticleEditorLivePreview() {
+      const art = collectArticleFormObj();
+      const ec = document.getElementById('artExcerptCount');
+      if (ec) ec.textContent = `${document.getElementById('artExcerpt').value.trim().length} 字（建議 50–110 字）`;
+      document.getElementById('artPrevTabBody').className = contentState.artPreviewTab === 'body' ? 'btn sm forest' : 'btn sm';
+      document.getElementById('artPrevTabSocial').className = contentState.artPreviewTab === 'social' ? 'btn sm forest' : 'btn sm';
+      document.getElementById('artPrevTabIg').className = contentState.artPreviewTab === 'ig' ? 'btn sm forest' : 'btn sm';
+
+      const slot = document.getElementById('artLivePreviewSlot');
+      if (!slot) return;
+      const coverSrc = resolveAdminImg(art.coverImage);
+      if (contentState.artPreviewTab === 'social') {
+        const pubUrl = CONTENT_SITE_BASE + 'posts/' + encodeURIComponent(art.slug) + '.html';
+        slot.innerHTML = `
+          <div class="field-hint" style="margin-bottom:8px;">預定公開網址：<code>${escapeHtml(pubUrl)}</code></div>
+          <div class="fb-sim-card" style="margin-bottom:12px;">
+            <img src="${escapeHtml(coverSrc)}" alt="">
+            <div style="padding:10px 12px;background:#F0F2F5;">
+              <div style="font-size:0.7rem;color:#65676B;">TOM77777TW-DOTCOM.GITHUB.IO</div>
+              <strong style="display:block;font-size:0.9rem;color:#1C1E21;margin:2px 0;">${escapeHtml(art.title)}</strong>
+              <div style="font-size:0.76rem;color:#65676B;">${escapeHtml(art.excerpt)}</div>
+            </div>
+          </div>
+          <div class="line-sim-stage">
+            <div class="line-sim-bubble">
+              <img src="${escapeHtml(coverSrc)}" alt="">
+              <div style="padding:10px 12px;">
+                <strong style="display:block;font-size:0.86rem;">${escapeHtml(art.title)}</strong>
+                <div style="font-size:0.74rem;color:var(--ink-2);margin-top:4px;">${escapeHtml(art.excerpt)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (contentState.artPreviewTab === 'ig') {
+        slot.innerHTML = `
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn sm ${contentState.igEditorRatio === '9:16' ? 'forest' : ''}" id="artIg916">9:16 限動</button>
+            <button type="button" class="btn sm ${contentState.igEditorRatio === '4:5' ? 'forest' : ''}" id="artIg45">4:5 貼文</button>
+          </div>
+          <div style="background:var(--surface-2);padding:10px;border-radius:10px;text-align:center;">
+            <canvas id="artEditorIgCanvas" width="1080" height="1920" style="max-width:100%;max-height:360px;height:auto;border-radius:8px;"></canvas>
+          </div>
+        `;
+        document.getElementById('artIg916').addEventListener('click', () => { contentState.igEditorRatio = '9:16'; renderArticleEditorLivePreview(); });
+        document.getElementById('artIg45').addEventListener('click', () => { contentState.igEditorRatio = '4:5'; renderArticleEditorLivePreview(); });
+        drawAdminIgCanvas(document.getElementById('artEditorIgCanvas'), art, contentState.igEditorRatio);
+      } else {
+        slot.innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            ${art.pinned ? '<span class="tag tag-hs">置頂</span>' : ''}
+            <span class="tag tag-tvet">${escapeHtml(art.category)}</span>
+            <span class="tag ${art.status === 'published' ? 'tag-both' : 'tag-ochre'}">${art.status === 'published' ? '已發布' : '草稿'}</span>
+          </div>
+          <h3 style="margin:0 0 6px;font-size:1.15rem;line-height:1.35;">${escapeHtml(art.title)}</h3>
+          ${art.subtitle ? `<div style="font-size:0.86rem;font-weight:700;color:var(--tvet-ink);margin-bottom:10px;">${escapeHtml(art.subtitle)}</div>` : ''}
+          <img src="${escapeHtml(coverSrc)}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;">
+          ${art.coverCaption ? `<div style="font-size:0.76rem;color:var(--ink-muted);text-align:center;margin-bottom:10px;">${escapeHtml(art.coverCaption)}</div>` : ''}
+          <div class="admin-prose">${renderAdminMarkdown(art.body)}</div>
+        `;
+      }
+    }
+
+    ['artPrevTabBody', 'artPrevTabSocial', 'artPrevTabIg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => {
+        contentState.artPreviewTab = id === 'artPrevTabSocial' ? 'social' : (id === 'artPrevTabIg' ? 'ig' : 'body');
+        renderArticleEditorLivePreview();
+      });
+    });
+
+    ['artTitle', 'artSubtitle', 'artSlug', 'artCategory', 'artPublishedAt', 'artStatus', 'artTags', 'artExcerpt', 'artIgQuote', 'artCoverAlt', 'artCoverCaption', 'artBody'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderArticleEditorLivePreview);
+    });
+    document.getElementById('artPinned').addEventListener('change', renderArticleEditorLivePreview);
+    document.getElementById('artGenSlugBtn').addEventListener('click', () => {
+      const d = document.getElementById('artPublishedAt').value || '2026-12-12';
+      document.getElementById('artSlug').value = `${d}-insight-${String(contentState.articles.length + 1).padStart(2, '0')}`;
+      renderArticleEditorLivePreview();
+    });
+
+    async function handleArticleCoverUpload(file) {
+      if (!file || !file.type.startsWith('image/')) { showToast('請選擇圖片檔（JPG / PNG / WebP）'); return; }
+      try {
+        const res = await compressImageViaCanvas(file, 1200, 0.85, 0);
+        const key = 'media://cover-' + Date.now();
+        await saveMediaToIdb(key, res.dataUri);
+        contentState.draftCoverPath = key;
+        contentState.draftCoverStats = `${formatKb(res.origBytes)} → ${formatKb(res.compBytes)} (${res.width}×${res.height} JPEG)`;
+        document.getElementById('artCoverMetaPanel').style.display = 'block';
+        document.getElementById('artCoverStatsBadge').textContent = contentState.draftCoverStats;
+        renderArticleEditorLivePreview();
+        showToast('封面圖片已完成壓縮並暫存 IndexedDB');
+      } catch (err) { showToast(err.message || '圖片處理失敗'); }
+    }
+
+    const artDrop = document.getElementById('artCoverDropzone');
+    const artFileIn = document.getElementById('artCoverFileInput');
+    artDrop.addEventListener('click', () => artFileIn.click());
+    artDrop.addEventListener('dragover', e => { e.preventDefault(); artDrop.classList.add('dragover'); });
+    artDrop.addEventListener('dragleave', () => artDrop.classList.remove('dragover'));
+    artDrop.addEventListener('drop', e => {
+      e.preventDefault(); artDrop.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files[0]) handleArticleCoverUpload(e.dataTransfer.files[0]);
+    });
+    artFileIn.addEventListener('change', e => { if (e.target.files[0]) handleArticleCoverUpload(e.target.files[0]); e.target.value = ''; });
+    document.getElementById('artRemoveCoverBtn').addEventListener('click', () => {
+      contentState.draftCoverPath = '';
+      document.getElementById('artCoverMetaPanel').style.display = 'none';
+      document.getElementById('artCoverAlt').value = '';
+      document.getElementById('artCoverCaption').value = '';
+      renderArticleEditorLivePreview();
+    });
+
+    function insertTextIntoBody(txt) {
+      const ta = document.getElementById('artBody');
+      const s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, s) + txt + ta.value.slice(e);
+      ta.setSelectionRange(s + txt.length, s + txt.length);
+      ta.focus();
+      renderArticleEditorLivePreview();
+    }
+
+    document.querySelectorAll('[data-art-md]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const map = {
+          h2: '\n## 段落小標\n',
+          h3: '\n### 次標重點\n',
+          bold: '**重點強調**',
+          quote: '\n> 站長提醒：寫下最希望同學或家長記住的一句話\n',
+          list: '\n- 重點項目一\n- 重點項目二\n',
+          tip: '\n[!TIP] 提醒框：輸入實戰注意事項\n',
+          link: '[官方網站名稱](https://www.ceec.edu.tw/)'
+        };
+        insertTextIntoBody(map[btn.dataset.artMd] || '');
+      });
+    });
+
+    const inlineInput = document.getElementById('artInlineImgInput');
+    document.getElementById('artInsertImgBtn').addEventListener('click', () => inlineInput.click());
+    inlineInput.addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = '';
+      if (!f || !f.type.startsWith('image/')) return;
+      try {
+        const res = await compressImageViaCanvas(f, 1200, 0.84, 0);
+        const key = 'media://inline-' + Date.now();
+        await saveMediaToIdb(key, res.dataUri);
+        insertTextIntoBody(`\n![內文示意圖](${key} "圖說文字")\n`);
+        showToast(`圖片已壓縮（${formatKb(res.origBytes)} → ${formatKb(res.compBytes)}）並插入正文`);
+      } catch (err) { showToast(err.message || '圖片插入失敗'); }
+    });
+
+    function resetArticleEditorForm() {
+      contentState.editingArticleId = null;
+      contentState.draftCoverPath = '';
+      selectedRelIds = [];
+      document.getElementById('articleForm').reset();
+      document.getElementById('artPublishedAt').value = '2026-12-12';
+      document.getElementById('artStatus').value = 'published';
+      document.getElementById('artCoverMetaPanel').style.display = 'none';
+      document.getElementById('artModeBanner').className = 'mode-banner is-create';
+      document.getElementById('artModeBannerText').textContent = '＋ 新增文章模式（編輯完成後須經預覽確認才可正式上架）';
+      document.getElementById('artCancelEditBtn').style.display = 'none';
+      document.getElementById('artSubmitBtn').textContent = '儲存文章至暫存庫';
+      renderRelSchoolChips();
+      renderArticleEditorLivePreview();
+    }
+
+    function loadArticleToEditor(articleId) {
+      const art = contentState.articles.find(a => a.id === articleId);
+      if (!art) return;
+      contentState.editingArticleId = art.id;
+      contentState.draftCoverPath = art.coverImage || '';
+      selectedRelIds = Array.isArray(art.relatedSchoolIds) ? art.relatedSchoolIds.slice() : [];
+      document.getElementById('artTitle').value = art.title || '';
+      document.getElementById('artSubtitle').value = art.subtitle || '';
+      document.getElementById('artSlug').value = art.slug || '';
+      document.getElementById('artCategory').value = art.category || '升學趨勢';
+      document.getElementById('artPublishedAt').value = art.publishedAt || '2026-12-12';
+      document.getElementById('artStatus').value = art.status || 'published';
+      document.getElementById('artTags').value = (art.tags || []).join(', ');
+      document.getElementById('artPinned').checked = Boolean(art.pinned);
+      document.getElementById('artExcerpt').value = art.excerpt || '';
+      document.getElementById('artIgQuote').value = art.igQuote || '';
+      document.getElementById('artCoverAlt').value = art.coverAlt || '';
+      document.getElementById('artCoverCaption').value = art.coverCaption || '';
+      document.getElementById('artBody').value = art.body || '';
+
+      if (contentState.draftCoverPath) {
+        document.getElementById('artCoverMetaPanel').style.display = 'block';
+        document.getElementById('artCoverStatsBadge').textContent = '已載入封面圖（可上傳新圖替換）';
+      } else {
+        document.getElementById('artCoverMetaPanel').style.display = 'none';
+      }
+
+      document.getElementById('artModeBanner').className = 'mode-banner is-edit';
+      document.getElementById('artModeBannerText').textContent = `✎ 編輯模式：${art.title}`;
+      document.getElementById('artCancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('artSubmitBtn').textContent = '儲存文章變更';
+      renderRelSchoolChips();
+      renderArticleEditorLivePreview();
+      switchView('article-editor');
+    }
+
+    function saveArticleFromEditor(forcedStatus, goPreviewAfter = false) {
+      const tEl = document.getElementById('artTitle');
+      if (!tEl.value.trim()) { tEl.focus(); showToast('請輸入文章標題'); return; }
+      if (forcedStatus) document.getElementById('artStatus').value = forcedStatus;
+      const obj = collectArticleFormObj();
+      if (contentState.articles.some(a => a.slug === obj.slug && a.id !== contentState.editingArticleId)) {
+        obj.slug = obj.slug + '-' + String(Date.now()).slice(-4);
+      }
+      if (contentState.editingArticleId) {
+        const idx = contentState.articles.findIndex(a => a.id === contentState.editingArticleId);
+        if (idx >= 0) {
+          const oldSlug = contentState.articles[idx].slug;
+          if (oldSlug !== obj.slug && !contentState.deletedSlugs.includes(oldSlug)) {
+            contentState.deletedSlugs.push(oldSlug);
+          }
+          contentState.articles[idx] = obj;
+        }
+        showToast('已儲存文章變更（請於發布前重新預覽確認）');
+      } else {
+        contentState.articles.unshift(obj);
+        showToast('已新增文章至暫存庫（請進行預覽確認後上架）');
+      }
+      persistContentDrafts();
+      invalidateContentPreviewGate();
+      resetArticleEditorForm();
+      renderArticlesList();
+      if (goPreviewAfter) switchView('content-publish');
+    }
+
+    document.getElementById('articleForm').addEventListener('submit', e => { e.preventDefault(); saveArticleFromEditor(); });
+    document.getElementById('artSaveDraftBtn').addEventListener('click', () => saveArticleFromEditor('draft', false));
+    document.getElementById('artSaveAndGoPreviewBtn').addEventListener('click', () => saveArticleFromEditor(null, true));
+    document.getElementById('artResetBtn').addEventListener('click', resetArticleEditorForm);
+    document.getElementById('artCancelEditBtn').addEventListener('click', resetArticleEditorForm);
+
+    /* ---- Panel 7: Articles List Management ---- */
+    function renderArticlesList() {
+      syncContentBadges();
+      const q = (document.getElementById('articlesSearch').value || '').trim().toLowerCase();
+      const st = document.getElementById('articlesStatusFilter').value;
+      const cat = document.getElementById('articlesCatFilter').value;
+      const filtered = contentState.articles.filter(a => {
+        if (st !== 'all' && a.status !== st) return false;
+        if (cat !== 'all' && a.category !== cat) return false;
+        if (!q) return true;
+        return [a.title, a.slug, a.category, ...(a.tags || [])].join(' ').toLowerCase().includes(q);
+      });
+      document.getElementById('articlesResultTag').textContent = `顯示 ${filtered.length} / ${contentState.articles.length} 篇文章`;
+      const tbody = document.getElementById('articlesTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--ink-muted);">目前篩選下無文章。</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(a => `
+        <tr>
+          <td data-label="文章與封面">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="${escapeHtml(resolveAdminImg(a.coverImage))}" alt="" style="width:72px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;">
+              <div style="min-width:0;">
+                <strong style="display:block;font-size:0.9rem;">${escapeHtml(a.title)}</strong>
+                <span style="font-size:0.75rem;color:var(--ink-muted);font-family:var(--font-mono);">posts/${escapeHtml(a.slug)}.html</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="分類 / 狀態">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="tag tag-tvet">${escapeHtml(a.category)}</span>
+              <span class="tag ${a.status === 'published' ? 'tag-both' : 'tag-ochre'}">${a.status === 'published' ? '已發布' : '草稿'}</span>
+              ${a.pinned ? '<span class="tag tag-hs">置頂</span>' : ''}
+            </div>
+          </td>
+          <td data-label="發布日 / 字數">
+            <div class="tabular" style="font-weight:600;">${escapeHtml(a.publishedAt || '')}</div>
+            <div class="field-hint">約 ${(a.body || '').length} 字</div>
+          </td>
+          <td data-label="管理操作" style="text-align:right;">
+            <div style="display:inline-flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="btn sm" data-al-edit="${escapeHtml(a.id)}">編輯</button>
+              <button type="button" class="btn sm subtle" data-al-pin="${escapeHtml(a.id)}">${a.pinned ? '取消置頂' : '置頂'}</button>
+              <button type="button" class="btn sm subtle" data-al-status="${escapeHtml(a.id)}">${a.status === 'published' ? '轉草稿' : '發布'}</button>
+              <button type="button" class="btn sm danger" data-al-del="${escapeHtml(a.id)}">刪除</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-al-edit]').forEach(b => b.addEventListener('click', () => loadArticleToEditor(b.dataset.alEdit)));
+      tbody.querySelectorAll('[data-al-pin]').forEach(b => b.addEventListener('click', () => {
+        const a = contentState.articles.find(x => x.id === b.dataset.alPin);
+        if (a) { a.pinned = !a.pinned; persistContentDrafts(); invalidateContentPreviewGate(); renderArticlesList(); }
+      }));
+      tbody.querySelectorAll('[data-al-status]').forEach(b => b.addEventListener('click', () => {
+        const a = contentState.articles.find(x => x.id === b.dataset.alStatus);
+        if (a) { a.status = a.status === 'published' ? 'draft' : 'published'; persistContentDrafts(); invalidateContentPreviewGate(); renderArticlesList(); }
+      }));
+      tbody.querySelectorAll('[data-al-del]').forEach(b => b.addEventListener('click', () => {
+        const art = contentState.articles.find(x => x.id === b.dataset.alDel);
+        if (!art) return;
+        openConfirm('確認刪除文章', `確定要刪除「${art.title}」嗎？刪除並於預覽確認後上架時，將一併移除遠端 posts/${art.slug}.html 與專屬圖片。`, () => {
+          contentState.articles = contentState.articles.filter(x => x.id !== art.id);
+          if (!contentState.deletedSlugs.includes(art.slug)) contentState.deletedSlugs.push(art.slug);
+          if (contentState.editingArticleId === art.id) resetArticleEditorForm();
+          persistContentDrafts();
+          invalidateContentPreviewGate();
+          renderArticlesList();
+          showToast('已刪除文章並排入待清理清單');
+        });
+      }));
+    }
+
+    ['articlesSearch', 'articlesStatusFilter', 'articlesCatFilter'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('input', renderArticlesList); el.addEventListener('change', renderArticlesList); }
+    });
+    document.getElementById('articlesNewBtn').addEventListener('click', () => { resetArticleEditorForm(); switchView('article-editor'); });
+
+    /* ---- Panel 8: About Site Owner Editor ---- */
+    let draftPhil = [];
+    let draftMilestones = [];
+    let draftAvatarPath = '';
+
+    function renderDynamicAuthorRows() {
+      const philEl = document.getElementById('auPhilList');
+      if (philEl) {
+        philEl.innerHTML = draftPhil.map((p, idx) => `
+          <div class="dynamic-row-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.82rem;">理念卡片 #${idx + 1}</strong>
+              <button type="button" class="btn sm danger" data-rm-phil="${idx}">刪除</button>
+            </div>
+            <div class="form-grid-2">
+              <input class="input" type="text" data-phil-f="${idx}:badge" value="${escapeHtml(p.badge || '')}" placeholder="標籤（例：公開透明）">
+              <input class="input" type="text" data-phil-f="${idx}:title" value="${escapeHtml(p.title || '')}" placeholder="理念標題">
+            </div>
+            <textarea class="textarea" style="min-height:60px;margin-top:8px;" data-phil-f="${idx}:desc" placeholder="理念說明">${escapeHtml(p.desc || '')}</textarea>
+          </div>
+        `).join('');
+        philEl.querySelectorAll('[data-rm-phil]').forEach(b => b.addEventListener('click', () => {
+          draftPhil.splice(Number(b.dataset.rmPhil), 1);
+          renderDynamicAuthorRows();
+          renderAuthorLivePreview();
+        }));
+        philEl.querySelectorAll('[data-phil-f]').forEach(inp => inp.addEventListener('input', () => {
+          const [i, k] = inp.dataset.philF.split(':');
+          draftPhil[Number(i)][k] = inp.value;
+          renderAuthorLivePreview();
+        }));
+      }
+
+      const mileEl = document.getElementById('auMileList');
+      if (mileEl) {
+        mileEl.innerHTML = draftMilestones.map((m, idx) => `
+          <div class="dynamic-row-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.82rem;">歷程里程碑 #${idx + 1}</strong>
+              <button type="button" class="btn sm danger" data-rm-mile="${idx}">刪除</button>
+            </div>
+            <div class="form-grid-2">
+              <input class="input" type="text" data-mile-f="${idx}:period" value="${escapeHtml(m.period || '')}" placeholder="階段／時間（例：第 4 階段）">
+              <input class="input" type="text" data-mile-f="${idx}:title" value="${escapeHtml(m.title || '')}" placeholder="里程碑標題">
+            </div>
+            <textarea class="textarea" style="min-height:58px;margin-top:8px;" data-mile-f="${idx}:desc" placeholder="里程碑說明">${escapeHtml(m.desc || '')}</textarea>
+          </div>
+        `).join('');
+        mileEl.querySelectorAll('[data-rm-mile]').forEach(b => b.addEventListener('click', () => {
+          draftMilestones.splice(Number(b.dataset.rmMile), 1);
+          renderDynamicAuthorRows();
+          renderAuthorLivePreview();
+        }));
+        mileEl.querySelectorAll('[data-mile-f]').forEach(inp => inp.addEventListener('input', () => {
+          const [i, k] = inp.dataset.mileF.split(':');
+          draftMilestones[Number(i)][k] = inp.value;
+          renderAuthorLivePreview();
+        }));
+      }
+    }
+
+    function loadAuthorIntoForm() {
+      const au = contentState.author || cloneDeep(DEFAULT_AUTHOR);
+      draftAvatarPath = au.avatarImage || '';
+      draftPhil = cloneDeep(au.philosophy || []);
+      draftMilestones = cloneDeep(au.milestones || []);
+      document.getElementById('auName').value = au.name || '';
+      document.getElementById('auLocation').value = au.location || '';
+      document.getElementById('auRoleTitle').value = au.roleTitle || '';
+      document.getElementById('auTagline').value = au.tagline || '';
+      document.getElementById('auBioText').value = (au.bioParagraphs || []).join('\n\n');
+      document.getElementById('auExpertise').value = (au.expertise || []).join(', ');
+      document.getElementById('auEmail').value = au.contactEmail || '';
+      const sc = au.socialLinks || {};
+      document.getElementById('auWebsite').value = sc.website || '';
+      document.getElementById('auFb').value = sc.facebook || '';
+      document.getElementById('auIg').value = sc.instagram || '';
+      document.getElementById('auLine').value = sc.line || '';
+      document.getElementById('auThreads').value = sc.threads || '';
+      document.getElementById('auCollabNote').value = au.collaborationNote || '';
+      document.getElementById('auAvatarStatsText').textContent = draftAvatarPath ? '已設定自訂站長頭像' : '目前使用預設品牌標誌';
+      renderDynamicAuthorRows();
+      renderAuthorLivePreview();
+    }
+
+    function collectAuthorFormObj() {
+      const cleanHttp = raw => {
+        const v = String(raw || '').trim();
+        return /^https?:\/\//i.test(v) ? v : '';
+      };
+      return {
+        name: document.getElementById('auName').value.trim() || 'TOM CHEN',
+        roleTitle: document.getElementById('auRoleTitle').value.trim() || '藝途大展站長',
+        tagline: document.getElementById('auTagline').value.trim(),
+        location: document.getElementById('auLocation').value.trim() || '台灣',
+        avatarImage: draftAvatarPath,
+        avatarAlt: (document.getElementById('auName').value.trim() || 'TOM CHEN') + ' 站長照片',
+        bioParagraphs: document.getElementById('auBioText').value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean),
+        expertise: document.getElementById('auExpertise').value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+        philosophy: cloneDeep(draftPhil.filter(p => p.title || p.desc)),
+        milestones: cloneDeep(draftMilestones.filter(m => m.title || m.desc)),
+        contactEmail: document.getElementById('auEmail').value.trim(),
+        socialLinks: {
+          facebook: cleanHttp(document.getElementById('auFb').value),
+          instagram: cleanHttp(document.getElementById('auIg').value),
+          line: cleanHttp(document.getElementById('auLine').value),
+          threads: cleanHttp(document.getElementById('auThreads').value),
+          website: cleanHttp(document.getElementById('auWebsite').value)
+        },
+        collaborationNote: document.getElementById('auCollabNote').value.trim(),
+        updatedAt: '2026-12-12'
+      };
+    }
+
+    function buildAuthorPreviewHtml(au) {
+      const avSrc = resolveAdminAvatar(au);
+      const bios = au.bioParagraphs || [];
+      const socials = [];
+      if (au.contactEmail) socials.push(`<span class="tag tag-hs">${escapeHtml(au.contactEmail)}</span>`);
+      Object.entries(au.socialLinks || {}).forEach(([k, v]) => {
+        if (v) socials.push(`<span class="tag tag-both">${escapeHtml(k.toUpperCase())}</span>`);
+      });
+      return `
+        <div style="display:flex;gap:14px;align-items:center;padding:14px;background:var(--tvet-soft);border:1px solid var(--tvet-border);border-radius:12px;margin-bottom:12px;">
+          <img src="${escapeHtml(avSrc)}" alt="" style="width:68px;height:68px;border-radius:16px;object-fit:cover;background:#FFF;border:1px solid var(--border);flex-shrink:0;">
+          <div style="min-width:0;">
+            <strong style="font-size:1.12rem;display:block;">${escapeHtml(au.name)}</strong>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--tvet-ink);">${escapeHtml(au.roleTitle)}</div>
+            <div style="font-size:0.8rem;color:var(--ink-2);margin-top:4px;">「${escapeHtml(au.tagline)}」</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">${socials.join('')}</div>
+        ${bios.map(p => `<p style="font-size:0.86rem;color:var(--ink-2);margin:0 0 8px;">${escapeHtml(p)}</p>`).join('')}
+        ${(au.philosophy || []).length ? `<div style="margin-top:10px;display:grid;gap:8px;">${au.philosophy.map(c => `<div style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-rail);"><strong>${escapeHtml(c.title)}</strong> <span class="tag tag-hs">${escapeHtml(c.badge)}</span><div style="font-size:0.8rem;color:var(--ink-2);margin-top:2px;">${escapeHtml(c.desc)}</div></div>`).join('')}</div>` : ''}
+        ${(au.milestones || []).length ? `<div style="margin-top:10px;display:grid;gap:6px;">${au.milestones.map(m => `<div style="padding:8px 10px;border-left:3px solid var(--tvet);background:var(--surface-rail);font-size:0.82rem;"><strong>${escapeHtml(m.period)} · ${escapeHtml(m.title)}</strong><div style="color:var(--ink-2);">${escapeHtml(m.desc)}</div></div>`).join('')}</div>` : ''}
+      `;
+    }
+
+    function renderAuthorLivePreview() {
+      const au = collectAuthorFormObj();
+      const slot = document.getElementById('auLivePreviewSlot');
+      if (slot) slot.innerHTML = buildAuthorPreviewHtml(au);
+    }
+
+    document.getElementById('auAvatarInput').addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = '';
+      if (!f || !f.type.startsWith('image/')) return;
+      try {
+        const res = await compressImageViaCanvas(f, 480, 0.86, 480);
+        const key = 'media://author-avatar-' + Date.now();
+        await saveMediaToIdb(key, res.dataUri);
+        draftAvatarPath = key;
+        document.getElementById('auAvatarStatsText').textContent = `自訂頭像（${formatKb(res.origBytes)} → ${formatKb(res.compBytes)} · 480×480）`;
+        renderAuthorLivePreview();
+        showToast('站長頭像已裁切壓縮並套用預覽');
+      } catch (err) { showToast(err.message || '頭像處理失敗'); }
+    });
+    document.getElementById('auRemoveAvatarBtn').addEventListener('click', () => {
+      draftAvatarPath = '';
+      document.getElementById('auAvatarStatsText').textContent = '目前使用預設品牌標誌';
+      renderAuthorLivePreview();
+    });
+    document.getElementById('auAddPhilBtn').addEventListener('click', () => {
+      draftPhil.push({ badge: '理念', title: '', desc: '' });
+      renderDynamicAuthorRows();
+    });
+    document.getElementById('auAddMileBtn').addEventListener('click', () => {
+      draftMilestones.push({ period: `第 ${draftMilestones.length + 1} 階段`, title: '', desc: '' });
+      renderDynamicAuthorRows();
+    });
+    ['auName', 'auLocation', 'auRoleTitle', 'auTagline', 'auBioText', 'auExpertise', 'auEmail', 'auWebsite', 'auFb', 'auIg', 'auLine', 'auThreads', 'auCollabNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderAuthorLivePreview);
+    });
+
+    function saveAuthorChanges(goPreviewAfter = false) {
+      contentState.author = collectAuthorFormObj();
+      persistContentDrafts();
+      invalidateContentPreviewGate();
+      document.getElementById('authorSavedBadge').textContent = '已存為待上架草稿';
+      showToast('已儲存「關於站長」變更，請務必前往預覽確認後上架');
+      if (goPreviewAfter) switchView('content-publish');
+    }
+    document.getElementById('authorForm').addEventListener('submit', e => { e.preventDefault(); saveAuthorChanges(false); });
+    document.getElementById('auSaveAndGoPreviewBtn').addEventListener('click', () => saveAuthorChanges(true));
+    document.getElementById('auResetBtn').addEventListener('click', () => {
+      contentState.author = cloneDeep(DEFAULT_AUTHOR);
+      persistContentDrafts();
+      loadAuthorIntoForm();
+      invalidateContentPreviewGate();
+      showToast('已恢復為線上基準版本');
+    });
+
+    /* ---- Panel 9: Content Publish + Mandatory 4-Tab Preview Modal ---- */
+    function buildPlannedRepoFileOps() {
+      const published = contentState.articles.filter(a => a.status === 'published');
+      const ops = [
+        { op: 'UPSERT', path: 'articles.json', desc: `收錄 ${contentState.articles.length} 篇文章（公開 ${published.length} 篇）` },
+        { op: 'UPSERT', path: 'author.json', desc: `站長 ${contentState.author.name} 關於頁資料` },
+        { op: 'UPSERT', path: 'sitemap.xml', desc: `首頁＋${published.length} 篇獨立文章網址` },
+      ];
+      published.forEach(a => {
+        ops.push({ op: 'UPSERT', path: `posts/${a.slug}.html`, desc: `獨立 FB/LINE OG 卡片與全文頁` });
+      });
+      Object.keys(contentState.mediaCache).forEach(k => {
+        if (JSON.stringify(contentState.articles).includes(k)) {
+          ops.push({ op: 'UPLOAD', path: `assets/posts/${k.replace('media://', '')}.jpg`, desc: '壓縮後文章圖片' });
+        }
+        if (contentState.author && contentState.author.avatarImage === k) {
+          ops.push({ op: 'UPLOAD', path: `assets/author/${k.replace('media://', '')}.jpg`, desc: '站長頭像 (480×480 JPEG)' });
+        }
+      });
+      contentState.deletedSlugs.forEach(sl => {
+        ops.push({ op: 'DELETE', path: `posts/${sl}.html`, desc: '清理已刪除文章靜態頁' });
+        ops.push({ op: 'DELETE', path: `assets/posts/${sl}-*`, desc: '清理該文章專屬圖片（存在時移除）' });
+      });
+      return ops;
+    }
+
+    function renderContentPublishView() {
+      syncContentBadges();
+      updatePreviewGateUI();
+      const diff = computeContentDiffSummary();
+      const ops = buildPlannedRepoFileOps();
+      const box = document.getElementById('contentDiffSummaryBox');
+      if (box) {
+        box.innerHTML = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="tag tag-tvet tabular">文章：新增 ${diff.addedArticles.length} / 修改 ${diff.modifiedArticles.length} / 刪除 ${diff.deletedArticles.length}</span>
+            <span class="tag ${diff.authorChanged ? 'tag-hs' : 'tag-neutral'}">關於站長：${diff.authorChanged ? '有未上架變更' : '與基準一致'}</span>
+            <span class="tag tag-both tabular">預計 Atomic Commit 檔案操作：${ops.length} 項</span>
+          </div>
+          <div style="display:grid;gap:6px;">
+            ${ops.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface-rail);flex-wrap:wrap;"><span><span class="tag ${o.op === 'DELETE' ? 'tag-hs' : 'tag-tvet'}">${o.op}</span> <code>${escapeHtml(o.path)}</code></span><span class="field-hint">${escapeHtml(o.desc)}</span></div>`).join('')}
+          </div>
+        `;
+      }
+      const patMirror = document.getElementById('contentGhTokenMirror');
+      const mainPat = document.getElementById('ghToken');
+      if (patMirror && mainPat && mainPat.value && !patMirror.value) patMirror.value = mainPat.value;
+    }
+
+    const patMirrorEl = document.getElementById('contentGhTokenMirror');
+    if (patMirrorEl) {
+      patMirrorEl.addEventListener('input', () => {
+        const mainPat = document.getElementById('ghToken');
+        if (mainPat) mainPat.value = patMirrorEl.value;
+      });
+    }
+
+    function renderPrePublishModalTab() {
+      const tab = contentState.ppActiveTab;
+      document.querySelectorAll('[data-pp-tab]').forEach(b => {
+        b.className = b.dataset.ppTab === tab ? 'btn sm forest' : 'btn sm';
+      });
+      const body = document.getElementById('prePublishBody');
+      if (!body) return;
+      const published = contentState.articles.filter(a => a.status === 'published');
+
+      if (tab === 'insights') {
+        body.innerHTML = `
+          <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>前台「站長觀點」專區公開文章預覽（共 ${published.length} 篇；草稿不公開）</strong>
+            <span class="tag tag-tvet">真實套用目前圖片與排版</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            ${published.map(a => `
+              <article class="card" style="padding:14px;">
+                <img src="${escapeHtml(resolveAdminImg(a.coverImage))}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px;">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                  ${a.pinned ? '<span class="tag tag-hs">置頂</span>' : ''}
+                  <span class="tag tag-tvet">${escapeHtml(a.category)}</span>
+                </div>
+                <strong style="display:block;font-size:0.98rem;margin-bottom:6px;">${escapeHtml(a.title)}</strong>
+                <div style="font-size:0.82rem;color:var(--ink-2);">${escapeHtml(a.excerpt)}</div>
+              </article>
+            `).join('') || '<div class="status-box status-warn">目前沒有狀態為「已發布」的文章。</div>'}
+          </div>
+        `;
+      } else if (tab === 'about') {
+        body.innerHTML = buildAuthorPreviewHtml(contentState.author);
+      } else if (tab === 'social') {
+        const list = published.length ? published : contentState.articles;
+        if (!contentState.ppSocialId || !list.some(x => x.id === contentState.ppSocialId)) {
+          contentState.ppSocialId = list[0] ? list[0].id : null;
+        }
+        const art = list.find(x => x.id === contentState.ppSocialId);
+        if (!art) { body.innerHTML = '<div class="status-box status-warn">尚未建立文章。</div>'; return; }
+        const cSrc = resolveAdminImg(art.coverImage);
+        body.innerHTML = `
+          <div style="margin-bottom:14px;">
+            <label for="ppSocialSelect" style="font-weight:700;font-size:0.85rem;margin-right:8px;">檢視文章：</label>
+            <select id="ppSocialSelect" class="select" style="width:auto;max-width:100%;">
+              ${list.map(x => `<option value="${escapeHtml(x.id)}" ${x.id === art.id ? 'selected' : ''}>${escapeHtml(x.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">
+            <div>
+              <strong style="display:block;margin-bottom:6px;font-size:0.86rem;">Facebook 卡片</strong>
+              <div class="fb-sim-card">
+                <img src="${escapeHtml(cSrc)}" alt="">
+                <div style="padding:10px 12px;background:#F0F2F5;">
+                  <div style="font-size:0.68rem;color:#65676B;">TOM77777TW-DOTCOM.GITHUB.IO</div>
+                  <strong style="display:block;font-size:0.88rem;">${escapeHtml(art.title)}</strong>
+                  <div style="font-size:0.76rem;color:#65676B;">${escapeHtml(art.excerpt)}</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <strong style="display:block;margin-bottom:6px;font-size:0.86rem;">LINE 聊天室氣泡</strong>
+              <div class="line-sim-stage">
+                <div class="line-sim-bubble">
+                  <img src="${escapeHtml(cSrc)}" alt="">
+                  <div style="padding:10px 12px;">
+                    <strong style="display:block;font-size:0.84rem;">${escapeHtml(art.title)}</strong>
+                    <div style="font-size:0.74rem;color:var(--ink-2);margin-top:3px;">${escapeHtml(art.excerpt)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong style="font-size:0.86rem;">IG 圖卡繪製結果</strong>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="btn sm ${contentState.ppIgRatio === '9:16' ? 'forest' : ''}" id="ppIg916">9:16</button>
+                  <button type="button" class="btn sm ${contentState.ppIgRatio === '4:5' ? 'forest' : ''}" id="ppIg45">4:5</button>
+                </div>
+              </div>
+              <div style="background:var(--surface-2);padding:8px;border-radius:10px;text-align:center;">
+                <canvas id="ppIgCanvas" width="1080" height="1920" style="max-width:100%;max-height:300px;height:auto;border-radius:8px;"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('ppSocialSelect').addEventListener('change', e => { contentState.ppSocialId = e.target.value; renderPrePublishModalTab(); });
+        document.getElementById('ppIg916').addEventListener('click', () => { contentState.ppIgRatio = '9:16'; renderPrePublishModalTab(); });
+        document.getElementById('ppIg45').addEventListener('click', () => { contentState.ppIgRatio = '4:5'; renderPrePublishModalTab(); });
+        drawAdminIgCanvas(document.getElementById('ppIgCanvas'), art, contentState.ppIgRatio);
+      } else {
+        const ops = buildPlannedRepoFileOps();
+        body.innerHTML = `
+          <div style="margin-bottom:10px;"><strong>即將由 GitHub Git Trees Atomic Commit 提交的檔案清單</strong></div>
+          <pre class="code-manifest-box">${escapeHtml(ops.map(o => `[${o.op.padEnd(6, ' ')}] ${o.path}  // ${o.desc}`).join('\n'))}</pre>
+        `;
+      }
+    }
+
+    function openPrePublishModal() {
+      contentState.ppActiveTab = 'insights';
+      const chk = document.getElementById('previewConfirmCheck');
+      const btn = document.getElementById('confirmPreviewBtn');
+      chk.checked = isPreviewConfirmedForCurrentState();
+      btn.disabled = !chk.checked;
+      renderPrePublishModalTab();
+      const modal = document.getElementById('prePublishPreviewModal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePrePublishModal() {
+      const modal = document.getElementById('prePublishPreviewModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('openPrePublishPreviewBtn').addEventListener('click', openPrePublishModal);
+    document.getElementById('closePrePublishBtn').addEventListener('click', closePrePublishModal);
+    document.getElementById('cancelPrePublishBtn').addEventListener('click', closePrePublishModal);
+    document.querySelectorAll('[data-pp-tab]').forEach(btn => {
+      btn.addEventListener('click', () => { contentState.ppActiveTab = btn.dataset.ppTab; renderPrePublishModalTab(); });
+    });
+    document.getElementById('previewConfirmCheck').addEventListener('change', e => {
+      document.getElementById('confirmPreviewBtn').disabled = !e.target.checked;
+    });
+    document.getElementById('confirmPreviewBtn').addEventListener('click', () => {
+      if (!document.getElementById('previewConfirmCheck').checked) return;
+      contentState.confirmedSnapshotHash = computeContentSnapshotHash();
+      closePrePublishModal();
+      updatePreviewGateUI();
+      showToast('已確認預覽無誤，正式上架按鈕已解鎖！');
+    });
+
+    /* ---- Client-side Static Article & Sitemap Generators for Atomic Commit ---- */
+    function buildClientSitemapXml(published) {
+      const urls = [`  <url>\n    <loc>${CONTENT_SITE_BASE}</loc>\n    <lastmod>2026-12-12</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`];
+      published.forEach(a => {
+        urls.push(`  <url>\n    <loc>${CONTENT_SITE_BASE}posts/${escapeHtml(a.slug)}.html</loc>\n    <lastmod>${escapeHtml(a.updatedAt || a.publishedAt || '2026-12-12')}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+      });
+      return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n';
+    }
+
+    function buildClientStaticArticleHtml(art, allPublished, au) {
+      const slug = art.slug;
+      const pageUrl = CONTENT_SITE_BASE + 'posts/' + slug + '.html';
+      const coverPath = art.coverImage && art.coverImage.startsWith('assets/') ? (CONTENT_SITE_BASE + art.coverImage) : (CONTENT_SITE_BASE + 'og-image.png');
+      const coverSrc = art.coverImage && art.coverImage.startsWith('assets/') ? ('../' + art.coverImage) : '../og-image.png';
+      const bodyResolved = renderAdminMarkdown(String(art.body || '').replace(/\]\(assets\//g, '](../assets/'));
+      const jsonLd = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: art.title,
+        description: art.excerpt || '',
+        image: coverPath,
+        datePublished: art.publishedAt || '2026-12-12',
+        author: { '@type': 'Person', name: au.name || 'TOM CHEN' },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl }
+      }).replace(/</g, '\\u003c');
+      const clientObj = JSON.stringify({
+        slug, title: art.title, category: art.category || '站長觀點', publishedAt: art.publishedAt || '2026-12-12',
+        excerpt: art.excerpt || '', igQuote: art.igQuote || art.excerpt || '', tags: art.tags || [],
+        author: au.name || 'TOM CHEN', url: pageUrl, coverSrc, iconSrc: '../icon-192.png'
+      }).replace(/</g, '\\u003c');
+      return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">` +
+        `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NKZTHRZ7');<\/script>` +
+        `<title>${escapeHtml(art.title)}｜藝途大展站長觀點</title><link rel="canonical" href="${escapeHtml(pageUrl)}"><meta name="description" content="${escapeHtml(art.excerpt || '')}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(art.title)}"><meta property="og:description" content="${escapeHtml(art.excerpt || '')}"><meta property="og:url" content="${escapeHtml(pageUrl)}"><meta property="og:image" content="${escapeHtml(coverPath)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${escapeHtml(coverPath)}"><link rel="icon" type="image/x-icon" href="../favicon.ico"><script type="application/ld+json">${jsonLd}<\/script>` +
+        `<style>body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#F6F4EF;color:#1A2822;line-height:1.78}a{color:#115643;text-decoration:none}.top{background:#FAF9F5;border-bottom:1px solid #E2DED5;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}.wrap{max-width:860px;margin:0 auto;padding:24px 16px}.box{background:#FFF;border:1px solid #E2DED5;border-radius:16px;padding:24px}figure{margin:0 0 18px;border-radius:12px;overflow:hidden;border:1px solid #E2DED5}figure img{width:100%;max-height:440px;object-fit:cover;display:block}figcaption{padding:8px;font-size:.82rem;color:#6C7B73;text-align:center}</style></head>` +
+        `<body><header class="top"><a href="../index.html"><img src="../brand-logo.png" alt="藝途大展" style="height:32px;"></a><div><a href="../index.html?tab=insights" style="margin-right:12px;font-weight:700;">← 更多站長觀點</a><a href="../index.html?tab=about" style="font-weight:700;">關於站長</a></div></header>` +
+        `<main class="wrap"><article class="box"><h1>${escapeHtml(art.title)}</h1><p style="color:#115643;font-weight:700;">${escapeHtml(art.subtitle || '')}</p><p style="color:#6C7B73;font-size:.88rem;">作者：${escapeHtml(au.name || 'TOM CHEN')} · ${escapeHtml(art.publishedAt || '')}</p>` +
+        `<figure><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(art.title)}">${art.coverCaption ? `<figcaption>${escapeHtml(art.coverCaption)}</figcaption>` : ''}</figure>` +
+        `<div>${bodyResolved}</div><hr style="border:none;border-top:1px solid #E2DED5;margin:20px 0;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener noreferrer">Facebook 分享 ↗</a> · <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(art.title)}" target="_blank" rel="noopener noreferrer">LINE 分享 ↗</a></div></article></main><script>window.__YITU_POST__=${clientObj};<\/script></body></html>`;
+    }
+
+    /* ---- Atomic Commit via GitHub Git Data API ---- */
+    document.getElementById('publishContentGhBtn').addEventListener('click', async () => {
+      if (!isPreviewConfirmedForCurrentState()) {
+        showToast('請先完成上架前預覽確認');
+        return;
+      }
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const message = document.getElementById('contentGhMessage').value.trim() || 'Publish Yitu insights & author update';
+      const token = (document.getElementById('contentGhTokenMirror').value || document.getElementById('ghToken').value || '').trim();
+      const out = document.getElementById('contentGhStatusBox');
+
+      if (!owner || !repo || !token) {
+        out.innerHTML = '<div class="status-box status-warn">請先貼上具 Repo 寫入權限的 GitHub Fine-grained PAT。</div>';
+        return;
+      }
+
+      out.innerHTML = '<div class="status-box status-warn">正在打包圖片、靜態分享頁與 JSON，透過 Git Trees Atomic Commit 上傳...</div>';
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      const apiRoot = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+
+      async function createBlob(base64Content) {
+        const r = await fetch(`${apiRoot}/git/blobs`, {
+          method: 'POST', headers,
+          body: JSON.stringify({ content: base64Content, encoding: 'base64' })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.message || `Blob HTTP ${r.status}`);
+        return d.sha;
+      }
+
+      try {
+        const refRes = await fetch(`${apiRoot}/git/ref/heads/${encodeURIComponent(branch)}`, { headers });
+        const refData = await refRes.json();
+        if (!refRes.ok) throw new Error(refData.message || '無法取得分支狀態');
+        const headCommitSha = refData.object.sha;
+
+        const comRes = await fetch(`${apiRoot}/git/commits/${headCommitSha}`, { headers });
+        const comData = await comRes.json();
+        const baseTreeSha = comData.tree.sha;
+
+        const treeRes = await fetch(`${apiRoot}/git/trees/${baseTreeSha}?recursive=1`, { headers });
+        const treeData = await treeRes.json();
+        const existingPaths = new Set((treeData.tree || []).filter(x => x.type === 'blob').map(x => x.path));
+
+        const uploadedMediaKeys = [];
+        const finalArticles = cloneDeep(contentState.articles);
+        const treeItems = [];
+
+        // Materialize pending media:// images to assets/posts/
+        for (const art of finalArticles) {
+          let inlineIdx = 1;
+          if (art.coverImage && art.coverImage.startsWith('media://') && contentState.mediaCache[art.coverImage]) {
+            const rawB64 = contentState.mediaCache[art.coverImage].split(',')[1];
+            const path = `assets/posts/${art.slug}-cover.jpg`;
+            const sha = await createBlob(rawB64);
+            treeItems.push({ path, mode: '100644', type: 'blob', sha });
+            uploadedMediaKeys.push(art.coverImage);
+            art.coverImage = path;
+          }
+          for (const key of Object.keys(contentState.mediaCache)) {
+            if (art.body && art.body.includes(key)) {
+              const rawB64 = contentState.mediaCache[key].split(',')[1];
+              const path = `assets/posts/${art.slug}-img-${inlineIdx++}.jpg`;
+              const sha = await createBlob(rawB64);
+              treeItems.push({ path, mode: '100644', type: 'blob', sha });
+              uploadedMediaKeys.push(key);
+              art.body = art.body.split(key).join(path);
+            }
+          }
+          art.images = collectReferencedImages(art.coverImage, art.body);
+        }
+
+        const finalAuthor = cloneDeep(contentState.author);
+        if (finalAuthor.avatarImage && finalAuthor.avatarImage.startsWith('media://') && contentState.mediaCache[finalAuthor.avatarImage]) {
+          const rawB64 = contentState.mediaCache[finalAuthor.avatarImage].split(',')[1];
+          const path = `assets/author/avatar-${Date.now()}.jpg`;
+          const sha = await createBlob(rawB64);
+          treeItems.push({ path, mode: '100644', type: 'blob', sha });
+          uploadedMediaKeys.push(finalAuthor.avatarImage);
+          finalAuthor.avatarImage = path;
+          existingPaths.forEach(ep => {
+            if (ep.startsWith('assets/author/') && ep !== path) {
+              treeItems.push({ path: ep, mode: '100644', type: 'blob', sha: null });
+            }
+          });
+        }
+
+        const published = finalArticles.filter(a => a.status === 'published');
+        const articlesPayload = JSON.stringify({
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          categories: ['升學趨勢', '作品集與備審', '考科與志願策略', '設計職涯觀察', '師長與家長專欄'],
+          articles: finalArticles
+        }, null, 2);
+        const authorPayload = JSON.stringify(finalAuthor, null, 2);
+        const sitemapPayload = buildClientSitemapXml(published);
+
+        treeItems.push({ path: 'articles.json', mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(articlesPayload)) });
+        treeItems.push({ path: 'author.json', mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(authorPayload)) });
+        treeItems.push({ path: 'sitemap.xml', mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(sitemapPayload)) });
+
+        for (const art of published) {
+          const postHtml = buildClientStaticArticleHtml(art, published, finalAuthor);
+          treeItems.push({ path: `posts/${art.slug}.html`, mode: '100644', type: 'blob', sha: await createBlob(utf8ToBase64(postHtml)) });
+        }
+
+        // Delete posts/*.html and assets/posts/<slug>-* for deleted slugs
+        contentState.deletedSlugs.forEach(sl => {
+          const pHtml = `posts/${sl}.html`;
+          if (existingPaths.has(pHtml)) treeItems.push({ path: pHtml, mode: '100644', type: 'blob', sha: null });
+          existingPaths.forEach(ep => {
+            if (ep.startsWith(`assets/posts/${sl}-`)) treeItems.push({ path: ep, mode: '100644', type: 'blob', sha: null });
+          });
+        });
+
+        const newTreeRes = await fetch(`${apiRoot}/git/trees`, {
+          method: 'POST', headers,
+          body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
+        });
+        const newTreeData = await newTreeRes.json();
+        if (!newTreeRes.ok) throw new Error(newTreeData.message || '建立 Tree 失敗');
+
+        const newComRes = await fetch(`${apiRoot}/git/commits`, {
+          method: 'POST', headers,
+          body: JSON.stringify({ message, tree: newTreeData.sha, parents: [headCommitSha] })
+        });
+        const newComData = await newComRes.json();
+        if (!newComRes.ok) throw new Error(newComData.message || '建立 Commit 失敗');
+
+        const patchRes = await fetch(`${apiRoot}/git/refs/heads/${encodeURIComponent(branch)}`, {
+          method: 'PATCH', headers,
+          body: JSON.stringify({ sha: newComData.sha })
+        });
+        const patchData = await patchRes.json();
+        if (!patchRes.ok) throw new Error(patchData.message || '更新分支失敗');
+
+        DEFAULT_ARTICLES = cloneDeep(finalArticles);
+        DEFAULT_AUTHOR = cloneDeep(finalAuthor);
+        contentState.articles = cloneDeep(finalArticles);
+        contentState.author = cloneDeep(finalAuthor);
+        contentState.deletedSlugs = [];
+        await deleteMediaKeysFromIdb(uploadedMediaKeys);
+        persistContentDrafts();
+        invalidateContentPreviewGate();
+        loadAuthorIntoForm();
+        renderArticlesList();
+        renderContentPublishView();
+
+        out.innerHTML = `<div class="status-box status-ok">✓ 已透過單一 Atomic Commit 正式上架（SHA: ${escapeHtml(newComData.sha.slice(0, 7))}）！GitHub Pages 約 30 秒完成同步上線。</div>`;
+        showToast('已完成正式上架並同步清理待刪檔案');
+      } catch (err) {
+        out.innerHTML = `<div class="status-box status-err">上架失敗：${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    document.getElementById('dlArticlesJsonBtn').addEventListener('click', () => {
+      const s = JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), categories: ["升學趨勢", "作品集與備審", "考科與志願策略", "設計職涯觀察", "師長與家長專欄"], articles: contentState.articles }, null, 2);
+      downloadTextFile('articles.json', s, 'application/json;charset=utf-8;');
+    });
+    document.getElementById('dlAuthorJsonBtn').addEventListener('click', () => {
+      downloadTextFile('author.json', JSON.stringify(contentState.author, null, 2), 'application/json;charset=utf-8;');
+    });
+    document.getElementById('dlSitemapXmlBtn').addEventListener('click', () => {
+      downloadTextFile('sitemap.xml', buildClientSitemapXml(contentState.articles.filter(a => a.status === 'published')), 'application/xml;charset=utf-8;');
+    });
+    document.getElementById('restoreContentBaselineBtn').addEventListener('click', () => {
+      openConfirm('還原為線上基準資料', '此操作會捨棄尚未發布的文章與關於站長草稿變更，確定還原嗎？', () => {
+        contentState.articles = cloneDeep(DEFAULT_ARTICLES);
+        contentState.author = cloneDeep(DEFAULT_AUTHOR);
+        contentState.deletedSlugs = [];
+        try {
+          localStorage.removeItem(ARTICLES_DRAFT_KEY);
+          localStorage.removeItem(AUTHOR_DRAFT_KEY);
+          localStorage.removeItem(DELETED_SLUGS_KEY);
+        } catch (e) {}
+        loadAuthorIntoForm();
+        resetArticleEditorForm();
+        invalidateContentPreviewGate();
+        renderArticlesList();
+        renderContentPublishView();
+        showToast('已還原為線上基準資料');
+      });
+    });
+
+    async function initAdminV2Content() {
+      await loadAllMediaFromIdb();
+      try {
+        if (window.location && window.location.protocol !== 'file:') {
+          const [ar, au] = await Promise.all([
+            fetch('./articles.json', { cache: 'no-store' }),
+            fetch('./author.json', { cache: 'no-store' })
+          ]);
+          if (ar.ok) {
+            const ad = await ar.json();
+            if (Array.isArray(ad && ad.articles)) DEFAULT_ARTICLES = ad.articles;
+          }
+          if (au.ok) {
+            const aud = await au.json();
+            if (aud && aud.name) DEFAULT_AUTHOR = aud;
+          }
+        }
+      } catch (e) {}
+      loadContentDrafts();
+      loadAuthorIntoForm();
+      resetArticleEditorForm();
+      renderArticlesList();
+      renderContentPublishView();
+    }
+
+    initAdminV2Content();
+    
+
   </script>
 </body>
 </html>

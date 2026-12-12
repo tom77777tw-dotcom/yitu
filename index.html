@@ -2380,6 +2380,437 @@
         break-inside: avoid;
       }
     }
+
+    /* =========================================================
+       V2: 站長觀點 (Insights) & 關於站長 (About) & Social Share Modals
+    ========================================================= */
+    .toast { z-index: 120; }
+
+    .footer-tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tvet-ink);
+      cursor: pointer;
+    }
+    .footer-tab-btn:hover {
+      background: var(--tvet-soft);
+      border-color: var(--tvet-border);
+    }
+
+    /* Overview bottom Insights Preview Strip */
+    .overview-insights-wrap {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .ov-ins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ov-ins-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ov-ins-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .ov-ins-thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .ov-ins-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ov-ins-body {
+      padding: 13px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .ov-ins-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .ov-ins-excerpt {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Insights Main Panel */
+    .ins-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    .ins-author-card {
+      background: linear-gradient(155deg, #FAF9F5 0%, #E9F5F0 100%);
+      border: 1px solid var(--tvet-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ins-filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .ins-cat-pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .ins-cat-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-rail);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ins-cat-pill:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .ins-cat-pill.active {
+      background: var(--tvet);
+      border-color: var(--tvet);
+      color: #FFFFFF;
+    }
+    .ins-pinned-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(280px, 1.05fr) minmax(0, 1fr);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .ins-pinned-media {
+      background: var(--surface-2);
+      min-height: 240px;
+      overflow: hidden;
+    }
+    .ins-pinned-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ins-pinned-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ins-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ins-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .ins-thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .ins-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ins-card-body {
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .ins-card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Social Share Buttons */
+    .btn.social-fb { background: #1877F2; border-color: #1877F2; color: #FFFFFF; }
+    .btn.social-fb:hover { background: #1463CC; }
+    .btn.social-line { background: #06C755; border-color: #06C755; color: #FFFFFF; }
+    .btn.social-line:hover { background: #05A948; }
+    .btn.social-ig { background: linear-gradient(135deg, #D64E1B 0%, #B8326A 100%); border-color: transparent; color: #FFFFFF; }
+    .btn.social-ig:hover { filter: brightness(0.95); }
+
+    /* About Site Owner Panel */
+    .about-hero-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FAF9F5 55%, #E9F5F0 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .about-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      border: 2px solid var(--tvet-border);
+      background: #FFFFFF;
+      object-fit: cover;
+      box-shadow: var(--shadow-xs);
+    }
+    .about-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.9fr);
+      gap: 18px;
+      margin-bottom: 18px;
+      align-items: start;
+    }
+    .about-phil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .about-milestone-item {
+      padding: 12px 14px;
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tvet);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Dedicated Insights & IG Modals */
+    .yitu-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(26, 40, 34, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .yitu-modal.is-ig-top {
+      z-index: 105;
+    }
+    .yitu-modal.open {
+      display: flex;
+    }
+    .yitu-modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .yitu-modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-rail);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .yitu-modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .yitu-modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-rail);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .prose-yitu {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.82;
+    }
+    .prose-yitu h2 {
+      margin: 24px 0 10px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      padding-left: 10px;
+      border-left: 4px solid var(--tvet);
+    }
+    .prose-yitu h3 {
+      margin: 18px 0 8px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--tvet-ink);
+    }
+    .prose-yitu p { margin: 0 0 13px; }
+    .prose-yitu ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose-yitu li { margin-bottom: 6px; }
+    .prose-yitu blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: var(--tvet-soft);
+      border-left: 4px solid var(--tvet);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 600;
+    }
+    .prose-yitu .tip-box {
+      margin: 14px 0;
+      padding: 12px 15px;
+      background: var(--ochre-bg);
+      border: 1px solid var(--ochre-border);
+      border-radius: var(--radius-sm);
+      color: var(--ochre-ink);
+      font-size: 0.92rem;
+    }
+    .prose-yitu figure {
+      margin: 16px 0;
+      background: var(--surface-rail);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .prose-yitu figure img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .prose-yitu figcaption {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .prose-yitu code {
+      font-size: 0.86em;
+      background: var(--surface-2);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .ig-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .ig-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .ig-stage canvas {
+      max-width: 100%;
+      max-height: 420px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 1180px) {
+      .ins-grid, .ov-ins-grid, .about-phil-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ins-hero-grid, .ins-pinned-card, .about-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .ins-grid, .ov-ins-grid, .about-phil-grid, .ig-studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-hero-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .about-avatar {
+        width: 84px;
+        height: 84px;
+      }
+      .yitu-modal-body {
+        padding: 16px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2441,6 +2872,19 @@
           <span class="rail-item-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>準備時程</span>
+          </span>
+        </button>
+        <button type="button" class="rail-item" data-tab="insights">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>站長觀點</span>
+          </span>
+          <span class="rail-count is-accent tabular" id="railInsightCount">3</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="about">
+          <span class="rail-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>關於站長</span>
           </span>
         </button>
         <button type="button" class="rail-item" data-tab="resources">
@@ -2650,6 +3094,21 @@
           <div class="info-callout">
             <strong>雙軌交會提醒：</strong>許多頂尖設計院校同時招收高中生與高職生（如臺藝大視傳／數媒、臺科大、北科大、雲科大、實踐、中原、銘傳、亞大等），但名額與參採科目完全獨立計算。建議與老師或家長先在「全台校系探索」並排比較，再赴官方簡章確認資格。
           </div>
+
+          <!-- Latest Site Owner Insights Preview (kept cleanly below 116 Timeline) -->
+          <section class="overview-insights-wrap" id="overviewInsightsSection" aria-label="站長觀點最新專文">
+            <div class="sec-head">
+              <div>
+                <h2 style="margin:0;">站長觀點｜最新升學與作品集筆記</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--ink-2);">站長 TOM CHEN 定期整理的 116 雙軌升學觀察、備審實戰與職涯解析，支援一鍵分享至 FB／LINE／IG。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm" data-tab="about">認識站長</button>
+                <button type="button" class="btn sm forest" data-tab="insights">看全部站長觀點 →</button>
+              </div>
+            </div>
+            <div class="ov-ins-grid" id="overviewInsightsGrid"></div>
+          </section>
         </section>
 
         <!-- 1.5. Interactive Beginner Guide Panel (新手教學) -->
@@ -3018,6 +3477,73 @@
 
           <div id="savedList"></div>
         </section>
+
+        <!-- 8. Site Owner Insights Panel (站長觀點) -->
+        <section id="insights" class="panel" aria-labelledby="insightsHeading">
+          <div class="sec-head">
+            <h2 id="insightsHeading">站長觀點｜美術設計升學深思筆記</h2>
+            <span class="tag tag-tvet tabular" id="insightsCountBadge">已公開 3 篇專文</span>
+          </div>
+
+          <div class="ins-hero-grid">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="tag tag-hs" style="margin-bottom:8px;">原創專欄 · 台灣美術設計升學實戰觀察</span>
+                <h3 style="margin:4px 0 8px;font-size:1.25rem;line-height:1.35;">幫你把繁雜的 116 簡章、作品集與雙軌選擇，拆解成讀得懂的具體行動</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--ink-2);">
+                  每篇文章皆可一鍵產生 <strong>Facebook</strong>、<strong>LINE</strong> 專屬縮圖預覽頁與 <strong>Instagram</strong> 限動／貼文圖卡，方便轉貼給同學、老師或家人討論。
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="tag tag-neutral">支援 FB / LINE 圖文分享</span>
+                <span class="tag tag-tvet">內建 IG 9:16 限動 &amp; 4:5 圖卡下載</span>
+              </div>
+            </div>
+
+            <aside class="ins-author-card" id="insightsAuthorMiniCard">
+              <div>
+                <div style="font-size:0.74rem;font-weight:800;color:var(--tvet-ink);letter-spacing:0.04em;">AUTHOR · 藝途大展站長</div>
+                <strong style="display:block;font-size:1.06rem;margin:4px 0;" id="insMiniAuthorName">TOM CHEN</strong>
+                <p style="margin:0;font-size:0.84rem;color:var(--ink-2);" id="insMiniAuthorTagline">幫每一位想走美術與設計的孩子，和陪伴他們的師長家長，先把路看清楚再勇敢出發。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm forest" data-tab="about">關於站長與理念 →</button>
+                <a class="btn sm" href="mailto:tom77777tw@gmail.com">聯絡我們</a>
+              </div>
+            </aside>
+          </div>
+
+          <div class="ins-filter-card">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <label for="insightsSearchInput" class="sr-only">搜尋站長觀點文章</label>
+              <input id="insightsSearchInput" class="input" type="search" placeholder="搜尋文章標題、關鍵字或標籤（例：作品集、統測、AI、雙軌）..." style="flex:1;min-width:220px;">
+              <label for="insightsSortSelect" class="sr-only">排序文章</label>
+              <select id="insightsSortSelect" class="select" style="width:auto;min-width:165px;">
+                <option value="pinned-date">置頂與最新發布</option>
+                <option value="newest">發布日期由新到舊</option>
+                <option value="reading">閱讀時間較短優先</option>
+              </select>
+            </div>
+            <div class="ins-cat-pills" id="insightsCatPills" role="group" aria-label="站長觀點分類篩選"></div>
+          </div>
+
+          <div id="insightsPinnedSlot"></div>
+          <div class="ins-grid" id="insightsGrid"></div>
+          <div id="insightsEmptyState" class="card" style="display:none;text-align:center;padding:30px;">
+            <strong style="display:block;margin-bottom:6px;">目前篩選條件下沒有符合的文章</strong>
+            <p style="margin:0 0 12px;color:var(--ink-muted);font-size:0.88rem;">請嘗試清除關鍵字或切換回全部分類。</p>
+            <button type="button" class="btn sm primary" id="insightsResetFilterBtn">重設文章篩選</button>
+          </div>
+        </section>
+
+        <!-- 9. About Site Owner Panel (關於站長) -->
+        <section id="about" class="panel" aria-labelledby="aboutHeading">
+          <div class="sec-head">
+            <h2 id="aboutHeading">關於站長｜TOM CHEN 與「藝途大展」的初心</h2>
+            <button type="button" class="btn sm forest" data-tab="insights">閱讀站長觀點專欄 →</button>
+          </div>
+          <div id="aboutPageBody"></div>
+        </section>
       </main>
 
       <!-- Footer -->
@@ -3065,6 +3591,8 @@
           <div>
             <strong style="color:var(--ink);font-size:0.88rem;">主要官方查核連結</strong>
             <div class="footer-links">
+              <button type="button" class="footer-tab-btn" data-tab="insights">站長觀點專區</button>
+              <button type="button" class="footer-tab-btn" data-tab="about">關於站長</button>
               <a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener noreferrer">大考中心</a>
               <a href="https://www.cape.edu.tw/" target="_blank" rel="noopener noreferrer">術科考試委員會</a>
               <a href="https://www.cac.edu.tw/" target="_blank" rel="noopener noreferrer">大學甄選會</a>
@@ -3114,6 +3642,8 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
       <button type="button" class="btn forest" data-tab="guide" style="grid-column:1 / -1;">新手教學（學生／老師／家長）</button>
+      <button type="button" class="btn primary" data-tab="insights">站長觀點 (<span id="sheetInsightCount">3</span>)</button>
+      <button type="button" class="btn" data-tab="about">關於站長 (TOM CHEN)</button>
       <button type="button" class="btn" data-tab="career">領域與職涯 (7)</button>
       <button type="button" class="btn" data-tab="resources">官方資源入口</button>
       <button type="button" class="btn primary" data-tab="saved">我的志願 (<span id="sheetSavedCount">0</span>)</button>
@@ -3183,6 +3713,63 @@
         <button type="button" class="btn sm subtle" id="closeCompareModalBtn">✕ 關閉</button>
       </div>
       <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+
+  <!-- Insight Full-Article Reader Modal -->
+  <div class="yitu-modal no-print" id="insightReaderModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="insightReaderTitle">
+    <div class="yitu-modal-dialog">
+      <div class="yitu-modal-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+          <span class="tag tag-tvet" id="insightReaderCat">站長觀點</span>
+          <span style="font-size:0.82rem;color:var(--ink-muted);" id="insightReaderMeta">TOM CHEN</span>
+        </div>
+        <button type="button" class="btn sm subtle" id="closeInsightReaderBtn" aria-label="關閉文章閱讀視窗">✕ 關閉</button>
+      </div>
+      <div class="yitu-modal-body" id="insightReaderBody"></div>
+      <div class="yitu-modal-foot">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;" id="insightReaderShareBar"></div>
+        <button type="button" class="btn sm subtle" id="insightReaderToAboutBtn">認識站長 TOM CHEN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instagram Card Generator Modal -->
+  <div class="yitu-modal is-ig-top no-print" id="igShareModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="igShareModalTitle">
+    <div class="yitu-modal-dialog" style="max-width:740px;">
+      <div class="yitu-modal-head">
+        <strong id="igShareModalTitle" style="font-size:0.98rem;">Instagram 分享小幫手（限動／貼文圖卡產生器）</strong>
+        <button type="button" class="btn sm subtle" id="closeIgShareBtn" aria-label="關閉 IG 圖卡視窗">✕ 關閉</button>
+      </div>
+      <div class="yitu-modal-body">
+        <div class="ig-studio-grid">
+          <div class="ig-stage">
+            <canvas id="yituIgCanvas" width="1080" height="1920"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">1. 選擇圖卡版型</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn sm forest" id="yituIgStoryBtn">9:16 限動 (1080×1920)</button>
+                <button type="button" class="btn sm subtle" id="yituIgPostBtn">4:5 貼文 (1080×1350)</button>
+              </div>
+            </div>
+            <div>
+              <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">2. IG 推薦文案與文章連結</strong>
+              <textarea id="yituIgCaptionBox" class="input" style="min-height:145px;height:auto;padding:10px;line-height:1.5;font-size:0.83rem;resize:vertical;" readonly></textarea>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" class="btn social-ig" id="yituIgDownloadBtn">⬇ 下載高解析 PNG 圖卡</button>
+              <button type="button" class="btn primary" id="yituIgCopyBtn">📋 一鍵複製文案＋Hashtags＋網址</button>
+              <button type="button" class="btn" id="yituIgNativeBtn" style="display:none;">📱 直接透過手機傳送到 App</button>
+            </div>
+            <p style="margin:0;font-size:0.78rem;color:var(--ink-muted);">
+              下載 PNG 圖卡後上傳 Instagram 限動／貼文，並於限動貼入已複製的「連結貼紙」網址即可。
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -8613,6 +9200,771 @@
     renderTasks();
     renderSaved();
     loadLiveSchoolsJson();
+
+    // =========================================================
+    // V2: 站長觀點 (Insights), 關於站長 (About) & Social Sharing
+    // =========================================================
+    const INSIGHT_SITE_BASE = "https://tom77777tw-dotcom.github.io/yitu/";
+    const INSIGHT_CATEGORIES = ["升學趨勢", "作品集與備審", "考科與志願策略", "設計職涯觀察", "師長與家長專欄"];
+    const INLINE_ASSET_MAP = {};
+    let liveArticles = [{"id": "art-20261212-01", "slug": "116-portfolio-three-principles", "title": "116 設計升學作品集怎麼準備？站長給高中職生的 3 個關鍵心法", "subtitle": "比起堆砌 30 件作品，教授更想看見你的思考脈絡與問題解決過程", "excerpt": "許多同學高三下才急著把歷年作業拼成一本作品集，卻忽略審查委員平均只花 2 至 3 分鐘翻閱。這篇整理站長最常提醒學生與家長的 3 個排版與選件核心原則。", "category": "作品集與備審", "tags": ["作品集", "備審資料", "116升學", "統測甄選", "個人申請"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": true, "publishedAt": "2026-12-12", "updatedAt": "2026-12-12", "readingMinutes": 4, "coverImage": "assets/posts/116-portfolio-three-principles-cover.jpg", "coverAlt": "設計系學生整理作品集草圖與色票的工作桌面", "coverCaption": "把設計演進的草圖與色票收斂脈絡整理清楚，比只擺成品照更有說服力。", "igQuote": "作品集不是「畫得多好看」的比賽，而是讓教授 3 分鐘看懂你如何思考設計問題。", "body": "每年 3 到 5 月備審資料送件前，最多同學跟家長焦慮的問題都是：「我的作品夠不夠多？是不是要把高一到高三的素描、水彩、電繪全部塞進去？」\n\n## 一、先決定「主軸定位」，再精選 5–7 件代表作\n\n教授在複試與書審時段，平均一份電子檔案只看 2 到 3 分鐘。如果前面 5 頁沒有讓評審看見你對**某個設計領域的好奇心與實作能力**，後面第 28 頁其實很難被看到。\n\n- **主攻視覺傳達／平面設計**：放 1 個完整品牌或專題識別、1 組字體或海報實驗，再搭配手繪分鏡與排版修正脈絡。\n\n- **主攻工業產品／建築與空間**：一定要保留最初的草圖（Thumbnails）、尺寸比例修改理由與立體模型試作紀錄。\n\n## 二、每一件作品都要回答「為什麼這樣改」\n\n\u003e 重點提醒：不要只放最後完稿美圖！把你遇到瓶頸、老師給建議、自己做第二次修改的對照放上去，最能展現跨入大學後的可塑性。\n\n## 三、字級、留白與檔案體積就是你的第一張名片\n\n很多同學內容很棒，卻在排版時讓文字密密麻麻壓在圖片上，或匯出超過招生系統上傳上限的 80MB PDF。把這三點做好，審查委員第一眼就會覺得你有基本設計素養：\n\n- 內文版面維持清楚網格與適度留白，重點字級在平板與筆電上不須放大即可閱讀。\n\n- 每件作品加上 60–90 字的「創作緣起、限制條件、最終解法」短說明。\n\n[!TIP] 送件前檢核：用手機與電腦各開一次最終匯出檔，確認頁碼順序、超連結、圖說與簡章規定的檔案格式及容量限制完全吻合。", "images": ["assets/posts/116-portfolio-three-principles-cover.jpg"], "relatedSchoolIds": [6, 20, 13]}, {"id": "art-20261210-02", "slug": "116-dual-track-exam-strategy", "title": "統測自主選考 × 學測術科雙軌怎麼配？高三美術設計生志願佈局全解析", "subtitle": "看懂設計群專一／專二核心考點與普大四技雙棲策略，不再為選組焦慮", "excerpt": "116 學年度起統測全面推動自主選考，同時許多普大與科大都開放雙軌申請。站長教你用「夢想・主攻・穩健」三層配置找出最適合自己的進攻路線。", "category": "考科與志願策略", "tags": ["116統測自主選考", "學測術科", "四技申請", "志願配置"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-10", "updatedAt": "2026-12-10", "readingMinutes": 5, "coverImage": "assets/posts/116-dual-track-exam-strategy-cover.jpg", "coverAlt": "象徵雙軌升學架構與幾何積木的設計桌面", "coverCaption": "同時理解學測術科與統測設計群制度，能為高三多留一倍選擇空間。", "igQuote": "雙軌不是增加兩倍壓力，而是替自己的天賦多留一條不後悔的賽道。", "body": "不少高職設計群同學考慮跨考一般大學，而普通高中生也有越來越多人在「四技個人申請」填選臺科大、北科大、雲科大或實踐大學等設計名校。\n\n## 看懂「雙軌交集校系」的真實意義\n\n在**藝途大展**收錄的全台 75 所大專校院、185 個美術設計相關校系中，超過半數同時接受不同升學管道進入同一所系所。建議先到站內「考科模擬」勾選你目前最有把握的科目，再回頭比對目標科系的參採重點。\n\n- **普通高中生跨投四技**：留意學測國文、英文與數學的採計倍率，不須另考統測也能透過「四技申請入學」跨足優質設計科技大學。\n\n- **高職設計群同學**：雖然 116 統測開放自主選考（單群至少 2 科含 1 專業；跨群至少 3 科且專二必考），但若鎖定國立設計科大甄選或聯登，**國英數與專一、專二完整應試依然最穩健**。\n\n## 用三層結構排出「可進可退」的志願討論表\n\n\u003e 志願配置口訣：把「我的志願」整理成 2 個夢想校系、3 個主攻校系、2 個穩健保底校系，先求安全上岸再追求極限突破。\n\n[!TIP] 親子與師生會議時，可直接在本網站匯出 CSV 或列印討論表，逐項核對各校系當年度最新簡章倍率與二階面試／實作日期是否撞期。", "images": ["assets/posts/116-dual-track-exam-strategy-cover.jpg"], "relatedSchoolIds": [11, 34, 22]}, {"id": "art-20261208-03", "slug": "ai-era-design-career-parents-guide", "title": "給高中職師長與家長：AI 時代讀美術設計還有前途嗎？看懂 7 大領域真實出路", "subtitle": "從品牌視覺、互動 UI/UX 到空間時尚，會定義問題與審美整合的人才反而更搶手", "excerpt": "生成式 AI 讓畫圖變快了，但也讓家長更擔心孩子未來出路。站長從台灣設計產業第一線視角拆解 7 大領域真實工作樣貌與家長陪跑指南。", "category": "師長與家長專欄", "tags": ["親子溝通", "AI設計趨勢", "設計職涯", "7大領域"], "author": "TOM CHEN", "authorRole": "藝途大展站長", "status": "published", "pinned": false, "publishedAt": "2026-12-08", "updatedAt": "2026-12-08", "readingMinutes": 5, "coverImage": "assets/posts/ai-era-design-career-parents-guide-cover.jpg", "coverAlt": "明亮現代台灣創意設計工作室空間與打樣模型", "coverCaption": "現代設計早就不只是單純手繪，而是跨媒介與跨團隊的問題解決能力。", "igQuote": "AI 能在一秒生出 10 張圖，但只有懂人性與文化脈絡的設計師，知道哪一張能解決真實問題。", "body": "每次跟家長談到孩子想唸美術或設計科系，最常聽見的第一句關心就是：「現在 AI 這麼厲害，以後學設計會不會找不到工作？」\n\n## AI 取代的是「純代工製圖」，放大的是「企劃與整合力」\n\n如果大學四年的訓練只停在重複臨摹技法，確實容易被生成工具追上；但台灣目前無論**互動新媒（UI/UX）**、**工業工藝**、**空間時尚策展**或**商業品牌視覺**，企業真正搶手的核心能力在於：**理解使用者的痛點、整合商業與工程限制、做出負責任的審美判斷。**\n\n\u003e 給家長的一句話：支持孩子學設計，同時提醒他多看展覽、多觀察生活細節，並練習把設計想法用清楚的口語講給非設計背景的人聽——這會是他一輩子的職場護城河。\n\n## 建議家長陪跑時可以做的 3 件小事\n\n- 一起打開站內「領域與職涯」，分清楚孩子興趣偏重「純藝術創作」還是「商業／互動應用」。\n\n- 共同檢視「國立／市立／私立」與北中南各地區生活費差異，提早盤點家庭支持資源。\n\n- 讀簡章與陪伴選填志願時，可開啟右上角「**A+ 舒適大字**」，用輕鬆不施壓的方式跟孩子一起核對重要考試日程。", "images": ["assets/posts/ai-era-design-career-parents-guide-cover.jpg"], "relatedSchoolIds": [3, 16, 23]}];
+    let liveAuthor = {"name": "TOM CHEN", "roleTitle": "藝途大展站長 · 美術設計升學觀察與平台建置者", "tagline": "幫每一位想走美術與設計的孩子，和陪伴他們的師長家長，先把路看清楚再勇敢出發。", "location": "台灣", "avatarImage": "", "avatarAlt": "TOM CHEN 站長與藝途大展品牌識別", "bioParagraphs": ["大家好，我是「藝途大展」的發起與維護站長 TOM CHEN。製作這個平台的起心動念很單純：每年看到對繪畫、視覺、動畫、空間或產品設計懷抱熱情的高中職同學，常在「普通高中學測術科」與「高職統測設計群自主選考」交錯的規則裡感到迷惘，而老師與家長也常得翻找十幾個不同網站才能拼湊出完整輪廓。", "我希望把冷冰冰、四散各地的校系簡章與制度資訊，整理成高中職學生滑手機就看得懂、師長輔導能一秒並排比較、家長能用舒適大字安心陪跑的公開免費導航工具。", "除了持續更新全台大專校院美術與設計相關校系資料庫與 116 雙軌時程，我也會在「站長觀點」專區不定期分享作品集準備盲點、雙軌選組邏輯與設計產業第一線的觀察筆記。"], "expertise": ["116 雙軌考招資訊整合", "高中職美術設計升學引導", "作品集與備審架構檢視", "UX 資訊設計與互動工具建置"], "philosophy": [{"badge": "公開透明", "title": "資料查核有憑有據", "desc": "所有校系、時程與考科規則皆清楚標注時效與官方來源，讓師生與家長在做重大升學決定前，永遠知道該回哪一個官方單位複核。"}, {"badge": "雙軌並重", "title": "高中高職同樣被看見", "desc": "不偏廢普通高中或技術型高中任何一方，完整並列普大、藝大與科技大學的 7 大美術設計領域，打破體系資訊落差。"}, {"badge": "親子共議", "title": "從焦慮轉為具體對話", "desc": "透過「夢想・主攻・穩健」志願配置與舒適大字模式，讓孩子與師長、父母能坐下來討論具體且安心的升學清單。"}], "milestones": [{"period": "第 1 階段", "title": "整合全台美術設計雙軌校系資料庫", "desc": "收錄跨台灣北、中、南、東與離島 75 所大專校院、185 個美術與設計相關科系組別，並建立 7 大創作／設計領域分類。"}, {"period": "第 2 階段", "title": "推出 116 自主選考模擬器與角色引導", "desc": "針對 116 學年度統測設計群自主選考與學測術科推出模擬檢核，加入學生／老師／家長三視角切換、新手教學與無障礙大字體驗。"}, {"period": "第 3 階段", "title": "開設「站長觀點」與社群分享知識庫", "desc": "新增原創長文專欄、FB／LINE 獨立圖文預覽頁與 IG 限動／貼文圖卡產生器，讓優質升學觀點能輕鬆分享到親師生社群。"}], "contactEmail": "tom77777tw@gmail.com", "socialLinks": {"facebook": "", "instagram": "", "line": "", "threads": "", "website": "https://tom77777tw-dotcom.github.io/yitu/"}, "collaborationNote": "若您是高中職輔導室教師、設計群科老師、大學端系所夥伴或熱心家長，發現校系更名或新資訊、或有希望站長深入解析的主題，都歡迎隨時來信告訴我。", "updatedAt": "2026-12-12"};
+
+    const insightUi = {
+      category: 'all',
+      search: '',
+      sort: 'pinned-date',
+      readerSlug: null,
+      igSlug: null,
+      igRatio: '9:16'
+    };
+
+    function resolveMediaSrc(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return INLINE_ASSET_MAP['og_default'] || './og-image.png';
+      if (INLINE_ASSET_MAP[s]) return INLINE_ASSET_MAP[s];
+      if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(s)) return s;
+      if (/^https?:\/\//i.test(s) || /^\.?\.?\//.test(s)) return s;
+      if (s.startsWith('assets/')) return './' + s;
+      return INLINE_ASSET_MAP['og_default'] || './og-image.png';
+    }
+
+    function resolveAuthorAvatarSrc(authorObj) {
+      const raw = authorObj && authorObj.avatarImage ? String(authorObj.avatarImage).trim() : '';
+      if (!raw) return INLINE_ASSET_MAP['avatar'] || INLINE_ASSET_MAP['icon'] || './icon-192.png';
+      if (INLINE_ASSET_MAP[raw]) return INLINE_ASSET_MAP[raw];
+      if (/^data:image\//i.test(raw) || /^https?:\/\//i.test(raw) || /^\.?\.?\//.test(raw)) return raw;
+      if (raw.startsWith('assets/')) return './' + raw;
+      return INLINE_ASSET_MAP['icon'] || './icon-192.png';
+    }
+
+    function escapeInsightHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeInsightUrl(raw, allowDataImg) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (allowDataImg && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)) return s;
+      if (/^https?:\/\//i.test(s) || /^\.?\.?\//.test(s) || s.startsWith('assets/')) {
+        return s.startsWith('assets/') ? resolveMediaSrc(s) : s;
+      }
+      return '';
+    }
+
+    function renderInsightInline(text) {
+      let rest = String(text || '');
+      let out = '';
+      const re = /(`[^`]+`|\*\*[^*]+\*\*|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\))/;
+      while (rest.length) {
+        const m = re.exec(rest);
+        if (!m) { out += escapeInsightHtml(rest); break; }
+        if (m.index > 0) out += escapeInsightHtml(rest.slice(0, m.index));
+        const tok = m[0];
+        if (tok.startsWith('`') && tok.endsWith('`')) {
+          out += '<code>' + escapeInsightHtml(tok.slice(1, -1)) + '</code>';
+        } else if (tok.startsWith('**') && tok.endsWith('**')) {
+          out += '<strong>' + escapeInsightHtml(tok.slice(2, -2)) + '</strong>';
+        } else if (tok.startsWith('![')) {
+          const im = /^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/.exec(tok);
+          if (im) {
+            const src = sanitizeInsightUrl(im[2], true);
+            const alt = escapeInsightHtml(im[1] || '文章配圖');
+            const cap = im[3] ? escapeInsightHtml(im[3]) : '';
+            out += src ? '<figure><img src="' + escapeInsightHtml(src) + '" alt="' + alt + '">' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>' : escapeInsightHtml(tok);
+          } else out += escapeInsightHtml(tok);
+        } else if (tok.startsWith('[')) {
+          const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
+          if (lm) {
+            const href = sanitizeInsightUrl(lm[2], false);
+            out += href ? '<a href="' + escapeInsightHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeInsightHtml(lm[1]) + ' ↗</a>' : escapeInsightHtml(lm[1]);
+          } else out += escapeInsightHtml(tok);
+        }
+        rest = rest.slice(m.index + tok.length);
+      }
+      return out;
+    }
+
+    function renderInsightMarkdown(md) {
+      const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+      const html = [];
+      let inList = false;
+      const closeList = () => { if (inList) { html.push('</ul>'); inList = false; } };
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) { closeList(); continue; }
+        if (/^!\[[^\]]*\]\([^)]+\)$/.test(line)) { closeList(); html.push(renderInsightInline(line)); continue; }
+        if (line.startsWith('## ')) { closeList(); html.push('<h2>' + renderInsightInline(line.slice(3)) + '</h2>'); continue; }
+        if (line.startsWith('### ')) { closeList(); html.push('<h3>' + renderInsightInline(line.slice(4)) + '</h3>'); continue; }
+        if (line.startsWith('[!TIP]')) { closeList(); html.push('<div class="tip-box">' + renderInsightInline(line.slice(6).trim()) + '</div>'); continue; }
+        if (line.startsWith('> ')) { closeList(); html.push('<blockquote>' + renderInsightInline(line.slice(2)) + '</blockquote>'); continue; }
+        if (line.startsWith('- ') || line.startsWith('* ')) {
+          if (!inList) { html.push('<ul>'); inList = true; }
+          html.push('<li>' + renderInsightInline(line.slice(2)) + '</li>');
+          continue;
+        }
+        closeList();
+        html.push('<p>' + renderInsightInline(line) + '</p>');
+      }
+      closeList();
+      return html.join('');
+    }
+
+    function getPublishedInsights() {
+      return (Array.isArray(liveArticles) ? liveArticles : []).filter(a => a && a.status === 'published');
+    }
+
+    function getInsightShareData(article) {
+      const url = INSIGHT_SITE_BASE + 'posts/' + encodeURIComponent(article.slug || 'insight') + '.html';
+      return {
+        url,
+        fb: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+        line: 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(article.title || '')
+      };
+    }
+
+    function copyInsightText(txt, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(toastMsg)).catch(() => showToast(toastMsg));
+      } else {
+        showToast(toastMsg);
+      }
+    }
+
+    function renderOverviewInsights() {
+      const sec = document.getElementById('overviewInsightsSection');
+      const grid = document.getElementById('overviewInsightsGrid');
+      if (!sec || !grid) return;
+      const list = getPublishedInsights()
+        .slice()
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))
+        .slice(0, 3);
+      if (!list.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = '';
+      grid.innerHTML = list.map(a => {
+        const cover = resolveMediaSrc(a.coverImage);
+        return `
+          <article class="ov-ins-card">
+            <div class="ov-ins-thumb"><img src="${escapeInsightHtml(cover)}" alt="${escapeInsightHtml(a.title)}"></div>
+            <div class="ov-ins-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="tag tag-tvet">${escapeInsightHtml(a.category || '站長觀點')}</span>
+                <span class="kpi-note tabular">${escapeInsightHtml(a.publishedAt || '')}</span>
+              </div>
+              <h3 class="ov-ins-title">${escapeInsightHtml(a.title)}</h3>
+              <p class="ov-ins-excerpt">${escapeInsightHtml(a.excerpt || '')}</p>
+              <div style="margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <button type="button" class="btn sm forest" data-open-insight="${escapeInsightHtml(a.slug)}">閱讀全文</button>
+                <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(a.slug)}">IG 圖卡</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-open-insight]').forEach(b => b.addEventListener('click', () => openInsightReader(b.dataset.openInsight)));
+      grid.querySelectorAll('[data-open-ig]').forEach(b => b.addEventListener('click', () => openIgShareModal(b.dataset.openIg)));
+    }
+
+    function renderInsightsPanel() {
+      const published = getPublishedInsights();
+      const rc = document.getElementById('railInsightCount');
+      const sc = document.getElementById('sheetInsightCount');
+      const cb = document.getElementById('insightsCountBadge');
+      if (rc) rc.textContent = String(published.length);
+      if (sc) sc.textContent = String(published.length);
+      if (cb) cb.textContent = '已公開 ' + published.length + ' 篇專文';
+
+      const miniName = document.getElementById('insMiniAuthorName');
+      const miniTag = document.getElementById('insMiniAuthorTagline');
+      if (miniName && liveAuthor && liveAuthor.name) miniName.textContent = liveAuthor.name;
+      if (miniTag && liveAuthor && liveAuthor.tagline) miniTag.textContent = liveAuthor.tagline;
+
+      const pillsEl = document.getElementById('insightsCatPills');
+      if (pillsEl) {
+        const counts = { all: published.length };
+        INSIGHT_CATEGORIES.forEach(c => counts[c] = published.filter(a => a.category === c).length);
+        pillsEl.innerHTML = [
+          `<button type="button" class="ins-cat-pill ${insightUi.category === 'all' ? 'active' : ''}" data-ins-cat="all">全部文章 (${counts.all})</button>`,
+          ...INSIGHT_CATEGORIES.map(c => `<button type="button" class="ins-cat-pill ${insightUi.category === c ? 'active' : ''}" data-ins-cat="${escapeInsightHtml(c)}">${escapeInsightHtml(c)} (${counts[c]})</button>`)
+        ].join('');
+        pillsEl.querySelectorAll('[data-ins-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            insightUi.category = btn.dataset.insCat;
+            renderInsightsPanel();
+          });
+        });
+      }
+
+      const q = insightUi.search.trim().toLowerCase();
+      let list = published.filter(a => {
+        if (insightUi.category !== 'all' && a.category !== insightUi.category) return false;
+        if (!q) return true;
+        return [a.title, a.subtitle, a.excerpt, a.category, ...(a.tags || []), a.body].join(' ').toLowerCase().includes(q);
+      });
+
+      if (insightUi.sort === 'pinned-date') {
+        list.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+      } else if (insightUi.sort === 'newest') {
+        list.sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+      } else if (insightUi.sort === 'reading') {
+        list.sort((a, b) => Number(a.readingMinutes || 3) - Number(b.readingMinutes || 3));
+      }
+
+      const pinnedSlot = document.getElementById('insightsPinnedSlot');
+      const gridSlot = document.getElementById('insightsGrid');
+      const emptyEl = document.getElementById('insightsEmptyState');
+      if (!pinnedSlot || !gridSlot || !emptyEl) return;
+
+      if (!list.length) {
+        pinnedSlot.innerHTML = '';
+        gridSlot.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+      emptyEl.style.display = 'none';
+
+      let rest = list;
+      if (insightUi.category === 'all' && !q && list[0] && list[0].pinned) {
+        const top = list[0];
+        rest = list.slice(1);
+        const sh = getInsightShareData(top);
+        pinnedSlot.innerHTML = `
+          <article class="ins-pinned-card">
+            <div class="ins-pinned-media"><img src="${escapeInsightHtml(resolveMediaSrc(top.coverImage))}" alt="${escapeInsightHtml(top.title)}"></div>
+            <div class="ins-pinned-body">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span class="tag tag-hs">站長精選置頂</span>
+                  <span class="tag tag-tvet">${escapeInsightHtml(top.category)}</span>
+                </div>
+                <h3 style="margin:4px 0 6px;font-size:1.3rem;line-height:1.35;">${escapeInsightHtml(top.title)}</h3>
+                ${top.subtitle ? `<div style="font-size:0.9rem;font-weight:700;color:var(--tvet-ink);margin-bottom:8px;">${escapeInsightHtml(top.subtitle)}</div>` : ''}
+                <p style="margin:0;font-size:0.9rem;color:var(--ink-2);line-height:1.65;">${escapeInsightHtml(top.excerpt)}</p>
+              </div>
+              <div>
+                <div class="kpi-note" style="margin-bottom:10px;">
+                  <span>${escapeInsightHtml(top.author || 'TOM CHEN')}</span> · <span class="tabular">${escapeInsightHtml(top.publishedAt)}</span> · 約 <span class="tabular">${top.readingMinutes || 4}</span> 分鐘閱讀
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn sm primary" data-open-insight="${escapeInsightHtml(top.slug)}">閱讀全文 →</button>
+                  <a class="btn sm social-fb" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer">FB 分享</a>
+                  <a class="btn sm social-line" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer">LINE 分享</a>
+                  <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(top.slug)}">IG 圖卡</button>
+                  <button type="button" class="btn sm subtle" data-copy-insight="${escapeInsightHtml(top.slug)}">複製連結</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        pinnedSlot.innerHTML = '';
+      }
+
+      gridSlot.innerHTML = rest.map(a => {
+        const sh = getInsightShareData(a);
+        return `
+          <article class="ins-card">
+            <div class="ins-thumb"><img src="${escapeInsightHtml(resolveMediaSrc(a.coverImage))}" alt="${escapeInsightHtml(a.title)}"></div>
+            <div class="ins-card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${a.pinned ? '<span class="tag tag-hs">置頂</span>' : ''}
+                  <span class="tag tag-tvet">${escapeInsightHtml(a.category)}</span>
+                </div>
+                <span class="kpi-note tabular">${escapeInsightHtml(a.publishedAt)}</span>
+              </div>
+              <h3 style="margin:0;font-size:1.05rem;line-height:1.4;">${escapeInsightHtml(a.title)}</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${escapeInsightHtml(a.excerpt)}</p>
+              <div class="ins-card-actions">
+                <button type="button" class="btn sm forest" data-open-insight="${escapeInsightHtml(a.slug)}">閱讀全文</button>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <a class="btn sm subtle" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer" title="分享到 Facebook">FB</a>
+                  <a class="btn sm subtle" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer" title="分享到 LINE">LINE</a>
+                  <button type="button" class="btn sm social-ig" data-open-ig="${escapeInsightHtml(a.slug)}">IG 圖卡</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#insights [data-open-insight]').forEach(b => b.addEventListener('click', () => openInsightReader(b.dataset.openInsight)));
+      document.querySelectorAll('#insights [data-open-ig]').forEach(b => b.addEventListener('click', () => openIgShareModal(b.dataset.openIg)));
+      document.querySelectorAll('#insights [data-copy-insight]').forEach(b => b.addEventListener('click', () => {
+        const art = liveArticles.find(x => x.slug === b.dataset.copyInsight);
+        if (art) {
+          copyInsightText(getInsightShareData(art).url, '已複製文章專屬網址（含獨立 FB / LINE 預覽卡片）');
+          trackEvent('insight_share', { platform: 'copy_link', slug: art.slug });
+        }
+      }));
+    }
+
+    function renderAboutPanel() {
+      const root = document.getElementById('aboutPageBody');
+      if (!root) return;
+      const au = liveAuthor || {};
+      const avatar = resolveAuthorAvatarSrc(au);
+      const bios = Array.isArray(au.bioParagraphs) ? au.bioParagraphs : [];
+      const expertise = Array.isArray(au.expertise) ? au.expertise : [];
+      const phil = Array.isArray(au.philosophy) ? au.philosophy : [];
+      const milestones = Array.isArray(au.milestones) ? au.milestones : [];
+      const socials = au.socialLinks || {};
+
+      const socialButtons = [];
+      if (au.contactEmail) {
+        socialButtons.push(`<a class="btn sm primary" href="mailto:${escapeInsightHtml(au.contactEmail)}">聯絡站長信箱</a>`);
+      }
+      [
+        ['facebook', 'Facebook 專頁', 'social-fb'],
+        ['instagram', 'Instagram', 'social-ig'],
+        ['line', 'LINE 官方連結', 'social-line'],
+        ['threads', 'Threads', ''],
+        ['website', '藝途大展主站', '']
+      ].forEach(([key, label, cls]) => {
+        const url = sanitizeInsightUrl(socials[key], false);
+        if (url && /^https?:\/\//i.test(url)) {
+          socialButtons.push(`<a class="btn sm ${cls}" href="${escapeInsightHtml(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`);
+        }
+      });
+
+      const recentPosts = getPublishedInsights().slice(0, 3);
+
+      root.innerHTML = `
+        <article class="about-hero-card">
+          <img class="about-avatar" src="${escapeInsightHtml(avatar)}" alt="${escapeInsightHtml(au.avatarAlt || au.name || 'TOM CHEN')}">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+              <span class="tag tag-tvet">${escapeInsightHtml(au.location || '台灣')}</span>
+              <span class="tag tag-hs">網站發起與維護者</span>
+              ${au.updatedAt ? `<span class="kpi-note tabular">資料更新：${escapeInsightHtml(au.updatedAt)}</span>` : ''}
+            </div>
+            <h3 style="margin:4px 0 4px;font-size:1.45rem;">${escapeInsightHtml(au.name || 'TOM CHEN')}</h3>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--tvet-ink);margin-bottom:8px;">${escapeInsightHtml(au.roleTitle || '藝途大展站長')}</div>
+            <p style="margin:0 0 12px;font-size:0.95rem;color:var(--ink);font-weight:600;">「${escapeInsightHtml(au.tagline || '')}」</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">${socialButtons.join('')}</div>
+          </div>
+        </article>
+
+        <div class="about-two-col">
+          <article class="card">
+            <h3 style="margin-top:0;">為什麼想做「藝途大展」？</h3>
+            ${bios.map(p => `<p style="font-size:0.94rem;color:var(--ink-2);line-height:1.78;">${escapeInsightHtml(p)}</p>`).join('')}
+            ${expertise.length ? `
+              <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+                <strong style="font-size:0.84rem;display:block;margin-bottom:8px;">關注與專長領域</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${expertise.map(x => `<span class="tag tag-neutral">${escapeInsightHtml(x)}</span>`).join('')}
+                </div>
+              </div>` : ''}
+          </article>
+
+          <article class="card">
+            <h3 style="margin-top:0;">平台演進里程碑</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${milestones.map(m => `
+                <div class="about-milestone-item">
+                  <div style="font-size:0.75rem;font-weight:800;color:var(--tvet-ink);">${escapeInsightHtml(m.period || '')}</div>
+                  <strong style="display:block;font-size:0.94rem;margin:2px 0 4px;">${escapeInsightHtml(m.title || '')}</strong>
+                  <div style="font-size:0.84rem;color:var(--ink-2);">${escapeInsightHtml(m.desc || '')}</div>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        </div>
+
+        ${phil.length ? `
+          <div class="sec-head" style="margin-top:8px;"><h3>核心建站理念</h3></div>
+          <div class="about-phil-grid">
+            ${phil.map(c => `
+              <article class="card">
+                <span class="tag tag-hs" style="margin-bottom:8px;">${escapeInsightHtml(c.badge || '理念')}</span>
+                <h4 style="margin:4px 0 6px;font-size:1.02rem;">${escapeInsightHtml(c.title || '')}</h4>
+                <p style="margin:0;font-size:0.86rem;color:var(--ink-2);line-height:1.65;">${escapeInsightHtml(c.desc || '')}</p>
+              </article>
+            `).join('')}
+          </div>` : ''}
+
+        <article class="card" style="background:var(--ochre-bg);border-color:var(--ochre-border);margin-bottom:18px;">
+          <strong style="color:var(--ochre-ink);display:block;margin-bottom:4px;">資訊更新回饋與教育合作交流</strong>
+          <p style="margin:0 0 10px;font-size:0.88rem;color:var(--ink-2);">${escapeInsightHtml(au.collaborationNote || '')}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn sm primary" href="mailto:${escapeInsightHtml(au.contactEmail || 'tom77777tw@gmail.com')}">寫信給 TOM CHEN ↗</a>
+            <button type="button" class="btn sm forest" data-tab="insights">看最新站長觀點 (${recentPosts.length} 篇) →</button>
+          </div>
+        </article>
+      `;
+
+      root.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    }
+
+    function openInsightReader(slug) {
+      const art = liveArticles.find(a => a.slug === slug) || getPublishedInsights()[0];
+      if (!art) return;
+      insightUi.readerSlug = art.slug;
+      const modal = document.getElementById('insightReaderModal');
+      document.getElementById('insightReaderCat').textContent = art.category || '站長觀點';
+      document.getElementById('insightReaderMeta').textContent = `${art.author || 'TOM CHEN'} · ${art.publishedAt || ''} · 約 ${art.readingMinutes || 4} 分鐘閱讀`;
+
+      const relIds = Array.isArray(art.relatedSchoolIds) ? art.relatedSchoolIds : [];
+      const relBtns = relIds.map(id => {
+        const sch = schools.find(s => Number(s.id) === Number(id));
+        if (!sch) return '';
+        return `<button type="button" class="btn sm subtle" data-open-school="${sch.id}">${escapeInsightHtml(sch.school + ' · ' + sch.dept)} 查看詳情 ↗</button>`;
+      }).filter(Boolean).join('');
+
+      const relBox = relBtns ? `
+        <div style="margin-top:20px;padding:14px 16px;background:var(--both-soft);border:1px solid var(--both-border);border-radius:var(--radius-md);">
+          <strong style="font-size:0.86rem;display:block;margin-bottom:8px;color:var(--both-ink);">文中推薦延伸探索校系（點擊直接開啟校系詳細抽屜）</strong>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">${relBtns}</div>
+        </div>` : '';
+
+      const coverSrc = resolveMediaSrc(art.coverImage);
+      document.getElementById('insightReaderBody').innerHTML = `
+        <h1 id="insightReaderTitle" style="margin:0 0 8px;font-size:1.45rem;line-height:1.35;">${escapeInsightHtml(art.title)}</h1>
+        ${art.subtitle ? `<p style="margin:0 0 14px;font-size:0.98rem;font-weight:700;color:var(--tvet-ink);">${escapeInsightHtml(art.subtitle)}</p>` : ''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          ${(art.tags || []).map(t => `<span class="tag tag-neutral">#${escapeInsightHtml(t)}</span>`).join('')}
+        </div>
+        <figure style="margin:0 0 18px;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface-rail);">
+          <img src="${escapeInsightHtml(coverSrc)}" alt="${escapeInsightHtml(art.coverAlt || art.title)}" style="width:100%;max-height:360px;object-fit:cover;display:block;">
+          ${art.coverCaption ? `<figcaption style="padding:8px 12px;font-size:0.8rem;color:var(--ink-muted);text-align:center;border-top:1px solid var(--border);">${escapeInsightHtml(art.coverCaption)}</figcaption>` : ''}
+        </figure>
+        <div class="prose-yitu">${renderInsightMarkdown(art.body)}</div>
+        ${relBox}
+      `;
+
+      document.querySelectorAll('#insightReaderBody [data-open-school]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = Number(btn.dataset.openSchool);
+          closeInsightReader();
+          showTab('schools');
+          if (typeof openDetailDrawer === 'function') openDetailDrawer(sid);
+        });
+      });
+
+      const sh = getInsightShareData(art);
+      const staticHref = (window.location && window.location.protocol === 'file:' ? sh.url : './posts/' + encodeURIComponent(art.slug) + '.html');
+      document.getElementById('insightReaderShareBar').innerHTML = `
+        <a class="btn sm social-fb" href="${escapeInsightHtml(sh.fb)}" target="_blank" rel="noopener noreferrer">FB 分享</a>
+        <a class="btn sm social-line" href="${escapeInsightHtml(sh.line)}" target="_blank" rel="noopener noreferrer">LINE 分享</a>
+        <button type="button" class="btn sm social-ig" id="readerIgShareBtn">IG 圖卡產生器</button>
+        <button type="button" class="btn sm subtle" id="readerCopyLinkBtn">複製分享網址</button>
+        <a class="btn sm subtle" href="${escapeInsightHtml(staticHref)}" target="_blank" rel="noopener noreferrer">獨立閱讀頁 ↗</a>
+      `;
+
+      document.getElementById('readerIgShareBtn').addEventListener('click', () => {
+        closeInsightReader();
+        openIgShareModal(art.slug);
+      });
+      document.getElementById('readerCopyLinkBtn').addEventListener('click', () => {
+        copyInsightText(sh.url, '已複製文章專屬網址（含獨立 OG 圖卡）');
+        trackEvent('insight_share', { platform: 'copy_link', slug: art.slug });
+      });
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      trackEvent('insight_view', { slug: art.slug, category: art.category });
+    }
+
+    function closeInsightReader() {
+      const modal = document.getElementById('insightReaderModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      insightUi.readerSlug = null;
+    }
+
+    /* IG Canvas Generator Helpers */
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapInsightCanvasText(ctx, text, maxW, maxLines) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let line = '';
+      for (const ch of chars) {
+        if (ch === '\n') { lines.push(line); line = ''; if (lines.length >= maxLines) break; continue; }
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxW && line.length > 0) {
+          lines.push(line); line = ch; if (lines.length >= maxLines) break;
+        } else line = test;
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (lines.length === maxLines && chars.join('').length > lines.join('').length) {
+        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+      }
+      return lines;
+    }
+
+    function loadInsightCanvasImg(src) {
+      return new Promise(res => {
+        if (!src) return res(null);
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = src;
+      });
+    }
+
+    async function drawInsightIgCanvas() {
+      const art = liveArticles.find(a => a.slug === insightUi.igSlug);
+      const canvas = document.getElementById('yituIgCanvas');
+      if (!art || !canvas) return;
+      const isStory = insightUi.igRatio === '9:16';
+      const W = 1080, H = isStory ? 1920 : 1350;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#F6F4EF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(23, 107, 84, 0.08)';
+      ctx.beginPath(); ctx.arc(980, 140, 250, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(214, 78, 27, 0.08)';
+      ctx.beginPath(); ctx.arc(100, H - 140, 230, 0, Math.PI * 2); ctx.fill();
+
+      const pad = 64, cardY = isStory ? 96 : 56, cardW = W - pad * 2, cardH = H - cardY * 2;
+      drawRoundRectPath(ctx, pad, cardY, cardW, cardH, 34);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#E2DED5'; ctx.stroke();
+
+      const ix = pad + 52, iw = cardW - 104;
+      let y = cardY + 56;
+      const pillLabel = (art.category || '站長觀點') + '  ·  站長筆記';
+      ctx.font = '700 28px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      const pw = Math.min(iw, ctx.measureText(pillLabel).width + 52);
+      drawRoundRectPath(ctx, ix, y, pw, 54, 27);
+      ctx.fillStyle = '#E9F5F0'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#A7DAC9'; ctx.stroke();
+      ctx.fillStyle = '#115643';
+      ctx.fillText(pillLabel, ix + 26, y + 37);
+
+      ctx.fillStyle = '#6C7B73';
+      ctx.font = '700 24px "Noto Sans TC", sans-serif';
+      const dw = ctx.measureText(art.publishedAt || '').width;
+      ctx.fillText(art.publishedAt || '', ix + iw - dw, y + 36);
+      y += 84;
+
+      const imgH = isStory ? 470 : 380;
+      const cImg = await loadInsightCanvasImg(resolveMediaSrc(art.coverImage));
+      ctx.save();
+      drawRoundRectPath(ctx, ix, y, iw, imgH, 24);
+      ctx.clip();
+      if (cImg) {
+        const ir = cImg.width / cImg.height, tr = iw / imgH;
+        let dw2 = iw, dh2 = imgH, dx2 = ix, dy2 = y;
+        if (ir > tr) { dw2 = imgH * ir; dx2 = ix - (dw2 - iw) / 2; }
+        else { dh2 = iw / ir; dy2 = y - (dh2 - imgH) / 2; }
+        ctx.drawImage(cImg, dx2, dy2, dw2, dh2);
+      } else {
+        ctx.fillStyle = '#EFECE5'; ctx.fillRect(ix, y, iw, imgH);
+      }
+      ctx.restore();
+      y += imgH + 54;
+
+      ctx.fillStyle = '#1A2822';
+      ctx.font = '800 ' + (isStory ? 50 : 44) + 'px "Noto Sans TC", "PingFang TC", sans-serif';
+      for (const ln of wrapInsightCanvasText(ctx, art.title, iw, 3)) {
+        ctx.fillText(ln, ix, y);
+        y += (isStory ? 70 : 60);
+      }
+      y += 18;
+
+      const quoteStr = art.igQuote || art.excerpt || '';
+      ctx.font = '600 ' + (isStory ? 32 : 28) + 'px "Noto Sans TC", "PingFang TC", sans-serif';
+      const qls = wrapInsightCanvasText(ctx, quoteStr, iw - 56, isStory ? 5 : 3);
+      const qLineH = isStory ? 48 : 42;
+      const qh = Math.max(120, qls.length * qLineH + 52);
+      drawRoundRectPath(ctx, ix, y, iw, qh, 20);
+      ctx.fillStyle = '#FDF0EA'; ctx.fill();
+      ctx.fillStyle = '#D64E1B';
+      drawRoundRectPath(ctx, ix, y, 12, qh, 6); ctx.fill();
+      ctx.fillStyle = '#1A2822';
+      let qy = y + 56;
+      for (const ql of qls) { ctx.fillText(ql, ix + 34, qy); qy += qLineH; }
+
+      const fy = cardY + cardH - 134;
+      ctx.strokeStyle = '#E2DED5'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ix, fy - 26); ctx.lineTo(ix + iw, fy - 26); ctx.stroke();
+
+      const ic = await loadInsightCanvasImg(resolveMediaSrc('./icon-192.png') || INLINE_ASSET_MAP['icon']);
+      if (ic) ctx.drawImage(ic, ix, fy - 2, 84, 84);
+      ctx.fillStyle = '#1A2822'; ctx.font = '800 32px "Noto Sans TC", sans-serif';
+      ctx.fillText('藝途大展｜台灣美術設計升學導航', ix + 104, fy + 32);
+      ctx.fillStyle = '#46574F'; ctx.font = '600 24px "Noto Sans TC", sans-serif';
+      ctx.fillText('站長 ' + (art.author || 'TOM CHEN') + ' · 點擊連結貼紙閱讀全文', ix + 104, fy + 72);
+    }
+
+    function openIgShareModal(slug) {
+      const art = liveArticles.find(a => a.slug === slug) || getPublishedInsights()[0];
+      if (!art) return;
+      insightUi.igSlug = art.slug;
+      const url = getInsightShareData(art).url;
+      const tags = (art.tags || []).slice(0, 5).map(t => '#' + String(t).replace(/\s+/g, '')).join(' ');
+      document.getElementById('yituIgCaptionBox').value = [
+        '【藝途大展｜站長觀點】' + art.title,
+        '',
+        art.igQuote || art.excerpt || '',
+        '',
+        '完整文章：' + url,
+        '#藝途大展 #台灣美術設計升學 #116升學 ' + tags
+      ].join('\n');
+
+      const nBtn = document.getElementById('yituIgNativeBtn');
+      if (nBtn) nBtn.style.display = navigator.share ? 'inline-flex' : 'none';
+
+      const m = document.getElementById('igShareModal');
+      m.classList.add('open');
+      m.setAttribute('aria-hidden', 'false');
+      document.getElementById('yituIgStoryBtn').className = insightUi.igRatio === '9:16' ? 'btn sm forest' : 'btn sm subtle';
+      document.getElementById('yituIgPostBtn').className = insightUi.igRatio === '4:5' ? 'btn sm forest' : 'btn sm subtle';
+      drawInsightIgCanvas();
+      trackEvent('insight_share', { platform: 'ig_card_open', slug: art.slug });
+    }
+
+    function closeIgShareModal() {
+      const m = document.getElementById('igShareModal');
+      if (!m) return;
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden', 'true');
+    }
+
+    async function loadLiveArticlesJson() {
+      try {
+        if (window.location && window.location.protocol === 'file:') return;
+        const res = await fetch('./articles.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const arr = Array.isArray(data && data.articles) ? data.articles : (Array.isArray(data) ? data : []);
+        if (!arr.length) return;
+        liveArticles = arr;
+        renderOverviewInsights();
+        renderInsightsPanel();
+        renderAboutPanel();
+      } catch (e) {}
+    }
+
+    async function loadLiveAuthorJson() {
+      try {
+        if (window.location && window.location.protocol === 'file:') return;
+        const res = await fetch('./author.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object' || !data.name) return;
+        liveAuthor = data;
+        renderInsightsPanel();
+        renderAboutPanel();
+      } catch (e) {}
+    }
+
+    function applyInitialQueryRoute() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const tab = params.get('tab');
+        const q = params.get('q');
+        const artSlug = params.get('article');
+        if (q && localSearchInput && globalSearchInput) {
+          localSearchInput.value = q;
+          globalSearchInput.value = q;
+          renderSchools();
+        }
+        if (tab && document.querySelector('section.panel#' + CSS.escape(tab))) {
+          showTab(tab, { keepFocus: true });
+        }
+        if (artSlug) {
+          setTimeout(() => openInsightReader(artSlug), 120);
+        }
+      } catch (e) {}
+    }
+
+    // Bind V2 Event Listeners
+    const insSearchEl = document.getElementById('insightsSearchInput');
+    const insSortEl = document.getElementById('insightsSortSelect');
+    const insResetEl = document.getElementById('insightsResetFilterBtn');
+    if (insSearchEl) insSearchEl.addEventListener('input', e => { insightUi.search = e.target.value; renderInsightsPanel(); });
+    if (insSortEl) insSortEl.addEventListener('change', e => { insightUi.sort = e.target.value; renderInsightsPanel(); });
+    if (insResetEl) insResetEl.addEventListener('click', () => {
+      insightUi.category = 'all';
+      insightUi.search = '';
+      if (insSearchEl) insSearchEl.value = '';
+      renderInsightsPanel();
+    });
+
+    document.getElementById('closeInsightReaderBtn').addEventListener('click', closeInsightReader);
+    document.getElementById('insightReaderModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeInsightReader(); });
+    document.getElementById('insightReaderToAboutBtn').addEventListener('click', () => {
+      closeInsightReader();
+      showTab('about');
+    });
+
+    document.getElementById('closeIgShareBtn').addEventListener('click', closeIgShareModal);
+    document.getElementById('igShareModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeIgShareModal(); });
+    document.getElementById('yituIgStoryBtn').addEventListener('click', () => {
+      insightUi.igRatio = '9:16';
+      document.getElementById('yituIgStoryBtn').className = 'btn sm forest';
+      document.getElementById('yituIgPostBtn').className = 'btn sm subtle';
+      drawInsightIgCanvas();
+    });
+    document.getElementById('yituIgPostBtn').addEventListener('click', () => {
+      insightUi.igRatio = '4:5';
+      document.getElementById('yituIgPostBtn').className = 'btn sm forest';
+      document.getElementById('yituIgStoryBtn').className = 'btn sm subtle';
+      drawInsightIgCanvas();
+    });
+    document.getElementById('yituIgDownloadBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('yituIgCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = (insightUi.igSlug || 'insight') + '-ig-' + (insightUi.igRatio === '9:16' ? 'story' : 'post') + '.png';
+      a.click();
+      showToast('已開始下載高解析 IG 圖卡 PNG');
+      trackEvent('insight_share', { platform: 'ig_download', slug: insightUi.igSlug });
+    });
+    document.getElementById('yituIgCopyBtn').addEventListener('click', () => {
+      copyInsightText(document.getElementById('yituIgCaptionBox').value, '已複製 IG 推薦文案與連結！');
+      trackEvent('insight_share', { platform: 'ig_copy', slug: insightUi.igSlug });
+    });
+    document.getElementById('yituIgNativeBtn').addEventListener('click', async () => {
+      try {
+        const canvas = document.getElementById('yituIgCanvas');
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        const file = new File([blob], (insightUi.igSlug || 'insight') + '-ig.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: document.getElementById('yituIgCaptionBox').value });
+        } else {
+          await navigator.share({ title: '藝途大展｜站長觀點', text: document.getElementById('yituIgCaptionBox').value });
+        }
+      } catch (e) {}
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeIgShareModal();
+        closeInsightReader();
+      }
+    });
+
+    renderOverviewInsights();
+    renderInsightsPanel();
+    renderAboutPanel();
+    applyInitialQueryRoute();
+    loadLiveArticlesJson();
+    loadLiveAuthorJson();
+
   </script>
 </body>
 </html>
