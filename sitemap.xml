@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/2009/sitemap/0.9">
   <url>
     <loc>https://tom77777tw-dotcom.github.io/yitu/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tom77777tw-dotcom.github.io/yitu/posts/115-college-enrollment-rate-trends.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tom77777tw-dotcom.github.io/yitu/posts/gsat-30-days-parent-accompany.html</loc>
